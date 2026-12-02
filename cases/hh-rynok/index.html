@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рынок вакансий hh.ru и бланк интервью</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f7f5ef;
+  --ink: #171d2d;
+  --muted: #4c566a;
+  --accent: #244bd2;
+  --line: #dedfdc;
+  font: 16px/1.55 "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; color: var(--ink); background: var(--paper) }
+a { color: inherit; text-underline-offset: .24em }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+h1, h2, h3, p, figure, dl, dd { margin: 0 }
+h1, h2 { font-weight: 750; line-height: 1.04; letter-spacing: -.05em }
+h1 { font-size: clamp(2.45rem, 4.65vw, 4.4rem) }
+h2 { font-size: clamp(1.95rem, 3.8vw, 3.2rem) }
+h3, dt { font-size: 1.2rem; line-height: 1.25; font-weight: 700 }
+.wrap { width: min(1240px, calc(100% - 96px)); margin-inline: auto }
+.top { display: flex; justify-content: space-between; gap: 12px; padding-block: 20px; border-bottom: 1px solid var(--line); font-size: .875rem; font-weight: 650 }
+.top span, .intro, figcaption, .work p, .details p { color: var(--muted) }
+.hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(24px, 4vw, 58px); padding-block: 52px 63px }
+.eyebrow { color: var(--accent); font-size: .875rem; font-weight: 750; margin-bottom: 15px }
+.intro { max-width: 46ch; font-size: 1.1rem; margin-block: 18px 15px }
+.platforms { display: grid; gap: 7px; padding: 11px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .93rem }
+.platforms strong { color: var(--ink) }
+.button { display: inline-flex; min-height: 47px; align-items: center; margin-top: 11px; padding: 10px 18px; border-radius: 8px; text-decoration: none; background: var(--accent); color: #fff; font-weight: 700 }
+.button:hover { background: #193aae }
+.preview { padding: clamp(11px, 2.4vw, 26px); border-radius: 18px; background: #dce5fc }
+.screenshot { display: block; overflow: hidden; aspect-ratio: 1.6; border: 1px solid #b9c9ed; border-radius: 9px; background: #f1f1ed; box-shadow: 0 12px 28px #1e355c20 }
+.screenshot img { display: block; width: 100%; height: auto }
+figcaption { margin-top: 11px; font-size: .88rem }
+.work { background: #fff; padding-block: 52px 60px; border-block: 1px solid var(--line) }
+.work ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 42px); margin: 24px 0 0; padding: 0; list-style: none }
+.work li { padding-top: 14px; border-top: 2px solid #cbd6fb }
+.work p { margin-top: 8px }
+.findings { background: #1b253d; color: #fff; padding-block: 53px 60px }
+.finding-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 4vw, 55px); max-width: 970px; margin-block: 22px 15px }
+.finding-grid div { border-top: 2px solid #aebeff; padding-top: 13px }
+.finding-grid dt { font-size: clamp(1.8rem, 3.5vw, 3.45rem); letter-spacing: -.045em }
+.finding-grid dd, .next { color: #e3e9f8; margin-top: 7px }
+.next { max-width: 78ch }
+.details { padding-block: 42px; max-width: 80ch }
+.details summary { cursor: pointer; font-size: 1.22rem; font-weight: 750 }
+.details p { margin-top: 12px }
+footer { border-top: 1px solid var(--line); padding-block: 20px 36px; font-size: .875rem }
+.to-top { position: fixed; right: 16px; bottom: 16px; z-index: 3; background: #1b253d; color: #fff; text-decoration: none; border-radius: 9px; padding: 10px 15px; font-size: .9rem; font-weight: 700; box-shadow: 0 4px 14px #0003 }
+.to-top[hidden] { display: none }
+#top:focus { outline: none }
+@media (max-width: 900px) { .wrap { width: calc(100% - 48px) } }
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 32px) }
+  .hero, .work ol, .finding-grid { grid-template-columns: minmax(0, 1fr) }
+  .hero, .work, .findings { padding-block: 35px 41px }
+  .intro { margin-block: 14px 13px }
+  .screenshot { aspect-ratio: 1 / 1.12 }
+  footer { padding-bottom: 65px }
+}
+
+.actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 17px }
+.actions a[download] { color: var(--accent); font-size: .92rem; font-weight: 650 }
+
+.report-links { margin-block: 13px 0 }
+.report-links + .report-links { margin-top: 1px }
+.finding-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.finding-grid dt { font-size: clamp(1.7rem, 3.2vw, 2.85rem) }
+@media (max-width: 720px) { .finding-grid { grid-template-columns: minmax(0, 1fr) } }
+</style>
+</head>
+
+
+<body id="top" tabindex="-1">
+<header class="wrap top">
+  <a href="/portfolio/about/" data-local="../../../dlya_portfolio/about/index.html">На главную</a>
+  <span>Кейс из портфолио</span>
+</header>
+<main>
+  <section class="wrap hero" aria-labelledby="case-title">
+    <div>
+      <p class="eyebrow">Исследование рынка труда</p>
+      <h1 id="case-title">Рынок вакансий hh.ru и бланк интервью</h1>
+      <p class="intro">Рекрутер вручную сравнивал вакансии и ожидания кандидатов по городу. Я собрала сводку, которая помогла выбрать название вакансии и предложить варианты зарплатной вилки.</p>
+      <div class="platforms"><p><strong>Площадка</strong> · hh.ru, открытые вакансии и резюме через API.</p></div>
+      <div class="actions report-links">
+        <a class="button" href="2026-12-02_svodka.html">Открыть сводку рынка</a>
+        <a href="2026-12-02_svodka_rynka_portfolio_v2.xlsx" download>Скачать сводку XLSX</a>
+      </div>
+      <div class="actions report-links">
+        <a class="button" href="2026-12-02_intervyu.html">Открыть бланк интервью</a>
+        <a href="2026-12-02_blank_intervyu_portfolio_v2.xlsx" download>Скачать бланк XLSX</a>
+      </div>
+    </div>
+    <figure class="preview">
+      <picture class="screenshot">
+        <source media="(max-width: 720px)" srcset="snimki/2026-12-02_hh_390.png">
+        <img src="snimki/2026-12-02_hh_1_1440.png" width="1440" height="900" alt="Лист «Свод» с зарплатами по вакансиям и ожиданиями кандидатов">
+      </picture>
+      <figcaption>Сводка от 29 октября 2026 года. Город и работодатели обезличены.</figcaption>
+    </figure>
+  </section>
+
+  <section class="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <h2 id="work-title">Как собрала сводку для рекрутера</h2>
+      <ol>
+        <li><h3>Уточнила профиль с руководителем</h3><p>Пустой бланк интервью помогает зафиксировать задачи сотрудника и требования до начала поиска. Для сводки разделила критерии на обязательные и желательные.</p></li>
+        <li><h3>Настроила сбор по городу</h3><p>Готовый коннектор искал только резюме. Для сбора вакансий написала свой скрипт. Он ищет по выбранному городу и считает повтор между названиями один раз.</p></li>
+        <li><h3>Выбрала название по выдаче</h3><p>По запросу «Оператор производственной линии» hh.ru выдавал вакансии станочников. Сравнила выдачу по четырём названиям. Для публикации выбрали «Транспортировщик-упаковщик на мебельную фабрику».</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="findings" aria-labelledby="finding-title">
+    <div class="wrap">
+      <h2 id="finding-title">Сколько предлагает рынок и чего ждут кандидаты</h2>
+      <dl class="finding-grid">
+        <div><dt>62&nbsp;350&nbsp;₽</dt><dd>медиана по 92 зарплатам в вакансиях конкурентов. Середина нашей вилки — 64&nbsp;000&nbsp;₽, на 3% выше.</dd></div>
+        <div><dt>70&nbsp;000&nbsp;₽</dt><dd>медиана по 50 ожиданиям кандидатов из групп «Подходит» и «Частично». Середина нашей вилки на 9% ниже.</dd></div>
+        <div><dt>10 из 50</dt><dd>кандидатов из этих групп укладывались в верхнюю границу вилки 68&nbsp;000&nbsp;₽. Это 20% выборки.</dd></div>
+      </dl>
+      <p class="next">Варианты вилки вынесла на лист «Зарплата», где можно посмотреть, как меняется доля кандидатов при другой верхней границе.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <details class="details">
+      <summary>Моя роль, выборка и статус</summary>
+      <p>Я согласовала профиль сравнения, собрала данные и подготовила сводку для рекрутера и нанимающего руководителя.</p>
+      <p>На 29.10.2026 в выборке без повторов — 136 вакансий и 1&nbsp;676 резюме из одного города hh.ru. Резюме собраны за 30 дней. Для медиан использовали записи с указанными суммами.</p>
+      <p>Для нового процесса подготовила пустой бланк интервью с руководителем и регламент рекрутера из пяти шагов. Дневной порог поиска резюме оставался открытым вопросом.</p>
+    </details>
+  </div>
+</main>
+<footer><div class="wrap"><a href="/portfolio/about/" data-local="../../../dlya_portfolio/about/index.html">Вернуться к портфолио</a></div></footer>
+<a class="to-top" href="#top" hidden>↑ Наверх</a>
+<script>
+if (location.protocol === 'file:') {
+  for (const link of document.querySelectorAll('a[data-local]')) {
+    link.href = link.dataset.local;
+  }
+}
+const topLink = document.querySelector('.to-top');
+const updateTopLink = () => { topLink.hidden = window.scrollY < 320; };
+window.addEventListener('scroll', updateTopLink, { passive: true });
+window.addEventListener('pageshow', updateTopLink);
+updateTopLink();
+</script>
+</body>
+</html>
