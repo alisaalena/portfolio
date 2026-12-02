@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сайт: от трёх исследований к ТЗ и поиску подрядчика</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f7f5ef;
+  --surface: #fff;
+  --ink: #171d2d;
+  --muted: #4c566a;
+  --accent: #244bd2;
+  --line: #dedfdc;
+  font: 16px/1.55 "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; color: var(--ink); background: var(--paper) }
+a { color: inherit; text-underline-offset: .24em }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+h1, h2, h3, p, figure, dl, dd { margin: 0 }
+h1, h2 { font-weight: 750; line-height: 1.04; letter-spacing: -.05em }
+h1 { font-size: clamp(2.4rem, 4.65vw, 4.4rem) }
+h2 { font-size: clamp(1.95rem, 3.8vw, 3.25rem) }
+h3, dt { font-size: 1.2rem; line-height: 1.25; font-weight: 700 }
+.wrap { width: min(1240px, calc(100% - 96px)); margin-inline: auto }
+.top { display: flex; justify-content: space-between; gap: 12px; padding-block: 20px; border-bottom: 1px solid var(--line); font-size: .875rem; font-weight: 650 }
+.top span, .intro, figcaption, .research p, .details p { color: var(--muted) }
+.hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(24px, 4vw, 58px); padding-block: 52px 63px }
+.eyebrow { color: var(--accent); font-size: .875rem; font-weight: 750; margin-bottom: 15px }
+.intro { max-width: 46ch; font-size: 1.11rem; margin-block: 19px 24px }
+.ploshchadki { display: inline-block; margin: 0 0 22px; padding: 6px 12px; border: 1px solid currentColor; border-radius: 18px; font-size: .9rem; font-weight: 650 }
+.button { display: inline-flex; min-height: 47px; align-items: center; padding: 10px 18px; border-radius: 8px; text-decoration: none; background: var(--accent); color: #fff; font-weight: 700 }
+.button:hover { background: #193aae }
+.preview { padding: clamp(11px, 2.4vw, 26px); border-radius: 18px; background: #dce5fc }
+.screenshot { display: block; overflow: hidden; aspect-ratio: 1.6; border: 1px solid #b9c9ed; border-radius: 9px; background: #f1f1ed; box-shadow: 0 12px 28px #1e355c20 }
+.screenshot img { display: block; width: 100%; height: auto }
+figcaption { margin-top: 11px; font-size: .88rem }
+.research { background: var(--surface); padding-block: 52px 60px; border-block: 1px solid var(--line) }
+.research ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 42px); margin: 24px 0 0; padding: 0; list-style: none }
+.research li { padding-top: 14px; border-top: 2px solid #cbd6fb }
+.research p { margin-top: 8px }
+.decisions { background: #1b253d; color: #fff; padding-block: 52px 60px }
+.decisions dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 4vw, 54px); max-width: 1050px; margin-top: 25px }
+.decisions dl div { border-top: 2px solid #aebeff; padding-top: 14px }
+.decisions dd { margin-top: 8px; color: #e3e9f8 }
+.decisions small { display: block; margin-top: 10px; color: #c6d4f1; font-size: .84rem }
+.details { padding-block: 42px; max-width: 80ch }
+.details summary { cursor: pointer; font-size: 1.22rem; font-weight: 750 }
+.details p { margin-top: 12px }
+footer { border-top: 1px solid var(--line); padding-block: 20px; font-size: .875rem }
+@media (max-width: 900px) { .wrap { width: calc(100% - 48px) } }
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 32px) }
+  .hero, .research ol, .decisions dl { grid-template-columns: minmax(0, 1fr) }
+  .hero, .research, .decisions { padding-block: 35px 41px }
+  .intro { margin-block: 14px 18px }
+  .screenshot { aspect-ratio: 1 / 1.12 }
+}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a href="/portfolio/about/" data-local="../../../dlya_portfolio/about/index.html">На главную</a>
+  <span>Кейс из портфолио</span>
+</header>
+<main>
+  <section class="wrap hero" aria-labelledby="case-title">
+    <div>
+      <p class="eyebrow">Бизнес-анализ интернет-магазина</p>
+      <h1 id="case-title">Сайт: от трёх исследований к ТЗ и поиску подрядчика</h1>
+      <p class="intro">Руководство хотело понять, где сайт теряет покупателей и что исправить в первую очередь. Я сопоставила результаты трёх исследований, собрала отчёт для руководства и перевела выводы в задачи для подрядчика.</p>
+      <p class="ploshchadki">Площадка: собственный интернет-магазин · данные сведены из трёх систем — Метрика, CRM, 1С</p>
+      <a class="button" href="2026-12-02_otchet.html">Открыть отчёт исследований</a>
+    </div>
+    <figure class="preview">
+      <picture class="screenshot">
+        <source media="(max-width: 720px)" srcset="snimki/2026-12-02_index_390.png">
+        <img src="snimki/2026-12-02_index_1440.png" width="1440" height="900" alt="Главная страница рабочего отчёта с исследованиями удобства сайта, пути клиента и модели продвижения">
+      </picture>
+      <figcaption>Снимок рабочего отчёта. Названия и внутренние показатели в демо адаптированы.</figcaption>
+    </figure>
+  </section>
+
+  <section class="research" aria-labelledby="research-title">
+    <div class="wrap">
+      <h2 id="research-title">Что я проверила</h2>
+      <ol>
+        <li><h3>Удобство сайта</h3><p>Проверила сайт по чек-листу из 152 пунктов и сравнила его с 10 мебельными сайтами рейтинга. Выделила проблемы оформления заказа и доставки, которые стоило исправить в первую очередь.</p></li>
+        <li><h3>Путь клиента</h3><p>Сверила данные Метрики, RetailCRM и 1С. Выяснила, какие события корзины и входа не передаются в CRM и где в измерении пути есть пробелы.</p></li>
+        <li><h3>Модель продвижения</h3><p>Прошла путь покупателя в 7 магазинах других ниш. Сопоставила, как они показывают доставку, объясняют бонусы и возвращают покупателей к заказу.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="decisions" aria-labelledby="decisions-title">
+    <div class="wrap">
+      <h2 id="decisions-title">Что сделала с выводами</h2>
+      <dl>
+        <div><dt>ТЗ по этапам</dt><dd>Разделила доработки по приоритету, чтобы подрядчик мог оценивать их этапами. Передала ТЗ на оценку трудозатрат.</dd><small>Статус · ТЗ передано на оценку</small></div>
+        <div><dt>Отбор подрядчиков</dt><dd>Зафиксировала требования к команде по сайту, действующей 1С и интеграциям. Подготовила критерии, анкету до встречи и реестр воронки. Первые ответы разбираются.</dd><small>Статус · поиск продолжается</small></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <details class="details">
+      <summary>Моя роль, выборка и границы</summary>
+      <p>Я вела бизнес-анализ. Для коммерческого директора собрала общий отчёт с выводами и решениями к обсуждению. Для команды сайта, менеджеров и подрядчика оставила рабочие разделы с задачами и правилами.</p>
+      <p>Выборка удобства — наш сайт и 10 мебельных сайтов из рейтинга. Для продвижения — 7 магазинов других ниш. Путь покупателя сверяла по данным за год из Метрики, RetailCRM и 1С. Точные окна и источники указаны в разделах отчёта.</p>
+      <p>Демо показывает тот же отчёт с адаптированными данными. ТЗ и поиск подрядчика здесь описаны как следующие этапы работы с выводами.</p>
+    </details>
+  </div>
+</main>
+<footer><div class="wrap"><a href="/portfolio/about/" data-local="../../../dlya_portfolio/about/index.html">Вернуться к портфолио</a></div></footer>
+<script>
+if (location.protocol === 'file:') {
+  for (const link of document.querySelectorAll('a[data-local]')) {
+    link.href = link.dataset.local;
+  }
+}
+</script>
+</body>
+</html>
