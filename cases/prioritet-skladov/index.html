@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Приоритет складов Ozon: сначала FBS, потом Real FBS</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f7f5ef;
+  --ink: #171d2d;
+  --muted: #4c566a;
+  --accent: #244bd2;
+  --line: #dedfdc;
+  font: 16px/1.55 "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; color: var(--ink); background: var(--paper) }
+a { color: inherit; text-underline-offset: .24em }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+h1, h2, h3, p, figure, dl, dd { margin: 0 }
+h1, h2 { font-weight: 750; line-height: 1.04; letter-spacing: -.05em }
+h1 { font-size: clamp(2.45rem, 4.65vw, 4.4rem) }
+h2 { font-size: clamp(1.95rem, 3.8vw, 3.2rem) }
+h3, dt { font-size: 1.2rem; line-height: 1.25; font-weight: 700 }
+.wrap { width: min(1240px, calc(100% - 96px)); margin-inline: auto }
+.top { display: flex; justify-content: space-between; gap: 12px; padding-block: 20px; border-bottom: 1px solid var(--line); font-size: .875rem; font-weight: 650 }
+.top span, .intro, figcaption, .work p, .details p { color: var(--muted) }
+.hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(24px, 4vw, 58px); padding-block: 52px 63px }
+.eyebrow { color: var(--accent); font-size: .875rem; font-weight: 750; margin-bottom: 15px }
+.intro { max-width: 46ch; font-size: 1.1rem; margin-block: 18px 15px }
+.platforms { display: grid; gap: 7px; padding: 11px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .93rem }
+.platforms strong { color: var(--ink) }
+.button { display: inline-flex; min-height: 47px; align-items: center; margin-top: 11px; padding: 10px 18px; border-radius: 8px; text-decoration: none; background: var(--accent); color: #fff; font-weight: 700 }
+.button:hover { background: #193aae }
+.preview { padding: clamp(11px, 2.4vw, 26px); border-radius: 18px; background: #dce5fc }
+.screenshot { display: block; overflow: hidden; aspect-ratio: 1.6; border: 1px solid #b9c9ed; border-radius: 9px; background: #f1f1ed; box-shadow: 0 12px 28px #1e355c20 }
+.screenshot img { display: block; width: 100%; height: auto }
+figcaption { margin-top: 11px; font-size: .88rem }
+.work { background: #fff; padding-block: 52px 60px; border-block: 1px solid var(--line) }
+.work ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 42px); margin: 24px 0 0; padding: 0; list-style: none }
+.work li { padding-top: 14px; border-top: 2px solid #cbd6fb }
+.work p { margin-top: 8px }
+.findings { background: #1b253d; color: #fff; padding-block: 53px 60px }
+.finding-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 4vw, 55px); max-width: 970px; margin-block: 22px 15px }
+.finding-grid div { border-top: 2px solid #aebeff; padding-top: 13px }
+.finding-grid dt { font-size: clamp(1.8rem, 3.5vw, 3.45rem); letter-spacing: -.045em }
+.finding-grid dd, .next { color: #e3e9f8; margin-top: 7px }
+.next { max-width: 78ch }
+.details { padding-block: 42px; max-width: 80ch }
+.details summary { cursor: pointer; font-size: 1.22rem; font-weight: 750 }
+.details p { margin-top: 12px }
+footer { border-top: 1px solid var(--line); padding-block: 20px 36px; font-size: .875rem }
+.to-top { position: fixed; right: 16px; bottom: 16px; z-index: 3; background: #1b253d; color: #fff; text-decoration: none; border-radius: 9px; padding: 10px 15px; font-size: .9rem; font-weight: 700; box-shadow: 0 4px 14px #0003 }
+.to-top[hidden] { display: none }
+#top:focus { outline: none }
+@media (max-width: 900px) { .wrap { width: calc(100% - 48px) } }
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 32px) }
+  .hero, .work ol, .finding-grid { grid-template-columns: minmax(0, 1fr) }
+  .hero, .work, .findings { padding-block: 35px 41px }
+  .intro { margin-block: 14px 13px }
+  .screenshot { aspect-ratio: 1 / 1.12 }
+  footer { padding-bottom: 65px }
+}
+
+.actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 17px }
+.actions a[download] { color: var(--accent); font-size: .92rem; font-weight: 650 }
+</style>
+</head>
+
+<body id="top" tabindex="-1">
+<header class="wrap top">
+  <a href="/portfolio/about/" data-local="../../../dlya_portfolio/about/index.html">На главную</a>
+  <span>Кейс из портфолио</span>
+</header>
+<main>
+  <section class="wrap hero" aria-labelledby="case-title">
+    <div>
+      <p class="eyebrow">Логистика маркетплейса</p>
+      <h1 id="case-title">Приоритет складов Ozon: сначала FBS, потом Real FBS</h1>
+      <p class="intro">При остатке в одну штуку товар мог уйти в заказы по двум схемам доставки. Я пересчитала порядок складов и проверила по выгрузке из кабинета, что Ozon применил новые приоритеты.</p>
+      <div class="platforms"><p><strong>Площадка</strong> · Ozon</p></div>
+      <div class="actions">
+        <a class="button" href="2026-12-02_otchet.html">Открыть отчёт</a>
+        <a href="2026-12-02_demo_otchet_prioritetov.xlsx" download>Скачать отчёт XLSX</a>
+      </div>
+    </div>
+    <figure class="preview">
+      <picture class="screenshot">
+        <source media="(max-width: 720px)" srcset="snimki/2026-12-02_sklady_390.png">
+        <img src="snimki/2026-12-02_sklady_1_1440.png" width="1440" height="900" alt="Лист «Порядок» отчёта о приоритетах складов Ozon">
+      </picture>
+      <figcaption>Лист «Порядок» из отчёта от 21 октября 2026 года. Названия городов наших складов заменены буквами.</figcaption>
+    </figure>
+  </section>
+
+  <section class="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <h2 id="work-title">Как пересчитала приоритеты</h2>
+      <ol>
+        <li><h3>Задала порядок складов</h3><p>Для каждого региона сначала идут склады FBS по удалённости, затем Real FBS. Если у города есть DBS, он стоит прямо перед Real FBS этого города.</p></li>
+        <li><h3>Уточнила исключения до загрузки</h3><p>Первый расчёт пометила «не загружать» и отправила менеджеру с вопросами. После ответов скрипт пересчитал только колонки «Приоритет» в свежем шаблоне Ozon.</p></li>
+        <li><h3>Повторно выгрузила шаблон</h3><p>После загрузки скачала шаблон из кабинета и сверила его с расчётом. При сверке обнаружились новые области Казахстана. Для них подготовила отдельный файл.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="findings" aria-labelledby="finding-title">
+    <div class="wrap">
+      <h2 id="finding-title">Проверила результат в кабинете Ozon</h2>
+      <dl class="finding-grid">
+        <div><dt>5&nbsp;167 из 5&nbsp;167</dt><dd>пар «регион — склад» совпали при сверке после загрузки 21 октября.</dd></div>
+        <div><dt>5 магазинов</dt><dd>получили файлы на загрузку. К каждому подготовила сообщение для менеджера.</dd></div>
+      </dl>
+      <p class="next">Итог двухнедельной проверки отмен в журнале проекта отсутствует.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <details class="details">
+      <summary>Моя роль, объём расчёта и статус</summary>
+      <p>Я собрала требования, описала правила расчёта, подготовила файлы и провела сверку после загрузки.</p>
+      <p>Расчёт от 21 октября охватывал 178 строк шаблона Ozon, включая строку без региона. В отчёте 4&nbsp;867 изменений относительно исходного шаблона. Число 5&nbsp;167 относится к отдельной сверке с выгрузкой после загрузки.</p>
+      <p>Обе загрузки 21 октября прошли без ошибок. Позже менеджер протестировал ручную перестановку складов в одном регионе. Итог теста в материалах кейса отсутствует.</p>
+    </details>
+  </div>
+</main>
+<footer><div class="wrap"><a href="/portfolio/about/" data-local="../../../dlya_portfolio/about/index.html">Вернуться к портфолио</a></div></footer>
+<a class="to-top" href="#top" hidden>↑ Наверх</a>
+<script>
+if (location.protocol === 'file:') {
+  for (const link of document.querySelectorAll('a[data-local]')) {
+    link.href = link.dataset.local;
+  }
+}
+const topLink = document.querySelector('.to-top');
+const updateTopLink = () => { topLink.hidden = window.scrollY < 320; };
+window.addEventListener('scroll', updateTopLink, { passive: true });
+window.addEventListener('pageshow', updateTopLink);
+updateTopLink();
+</script>
+</body>
+</html>
