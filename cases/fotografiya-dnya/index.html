@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Фотография рабочего дня: учёт рабочего времени</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f7f5ef;
+  --ink: #171d2d;
+  --muted: #4c566a;
+  --accent: #244bd2;
+  --line: #dedfdc;
+  font: 16px/1.55 "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; color: var(--ink); background: var(--paper) }
+a { color: inherit; text-underline-offset: .24em }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+h1, h2, h3, p, figure, dl, dd { margin: 0 }
+h1, h2 { font-weight: 750; line-height: 1.04; letter-spacing: -.05em }
+h1 { font-size: clamp(2.45rem, 4.65vw, 4.4rem) }
+h2 { font-size: clamp(1.95rem, 3.8vw, 3.2rem) }
+h3, dt { font-size: 1.2rem; line-height: 1.25; font-weight: 700 }
+.wrap { width: min(1240px, calc(100% - 96px)); margin-inline: auto }
+.top { display: flex; justify-content: space-between; gap: 12px; padding-block: 20px; border-bottom: 1px solid var(--line); font-size: .875rem; font-weight: 650 }
+.top span, .intro, figcaption, .work p, .details p { color: var(--muted) }
+.hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(24px, 4vw, 58px); padding-block: 52px 63px }
+.eyebrow { color: var(--accent); font-size: .875rem; font-weight: 750; margin-bottom: 15px }
+.intro { max-width: 46ch; font-size: 1.1rem; margin-block: 18px 15px }
+.platforms { display: grid; gap: 7px; padding: 11px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .93rem }
+.platforms strong { color: var(--ink) }
+.button { display: inline-flex; min-height: 47px; align-items: center; margin-top: 11px; padding: 10px 18px; border-radius: 8px; text-decoration: none; background: var(--accent); color: #fff; font-weight: 700 }
+.button:hover { background: #193aae }
+.preview { padding: clamp(11px, 2.4vw, 26px); border-radius: 18px; background: #dce5fc }
+.screenshot { display: block; overflow: hidden; aspect-ratio: 1.6; border: 1px solid #b9c9ed; border-radius: 9px; background: #f1f1ed; box-shadow: 0 12px 28px #1e355c20 }
+.screenshot img { display: block; width: 100%; height: auto }
+figcaption { margin-top: 11px; font-size: .88rem }
+.work { background: #fff; padding-block: 52px 60px; border-block: 1px solid var(--line) }
+.work ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 42px); margin: 24px 0 0; padding: 0; list-style: none }
+.work li { padding-top: 14px; border-top: 2px solid #cbd6fb }
+.work p { margin-top: 8px }
+.findings { background: #1b253d; color: #fff; padding-block: 53px 60px }
+.finding-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 4vw, 55px); max-width: 970px; margin-block: 22px 15px }
+.finding-grid div { border-top: 2px solid #aebeff; padding-top: 13px }
+.finding-grid dt { font-size: clamp(1.8rem, 3.5vw, 3.45rem); letter-spacing: -.045em }
+.finding-grid dd, .next { color: #e3e9f8; margin-top: 7px }
+.next { max-width: 78ch }
+.details { padding-block: 42px; max-width: 80ch }
+.details summary { cursor: pointer; font-size: 1.22rem; font-weight: 750 }
+.details p { margin-top: 12px }
+footer { border-top: 1px solid var(--line); padding-block: 20px 36px; font-size: .875rem }
+.to-top { position: fixed; right: 16px; bottom: 16px; z-index: 3; background: #1b253d; color: #fff; text-decoration: none; border-radius: 9px; padding: 10px 15px; font-size: .9rem; font-weight: 700; box-shadow: 0 4px 14px #0003 }
+.to-top[hidden] { display: none }
+#top:focus { outline: none }
+@media (max-width: 900px) { .wrap { width: calc(100% - 48px) } }
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 32px) }
+  .hero, .work ol, .finding-grid { grid-template-columns: minmax(0, 1fr) }
+  .hero, .work, .findings { padding-block: 35px 41px }
+  .intro { margin-block: 14px 13px }
+  .screenshot { aspect-ratio: 1 / 1.12 }
+  footer { padding-bottom: 65px }
+}
+
+.roles { padding-block: 48px; background: #fff; border-bottom: 1px solid var(--line) }
+.roles dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); gap: 20px; margin-top: 21px }
+.roles dl div { border-top: 2px solid #cbd6fb; padding-top: 12px }
+.roles dd { margin-top: 5px; color: var(--muted) }
+.status { padding-block: 34px 42px }
+.status h2 { margin-bottom: 14px }
+.status p { max-width: 76ch }
+</style>
+</head>
+
+<body id="top" tabindex="-1">
+<header class="wrap top">
+  <a href="/portfolio/about/" data-local="../../../dlya_portfolio/about/index.html">На главную</a>
+  <span>Кейс из портфолио</span>
+</header>
+<main>
+  <section class="wrap hero" aria-labelledby="case-title">
+    <div>
+      <p class="eyebrow">Анализ бизнес-процессов</p>
+      <h1 id="case-title">Фотография рабочего дня: учёт рабочего времени</h1>
+      <p class="intro">Как увидеть работу, которой нет в описании роли? Я разобрала инструмент с HR-конференции и собрала прототип для замера времени на стыке двух команд.</p>
+      <div class="platforms" aria-label="Площадка и источник данных">
+        <p><strong>Площадка</strong> · внутренний веб-сервис компании.</p>
+        <p><strong>Данные</strong> · для замера предусмотрены записи сотрудников в сервисе. Сводка в демо собрана на вымышленных данных.</p>
+      </div>
+      <a class="button" href="2026-12-02_servis.html">Открыть сервис</a>
+    </div>
+    <figure class="preview">
+      <picture class="screenshot">
+        <source media="(max-width: 720px)" srcset="snimki/2026-12-02_390.png">
+        <img src="snimki/2026-12-02_sotrudnik_1366.png" width="1366" height="900" alt="Раздел сотрудника в исходном макете: выбор роли и записи рабочего дня">
+      </picture>
+      <figcaption>Экран сотрудника в кликабельном макете. В демо можно переключаться между пятью ролями.</figcaption>
+    </figure>
+  </section>
+
+  <section class="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <h2 id="work-title">Как появился свой сервис</h2>
+      <ol>
+        <li><h3>Разобрала инструмент с конференции</h3><p>Он собирал личные записи о рабочем дне и требовал ФИО. Для нашей задачи этого было мало: руководителю нужна сводка команды и понимание, где менять процесс.</p></li>
+        <li><h3>Спроектировала замер по процессу</h3><p>Первой связкой выбрали «Фотоворонку» — работу менеджеров площадок и дизайнеров карточек. Сотрудник отмечает время по матрице работ своей роли. Категория «Другое» помогает увидеть задачи, которые в матрицу не попали.</p></li>
+        <li><h3>Собрала прототип и предложение</h3><p>Заложила промежуточную сводку с первого дня замера. В предложении руководителю разложила работу на этапы: обследование связки, подготовка сервиса, тесты, замер и разбор итогов.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="roles" aria-labelledby="roles-title">
+    <div class="wrap">
+      <h2 id="roles-title">Что видит каждая роль</h2>
+      <dl>
+        <div><dt>Сотрудник</dt><dd>Записывает свой рабочий день.</dd></div>
+        <div><dt>Руководитель отдела</dt><dd>Видит, как команда заполняет замер.</dd></div>
+        <div><dt>Отдел кадров</dt><dd>Готовит данные об участниках замера.</dd></div>
+        <div><dt>Аналитик</dt><dd>Разбирает сводку и готовит предложения по операциям.</dd></div>
+        <div><dt>Руководство</dt><dd>Получает выводы по процессу и принимает решения.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap status" aria-labelledby="status-title">
+    <h2 id="status-title">Статус проекта</h2>
+    <p>Я вела задачу как бизнес-аналитик. Прототип собран и проверен в браузере. Предложение руководителю ждёт согласования. Пилот ещё не проводился.</p>
+  </section>
+</main>
+<footer><div class="wrap"><a href="/portfolio/about/" data-local="../../../dlya_portfolio/about/index.html">Вернуться к портфолио</a></div></footer>
+<a class="to-top" href="#top" hidden>↑ Наверх</a>
+<script>
+if (location.protocol === 'file:') {
+  for (const link of document.querySelectorAll('a[data-local]')) {
+    link.href = link.dataset.local;
+  }
+}
+const topLink = document.querySelector('.to-top');
+const updateTopLink = () => { topLink.hidden = window.scrollY < 320; };
+window.addEventListener('scroll', updateTopLink, { passive: true });
+window.addEventListener('pageshow', updateTopLink);
+updateTopLink();
+</script>
+</body>
+</html>
