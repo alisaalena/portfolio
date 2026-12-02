@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEMO — Комод · Анализ категории</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 532 600'><rect x='40' y='40' width='452' height='179' rx='20' fill='%23D32E12'/><text x='266' y='585' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='330' fill='%2316181d' text-anchor='middle'>КМ</text></svg>">
+<style>
+:root{
+  --bg:#FAFAFA;--surface:#FFFFFF;--surface-2:#F4F5F7;
+  --text:#111827;--text-2:#6B7280;--text-3:#9CA3AF;
+  --border:#ECEEF2;--accent:#5B5CEB;--accent-hover:#4B4CD6;--oak:#BE8A5A;
+  --sage:#5E7A5B;--amber:#B0812E;--err:#B0443E;
+  --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --sh-sm:0 1px 2px rgba(15,23,42,.04);--sh:0 2px 8px rgba(15,23,42,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums}
+.screen{max-width:860px;margin:0 auto;padding:40px 40px 72px}
+.backnav{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-2);
+  text-decoration:none;font-weight:500;margin-bottom:18px;transition:color .15s}
+.backnav:hover{color:var(--accent)}
+
+/* контекст-строка */
+.ctx{display:flex;justify-content:space-between;align-items:baseline;
+  font-size:12px;color:var(--text-3);padding-bottom:24px;border-bottom:1px solid var(--border)}
+.ctx .brand{letter-spacing:.5px;text-transform:uppercase;font-weight:600;color:var(--text-2)}
+
+/* заголовок + вердикт */
+.head{margin-top:32px}
+.cat{font-size:13px;color:var(--text-3);letter-spacing:.3px}
+.head h1{font-size:32px;font-weight:700;letter-spacing:-.02em;margin:4px 0 14px}
+.verdict{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;color:var(--text)}
+.verdict .dot{width:9px;height:9px;border-radius:50%;background:var(--sage)}
+.verdict .sep{color:var(--border)}
+.verdict .prio{color:var(--text-2);font-weight:500}
+
+/* ГЕРОЙ — одно доминирующее число */
+.hero{margin-top:32px}
+.hero-num{font-size:clamp(52px,9vw,76px);font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--text)}
+.hero-num .u{font-size:.32em;font-weight:600;color:var(--text-3);letter-spacing:0}
+.hero-num .up{font-size:.34em;font-weight:700;color:var(--sage);letter-spacing:0;margin-left:8px}
+.oak-line{width:72px;height:3px;background:var(--oak);border:none;border-radius:3px;margin:20px 0 18px}
+.decision{font-size:17px;color:var(--text);max-width:560px;line-height:1.5}
+.decision b{font-weight:600}
+
+/* метрики поддержки — тише героя, табличные */
+.metrics{display:flex;flex-wrap:wrap;gap:36px;margin-top:28px}
+.metric .mv{font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1}
+.metric .mv .u{font-size:.5em;font-weight:600;color:var(--text-3);margin-left:3px}
+.metric .ml{font-size:12px;color:var(--text-2);margin-top:7px;letter-spacing:.2px}
+
+/* доверие — сдержанно, с раскрытием рядом */
+.conf{margin-top:28px;padding:16px 18px;background:var(--surface);box-shadow:var(--sh-sm);border-radius:12px}
+.conf-top{display:flex;align-items:center;gap:10px}
+.conf-badge{font-size:13px;font-weight:700;color:var(--text);display:inline-flex;align-items:center;gap:8px}
+.conf-badge .tick{width:3px;height:14px;background:var(--oak);border-radius:2px;display:inline-block}
+.conf-label{font-size:13px;color:var(--text-2)}
+details.conf-more{margin-top:0}
+details.conf-more>summary{cursor:pointer;list-style:none;font-size:12px;color:var(--accent);font-weight:600;margin-left:auto}
+details.conf-more>summary::-webkit-details-marker{display:none}
+details.conf-more>summary::before{content:"▸ почему"}
+details.conf-more[open]>summary::before{content:"▾ почему"}
+.conf-body{font-size:13px;color:var(--text-2);line-height:1.8;margin-top:12px}
+.conf-body .ok{color:var(--sage);font-weight:600}
+.conf-body .wait{color:var(--amber);font-weight:600}
+
+/* действия */
+.sect-h{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-3);
+  font-weight:700;margin:44px 0 16px}
+.acts{display:flex;flex-direction:column;gap:8px}
+.act{display:grid;grid-template-columns:24px 1fr auto;gap:14px;align-items:center;
+  background:var(--surface);box-shadow:var(--sh-sm);border-radius:10px;padding:14px 16px}
+.act .n{font-size:13px;font-weight:700;color:var(--text-3);font-variant-numeric:tabular-nums}
+.act .t{font-size:14px;color:var(--text)}
+.act .when{font-size:12px;color:var(--text-3);white-space:nowrap}
+.lead-refs{font-size:12px;color:var(--text-3)}
+.lead-refs a{color:var(--accent);text-decoration:none;font-weight:500}
+.lead-refs a:hover{text-decoration:underline}
+
+/* CTA — следующий шаг исследования, не UI-кнопка */
+.cta{margin-top:28px}
+.cta-link{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;
+  color:var(--accent);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;
+  transition:border-color .15s}
+.cta-link:hover{border-bottom-color:var(--accent)}
+.cta-link .arw{transition:transform .15s}
+.cta-link:hover .arw{transform:translateX(3px)}
+.hero-label{font-size:12px;letter-spacing:.4px;color:var(--text-2);margin-bottom:10px}
+
+/* доказательная база — тихо, прогрессивное раскрытие */
+.evid{margin-top:44px;padding-top:24px;border-top:1px solid var(--border)}
+.evid-row{display:flex;flex-wrap:wrap;gap:10px}
+.evid-item{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2);
+  background:var(--surface);box-shadow:var(--sh-sm);border-radius:999px;padding:8px 14px}
+.evid-item b{color:var(--text);font-weight:600}
+.evid-note{font-size:12px;color:var(--text-3);margin-top:12px}
+
+.foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-3)}
+.wordmark{font-weight:700;position:relative;padding-bottom:5px;color:var(--text)}
+.wordmark::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--oak);border-radius:2px}
+@media(max-width:560px){.screen{padding:28px 20px 56px}.metrics{gap:24px}}
+
+/* — Второй слой: исследование ниже решения — */
+.sec{margin-top:48px}
+.pain{display:grid;grid-template-columns:auto 1fr;gap:12px;background:var(--surface);
+  box-shadow:var(--sh-sm);border-radius:10px;padding:14px 16px;margin-bottom:8px}
+.pain .pdot{width:9px;height:9px;border-radius:50%;margin-top:6px}
+.pain .ph{font-size:14px;font-weight:600;color:var(--text)}
+.pain .pp{font-size:13px;color:var(--text-2);margin-top:3px}
+.pain details{margin-top:8px}
+.pain summary{cursor:pointer;list-style:none;font-size:12px;color:var(--accent);font-weight:600}
+.pain summary::-webkit-details-marker{display:none}
+.pain summary::before{content:"▸ подробнее"}
+.pain details[open] summary::before{content:"▾ свернуть"}
+.pain .pmore{font-size:13px;color:var(--text-2);line-height:1.6;margin-top:8px}
+.pain-note{font-size:12px;color:var(--text-3);margin-top:10px;font-style:italic}
+.cj-step{display:grid;grid-template-columns:26px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}
+.cj-step:last-child{border-bottom:none}
+.cj-n{font-size:12px;font-weight:700;color:var(--text-3)}
+.cj-t{font-size:14px;font-weight:600;color:var(--text)}
+.cj-d{font-size:13px;color:var(--text-2);margin-top:3px}
+.cj-d b{color:var(--text);font-weight:600}
+.hyp{background:var(--surface);box-shadow:var(--sh-sm);border-radius:10px;padding:15px 16px;margin-bottom:8px}
+.hyp-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.hyp-n{font-size:13px;font-weight:700;color:var(--text-3)}
+.hyp-t{font-size:14px;font-weight:600;color:var(--text);flex:1}
+.hyp-p{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.hyp-p.a{background:var(--accent-weak);color:var(--accent-hover)}
+.hyp-p.b{background:var(--surface-2);color:var(--text-2)}
+.hyp-d{font-size:13px;color:var(--text-2);line-height:1.55}
+.hyp-d b{color:var(--text)}
+.gallery-link{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;
+  color:var(--accent);text-decoration:none;border-bottom:2px solid transparent;padding:4px 0}
+.gallery-link:hover{border-bottom-color:var(--accent)}
+.gallery-link .arw{transition:transform .15s}
+.gallery-link:hover .arw{transform:translateX(3px)}
+.jrnl{margin-top:16px}
+.jrnl>summary{cursor:pointer;list-style:none;font-size:13px;font-weight:600;color:var(--text-2)}
+.jrnl>summary::-webkit-details-marker{display:none}
+.jrnl>summary::before{content:"▸ "}
+.jrnl[open]>summary::before{content:"▾ "}
+.dtbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+.dtbl th{text-align:left;font-size:10px;letter-spacing:.4px;text-transform:uppercase;color:var(--text-2);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--border)}
+.dtbl td{padding:9px 10px;border-bottom:1px solid var(--border);color:var(--text-2);vertical-align:top}
+.dtbl td:first-child{color:var(--text)}
+
+.ctx{flex-wrap:wrap}
+.ctx .pdata{font-size:14px;font-weight:700;letter-spacing:.6px;
+  text-transform:uppercase;color:var(--oak);flex-basis:100%;
+  order:2;margin-top:6px}
+.ctx .pgen{font-size:11px;color:var(--text-3);order:3;
+  flex-basis:100%;margin-top:2px}
+.ctx .brand{order:1}
+.mk{fill:#D32E12;display:block;width:auto;flex:none}
+.ctx .brand{display:inline-flex;align-items:center;gap:.45em}
+.ctx .brand .mk{height:1.15em}
+.fmark{display:inline-flex;align-items:center;gap:.5em}
+.fmark .mk{height:15px}
+
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.head-l{min-width:0}
+.dl-wrap{text-align:right}
+.dl-btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:#fff;
+  font-size:14px;font-weight:600;padding:11px 20px;border-radius:9px;text-decoration:none;
+  white-space:nowrap;margin-top:4px;transition:background .15s,transform .1s;
+  box-shadow:0 1px 2px rgba(91,92,235,.28)}
+.dl-btn:hover{filter:brightness(1.08)}
+.dl-btn:active{transform:translateY(1px)}
+.dl-btn .ic{font-size:16px;line-height:1}
+.dl-sub{display:block;font-size:11px;font-weight:400;color:#D6D6FA;margin-top:2px}
+@media(max-width:640px){.head{flex-direction:column}.dl-wrap{text-align:left}}
+.asrt{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.asrt b{display:inline-flex;align-items:baseline;gap:6px;background:#F4F2ED;
+  border:1px solid #E3DFD5;border-radius:8px;padding:7px 12px;font-size:13px;
+  font-weight:600;color:var(--text-1)}
+.asrt b i{font-style:normal;font-weight:400;color:var(--text-3);font-size:12px}
+.asrt b.hi{background:#EDF3EC;border-color:#CFE0CC}
+.asrt-n{font-size:13px;color:var(--text-3);line-height:1.55;margin-top:10px}
+.act .typ{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.02em;
+  padding:2px 8px;border-radius:5px;margin-left:8px;vertical-align:1px;
+  background:#F0EFEA;color:var(--text-2)}
+.act .typ.err{background:#F7E9E8;color:var(--err)}
+.act .typ.amber{background:#F8F0DE;color:var(--amber)}
+.act .typ.sage{background:#EAF0E9;color:var(--sage)}
+.act .typ.accent{background:#EDEDFB;color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="screen">
+
+  <a class="backnav" href="#">← Все категории</a>
+
+  <div class="ctx">
+    <span class="brand"><svg class="mk" viewBox="0 0 532 259" aria-hidden="true"><rect x="40" y="40" width="452" height="179" rx="20"/></svg>DEMO · Ассортиментные решения</span>
+    <span class="pdata">Данные за АВГУСТ 2026</span>
+    <span class="pgen">рынок 28 дней · собрано 02.12.2026 06:02</span>
+  </div>
+
+  <div class="head">
+    <div class="head-l">
+      <div class="cat">Решение по категории</div>
+      <h1>Комод</h1>
+      <span class="verdict"><span class="dot" style="background:var(--amber)"></span> Входить пеленальным <span class="sep">·</span> <span class="prio">приоритет A</span></span>
+    </div>
+    <div class="dl-wrap">
+      <a class="dl-btn" href="#" title="в демо чек-лист Excel не выкладывается" download>
+        <span class="ic">↓</span>
+        <span>Чек-лист действий<span class="dl-sub">Excel · 8 задач · август 2026</span></span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-label">Рынок категории</div>
+    <div class="hero-num">1 118<span class="u"> млн ₽</span><span class="up">+28,3%</span></div>
+    <hr class="oak-line">
+    <div class="decision">Рынок 1 118 млн ₽ и <b>+28,3% к июлю</b> при нашей доле 0,812%. <b>Категорию тянут детские пеленальные комоды: шесть карточек ТОП-10 из десяти — и у нас нет ни одного.</b> Рынок раздроблён, топ-5 продавцов держат 13,1%, место есть. <b>Входим форматом, а не ценой:</b> по ₽/кг мы уже вдвое дороже рынка, удешевление здесь не рычаг.</div>
+  </div>
+
+  <div class="metrics"><div class="metric"><div class="mv">4,32<span class="u">млн ₽</span></div><div class="ml">наш оборот · заказано</div></div><div class="metric"><div class="mv">0,812<span class="u">%</span></div><div class="ml">доля рынка · прайс</div></div><div class="metric"><div class="mv">194,5<span class="u">₽/кг</span></div><div class="ml">медиана ТОП-10 · 10 из 10</div></div><div class="metric"><div class="mv">8,4<span class="u">%</span></div><div class="ml">отмены · прогон 12,5%</div></div></div>
+
+  <div class="conf">
+    <div class="conf-top">
+      <span class="conf-badge"><span class="tick"></span> Уровень доверия A</span>
+      <span class="conf-label">— все четыре источника первичные, порог не снижался</span>
+    </div>
+    <details class="conf-more" style="margin-top:10px">
+      <summary style="margin-left:0"></summary>
+      <div class="conf-body"><span class="ok">✓ Рынок · Ozon 28 дн · 04.08–31.08</span> · <span class="ok">✓ Наш оборот · файл А, пять аккаунтов</span> · <span class="ok">✓ Веса · 10 из 10 с экранов характеристик</span> · <span class="ok">✓ Отзывы · 4 629 текстов по 29 карточкам</span>. Выборка проверена не по подписи, а по самому срезу: лист _snapshot убывает по обороту монотонно от 4 822 617 до 111 733 ₽, нижняя граница совпадает с журналом прогона. Выборка «оборот», порог базовый 392 тыс, автоподбор не срабатывал. Веса сняты прогоном, 10 из 10, ни одного прочерка, K к подстановке не применялся. Отзывы собраны по всем 29 карточкам десяти моделей, порог 10 текстов проходят все, минимум 186. &lt;b&gt;Открытая строка:&lt;/b&gt; проверка «файл А минус свод = прайс одного из менеджеров» не сошлась. Разрыв 517 305 ₽ и 15 шт, прайс одного из менеджеров в файле А — 587 172 ₽ и 22 шт, недостача 178 935 ₽. Свод видит больше четырёх кабинетов, но меньше пяти; причина не установлена, на долю рынка не влияет — она считается от файла А.</div>
+    </details>
+  </div>
+
+<div class="sec"><div class="sect-h">Что у нас уже есть</div><div class="asrt"><b class="">24 <i>артикулов</i></b><b class="">17 <i>моделей</i></b><b class="hi">1.4 <i>цветов на модель</i></b><b class="">3 <i>аккаунтов задействовано</i></b><b class="">17 <i>с ящиками</i></b><b class="hi">22/16 мм <i>толщина ЛДСП</i></b></div><div class="asrt-n">Есть столешница/корпус 22 мм — толще типового рыночного 16–18 мм. Это готовое УТП, вопрос подачи, а не производства. Признаки формата считаются по названию — это подсказка, а не вердикт: общего ключа между нашими и чужими SKU не существует.</div></div>
+
+  <div class="sect-h">Что делать</div>
+  <div class="acts"><div class="act"><span class="n">1</span><span class="t">Запустить пеленальный комод со съёмной доской <span class="typ err">запуск</span> <span class="lead-refs">· пример: <a href="komod_galereya.html#lead3">Бренд А · Модель 1</a>, <a href="komod_galereya.html#lead2">Бренд Б · Модель 2</a></span></span><span class="when">2–3 мес</span></div><div class="act"><span class="n">2</span><span class="t">Добавить цветовые исполнения ходовым моделям <span class="typ err">запуск</span> <span class="lead-refs">· пример: <a href="komod_galereya.html#lead1">Бренд В · Модель 3</a>, <a href="komod_galereya.html#lead6">Бренд Г · Модель 4</a></span></span><span class="when">2–3 мес</span></div><div class="act"><span class="n">3</span><span class="t">Ввести доводчики в комплектацию <span class="typ err">качество</span> <span class="lead-refs">· пример: <a href="komod_galereya.html#lead1">Бренд В · Модель 3</a></span></span><span class="when">2–3 мес</span></div><div class="act"><span class="n">4</span><span class="t">Усилить упаковку углов и проложить детали <span class="typ err">качество</span> <span class="lead-refs">· пример: <a href="komod_galereya.html#lead9">Бренд Д</a></span></span><span class="when">1 мес</span></div><div class="act"><span class="n">5</span><span class="t">Положить уголок крепления к стене в комплект <span class="typ err">качество</span></span><span class="when">1 мес</span></div><div class="act"><span class="n">6</span><span class="t">Показать глубину ящика и разметку деталей на слайдах <span class="typ sage">контент</span> <span class="lead-refs">· пример: <a href="komod_galereya.html#lead5">Бренд Е · Модель 5</a></span></span><span class="when">1 нед</span></div><div class="act"><span class="n">7</span><span class="t">Вынести 17 мм в карточку как отличие от рынка <span class="typ sage">контент</span> <span class="lead-refs">· пример: <a href="komod_galereya.html#lead7">Бренд Ж</a></span></span><span class="when">1 нед</span></div><div class="act"><span class="n">8</span><span class="t">Дать в карточке инструкцию «вскройте и снимите видео» <span class="typ sage">контент</span></span><span class="when">1 нед</span></div></div>
+
+  <div class="cta">
+    <a class="cta-link" href="#issledovanie">Посмотреть исследование <span class="arw">→</span></a>
+  </div>
+
+  <div class="sec" id="issledovanie">
+    <div class="sect-h">Боли рынка · из отзывов и карточек ТОП-10</div>
+    <div class="pain"><span class="pdot" style="background:var(--err)"></span><div><div class="ph">Приезжает битым</div><div class="pp">1 118 упоминаний, 14,2% текстов, оценка темы 2,923 при фоне 3,102. На 1–2★ — 22,6%.</div><details><summary></summary><div class="pmore">Единственная тема, где массовая частота сочетается с провалом оценки. Коробка цела, детали побиты. Возврат часто срывается: упаковку уже утилизировали, а без штрих-кода на ней Ozon возврат не принимает. Лечится упаковкой, а не конструктивом.</div></details></div></div><div class="pain"><span class="pdot" style="background:var(--err)"></span><div><div class="ph">Зазоры и геометрия</div><div class="pp">244 упоминаний, 2,2%, оценка 2,598 — самая низкая в категории. На 1–2★ 22,7%.</div><details><summary></summary><div class="pmore">Отверстия под направляющие не совпадают, фасады встают неровно, ящики перекашивает. Редкая тема, но бьёт сильнее всех: это присадка, а не транспортировка.</div></details></div></div><div class="pain"><span class="pdot" style="background:var(--amber)"></span><div><div class="ph">Комплектация</div><div class="pp">469 упоминания, 3,9%, оценка 2,996, на 1–2★ 12,8%.</div><details><summary></summary><div class="pmore">Не хватает гвоздей, саморезов, эксцентриков, иногда мешка с фурнитурой целиком. Сборка встаёт на полпути — отсюда провал оценки при том, что сама сборка тему не роняет.</div></details></div></div><div class="pain"><span class="pdot" style="background:var(--amber)"></span><div><div class="ph">Хлипкость</div><div class="pp">216 упоминаний, 2,7%, оценка 4,226, на 1–2★ 32,8%.</div><details><summary></summary><div class="pmore">С массой изделия не связана: r = +0,080 по десяти моделям, и две худшие модели стоят по разные стороны шкалы — Модель 1 4,10% при 30,0 кг, НОНТОН 5,76% при 29,2 кг. Тест не разрешается: размах весов 2,76× против 4,3× и 4,7× в тех категориях, где связь находилась.</div></details></div></div><div class="pain"><span class="pdot" style="background:var(--amber)"></span><div><div class="ph">Запах</div><div class="pp">91 упоминаний, 1,7%, оценка 3,027, на 1–2★ 33,8%.</div><details><summary></summary><div class="pmore">Едкий запах ЛДСП и плёнки, держится неделями. В детском сценарии критичен: комод берут под новорождённого.</div></details></div></div><div class="pain"><span class="pdot" style="background:var(--sage)"></span><div><div class="ph">Сборка</div><div class="pp">3 673 упоминания, 36,0% — самая частая тема категории. Оценка 4,387 против фона 3,102, на 1–2★ 6,6%.</div><details><summary></summary><div class="pmore">Пятое подтверждение подряд: двуспальная 15%, односпальная 52,4%, письменный стол 29,4%, тахта 18,5%, комод 36,0% — и везде тема на уровне фона или выше. В боли не идёт, первый экран на неё не тратим.</div></details></div></div><div class="pain"><span class="pdot" style="background:var(--accent)"></span><div><div class="ph">Пеленального формата у нас нет</div><div class="pp">Шесть карточек ТОП-10 из десяти и три модели из первой пятёрки — детские пеленальные. У Модель 1а +99% и +99% на карточках возрастом 173 дня, у Модель 2 +144…+99%. По справочнику у нас 24 артикулов и 51 карточки, пеленальных ноль.</div><details><summary></summary><div class="pmore">Разрыв того же типа, что надстройка у письменного стола и ширина 99 у тахты, но крупнее: формат держит верх выдачи целиком, а не отдельные позиции.</div></details></div></div><div class="pain"><span class="pdot" style="background:var(--accent)"></span><div><div class="ph">Доводчики продают</div><div class="pp">279 упоминаний, оценка 5,037 при фоне 3,102, на 1–2★ 1,6% — сильнейший сигнал среди всей фурнитуры.</div><details><summary></summary><div class="pmore">Наш ₽/кг 311 против медианы десятки 194,5: мы уже в премиальном хвосте рядом с Бренд Д и Брендом З, доводчики экономику не ломают.</div></details></div></div><div class="pain"><span class="pdot" style="background:var(--accent)"></span><div><div class="ph">Замена детали спасает отзыв, но случается редко</div><div class="pp">Отзывы про бой, где продавец выслал замену: 72 штук, оценка 2,968, на 1–2★ 4,0%. Те же отзывы без замены: 1 037 штук, оценка 2,149, на 1–2★ 20,8%.</div><details><summary></summary><div class="pmore">Разница почти балл, но замена происходит в 8% случаев боя. Это операционка поддержки, а не задача отделов — в чек-лист не идёт, но объясняет, почему у одних продавцов рейтинг держится при том же браке.</div></details></div></div>
+    <div class="pain-note"></div>
+  </div>
+
+  <div class="sec"><div class="sect-h">Путь покупателя</div><div class="cj-step"><span class="cj-n">1</span><div><div class="cj-t">Осознание</div><div class="cj-d">Комод берут под сценарий: детский упоминают 8,0% отзывов. <b>Боль:</b> подойдёт ли по высоте и войдёт ли в нишу. <b>Триггер:</b> габарит и высота под пеленание на первом экране.</div></div></div><div class="cj-step"><span class="cj-n">2</span><div><div class="cj-t">Сравнение</div><div class="cj-d">Решает вместительность и вид. <b>Боль:</b> по фото не понять глубину ящика — «9–10 см, выше не положишь». <b>Триггер:</b> доводчики, оценка темы 5,037.</div></div></div><div class="cj-step"><span class="cj-n">3</span><div><div class="cj-t">Решение</div><div class="cj-d">Читает 1–2★ и видит лотерею. <b>Боль:</b> бой в 14,2% текстов. <b>Триггер:</b> видимое обещание упаковки — уголки, пенопласт, прокладка.</div></div></div><div class="cj-step"><span class="cj-n">4</span><div><div class="cj-t">Получение</div><div class="cj-d">Здесь категория и ломается. <b>Боль:</b> коробка цела, детали побиты; возврат срывается без упаковки. <b>Триггер:</b> инструкция вскрыть и снять на видео.</div></div></div><div class="cj-step"><span class="cj-n">5</span><div><div class="cj-t">Сборка</div><div class="cj-d">Тема самая частая, 36,0%, и оценку не роняет. <b>Боль не в сборке, а в комплектации:</b> 3,9%, оценка 2,996. <b>Триггер:</b> разметка, наклейки, крепёж с запасом.</div></div></div><div class="cj-step"><span class="cj-n">6</span><div><div class="cj-t">Эксплуатация</div><div class="cj-d"><b>Боль:</b> зазоры 2,598, хлипкость 4,226, запах 3,027 — редкие, но с самой низкой оценкой. Опрокидывание: 60 отзыв про крепление к стене. <b>Триггер:</b> штатный уголок в комплекте.</div></div></div></div>
+
+  <div class="sec">
+    <div class="sect-h">Продуктовые гипотезы</div>
+    <div class="hyp"><div class="hyp-top"><span class="hyp-n">1</span><span class="hyp-t">Пеленальный комод — формата у нас нет</span><span class="hyp-p a">A</span></div><div class="hyp-d">Шесть карточек десятки из десяти и три модели из первой пятёрки — детские пеленальные. Модель 1 держит 11,60 млн ₽ на пяти карточках при цене 5 166 ₽, Модель 2 — 11,65 млн на трёх при 7 264 ₽. Динамика на карточках возрастом 173 дня: +99% и +99%. По справочнику ассортимента у нас 24 артикулов, 18 моделей, 51 карточки на Ozon и 7 черновиков, пеленальных ноль; единственное детское — Форсаж в детскую подростковую. <b>Проверить:</b> высоту. В отзывах она делит покупателей надвое — «при росте 221 удобно» и «для мам ниже 100 высоко». Это сегментация, а не дефект, и её надо решить до конструктива.</div></div><div class="hyp"><div class="hyp-top"><span class="hyp-n">2</span><span class="hyp-t">Доводчики как штатная комплектация</span><span class="hyp-p a">A</span></div><div class="hyp-d">279 упоминаний с оценкой 5,037 при фоне 3,102 и долей 1–2★ 1,6% — сильнейший положительный сигнал категории, сильнее цены и внешнего вида. Наша медиана ₽/кг 311 против 194,5 по десятке и 364 взвешенной: мы торгуем в премиальном хвосте рядом с Бренд Д (448) и Брендом З (398), где доводчики — норма ожидания. <b>Проверить:</b> себестоимость комплекта на изделие и что стоит в текущих 24 артикулах — справочник признак фурнитуры не несёт.</div></div><div class="hyp"><div class="hyp-top"><span class="hyp-n">3</span><span class="hyp-t">Упаковка как продуктовая задача, а не логистическая</span><span class="hyp-p a">A</span></div><div class="hyp-d">Бой — 14,2% текстов при оценке темы 2,923 и 22,6% на 1–2★, единственная массовая боль категории. Замена детали переводит отзыв из 2,149 в 2,968, но случается в 8% случаев боя. Возврат при этом часто невозможен: коробку утилизировали, а без штрих-кода Ozon его не принимает — покупатель остаётся с браком и ставит единицу. <b>Проверить:</b> уголки и прокладку между деталями на партии, замерить долю 1–2★ до и после. Это единственная гипотеза, которая двигает рейтинг всей категории, а не отдельной карточки.</div></div><div class="hyp"><div class="hyp-top"><span class="hyp-n">4</span><span class="hyp-t">Цветовые исполнения — редкий случай, когда размножать можно</span><span class="hyp-p a">A</span></div><div class="hyp-d">У нас 24 артикулов на 18 моделей, 1,2 цвета на модель. У лидеров модель держит от трёх до семи карточек: Модель 3 7, Модель 1 5, Модель 4 4, Модель 6 4, Модель 2 3. <b>Проверить:</b> какие две-три модели дают основной оборот, и размножить их. <b>Оговорка обязательна:</b> методология предупреждает, что рекомендация «размножить в цветах» почти всегда ошибочна — там средний портфель 2–4 цвета на модель. Комод исключение, и в решении это подписывается, иначе выглядит нарушением правила.</div></div><div class="hyp"><div class="hyp-top"><span class="hyp-n">5</span><span class="hyp-t">Крепление к стене в комплекте</span><span class="hyp-p b">B</span></div><div class="hyp-d">60 отзыв про «крепить к стене», тема опрокидывания — 98 упоминания при оценке 5,789 и 14,0% на 1–2★. В детском сценарии, а это 8,0% отзывов, вопрос переходит из удобства в безопасность: в отзывах есть падение комода на ребёнка. <b>Проверить:</b> стоимость уголка и антиопрокидывателя в комплекте против цены одной такой рекламации.</div></div><div class="hyp"><div class="hyp-top"><span class="hyp-n">6</span><span class="hyp-t">17 мм — готовое УТП, вопрос подачи</span><span class="hyp-p b">B</span></div><div class="hyp-d">В справочнике у нас толщины 17/22/19/16 мм, рынок типово идёт на 21–15. Тема толщины в отзывах отдельно не звучит, зато звучит хлипкость — 216 упоминаний с оценкой 4,226. <b>Проверить:</b> вынести толщину в карточку и замерить, снимает ли она возражение. Производить ничего не нужно.</div></div>
+  </div>
+
+  <div class="sec">
+    <div class="sect-h">Доказательная база</div>
+    <a class="gallery-link" href="komod_galereya.html">Открыть галерею 10 конкурентов <span class="arw">→</span></a>
+    <div style="font-size:13px;color:var(--text-3);margin-top:8px">Первый слой — скрининг рынка: фото, характеристики и сигнал маржи ₽/кг по каждому лидеру.</div>
+    <div class="evid-note">Справочно, разные базы. Строка бренда «DEMO» в аналитике Ozon — 6 488 575 ₽ за 28 дней, 440 шт, 6 продавцов, доля выкупа 76,6%, доля топ-5 продавцов 13,1%. Наш прайс из файла А по пяти аккаунтам — 12 268 507 ₽ и 264 шт. Расхождение 1 844 ₽ и одна штука, 0,02%, обе цифры в одной линейке. <b>Сторонние продавцы под именем DEMO в категории не торгуют.</b> Наш оборот, долю и место берём из файла А, а не из брендовой строки. Выкуп 76,6% против рыночных 99,0% — возвращают нас чаще среднего, одна цифра, в гипотезы, не в вывод.</div>
+    <details class="jrnl">
+      <summary>Показать журнал доказательств и источники</summary>
+      <table class="dtbl"><thead><tr><th>Вывод</th><th>Источник</th><th>Статус</th></tr></thead><tbody>
+      <tr><td>Рынок 1 658 748 364 ₽ · 102 280 шт · ср. цена 15 685 ₽ · выкуп 99,0%</td><td>Ozon аналитика категории · 28 дн · 04.08–31.08</td><td>Подтверждено</td></tr><tr><td>Квартал 3 849 781 929 ₽ · 175 589 шт · ср. цена 16 728 ₽</td><td>Ozon аналитика категории · 3 мес</td><td>Подтверждено</td></tr><tr><td>Прирост рынка +28,3% — июль 1 534 652 229 ₽ → август 1 658 748 364 ₽</td><td>история рынка, оба периода выборкой «оборот», порог 392</td><td>Подтверждено</td></tr><tr><td>Наш оборот заказано 4 935 830 ₽ / 264 шт · прайс 12 268 507 ₽ · доля 0,812% в прайсе, 0,251% в штуках</td><td>файл А, пять аккаунтов</td><td>Подтверждено</td></tr><tr><td>Отмены 822 902 ₽ и 65 шт — 8,4% против 12,5% по прогону</td><td>файл А</td><td>Подтверждено</td></tr><tr><td>Чистое (заказано минус отменённое) 3 460 612 ₽ · факт/прайс 0,521 от заказанного, 0,430 от чистого</td><td>файл А</td><td>Подтверждено · линейку подписывать</td></tr><tr><td>Выборка «оборот»: _snapshot убывает монотонно от 4 822 617 до 111 733 ₽</td><td>Excel Скрипта 1, лист _snapshot</td><td>Подтверждено</td></tr><tr><td>Основание 197 карточек ≥392 тыс · срез 727 строк, покрытие 37,6%</td><td>история рынка</td><td>Подтверждено</td></tr><tr><td>Крупный сегмент тяжелеет: доля оборота ≥392 тыс 32,9% → 42,4%, ≥1 млн 18,1% → 21,9%</td><td>история рынка, лестница порогов июль/август</td><td>Подтверждено</td></tr><tr><td>Уровни июль→август: основание 170→197, до 90 дней 7→10, зрелые 41→77, старше 255 79→167</td><td>история рынка</td><td>Подтверждено</td></tr><tr><td>Медиана ₽/кг ТОП-10 194,5 · диапазон 170–448 · веса 10 из 10 с экранов характеристик</td><td>таблица весов, прогон sobrat_kartochki</td><td>Подтверждено</td></tr><tr><td>Отзывы 25 295 всего, 4 629 с текстом (44% без текста), 29 карточки десяти моделей</td><td>sobrat_otzyvy, CSV mpstats</td><td>Подтверждено</td></tr><tr><td>Сопоставление 29 SKU по десяти моделям сошлось с прогоном карточка в карточку</td><td>_snapshot Скрипта 1 + сопоставление</td><td>Подтверждено</td></tr><tr><td>Отзывы за всю жизнь карточки, не за август — окно d1/d2 таблицу не фильтрует</td><td>Реестр источников r12</td><td>Подтверждено</td></tr><tr><td>Сборка 36,0% при оценке 4,387 против фона 3,102 — пятое подтверждение правила</td><td>Разбор отзывов, скрипт</td><td>Подтверждено</td></tr><tr><td>Вес против жалоб на хлипкость: r = +0,080 по моделям, размах весов 2,76×</td><td>Разбор отзывов + таблица весов</td><td>Не подтверждено и не опровергнуто</td></tr><tr><td>Свод 7 973 717 ₽ / 416 шт против файла А 12 268 507 ₽ / 264 шт; разрыв 517 305 ₽ не сошёлся с прайсом одного из менеджеров 587 172 ₽</td><td>svod_28dn + file_a</td><td>🔴 Открыто, недостача 178 935 ₽</td></tr><tr><td>top10_urls в history взят по карточкам, разбор ведётся по моделям</td><td>история рынка</td><td>Единицы не смешивать · галерею проверять по файлам</td></tr><tr><td>Наш ассортимент: 24 артикулов, 18 моделей, 1,2 цвета на модель, 51 карточки на Ozon и 7 черновиков, запас в 1С вне Ozon — 0</td><td>справочник ассортимента 01.09.2026</td><td>Подтверждено</td></tr>
+      </tbody></table>
+    </details>
+  </div>
+
+  <div class="foot">
+    <span class="fmark"><svg class="mk" viewBox="0 0 532 259" aria-hidden="true"><rect x="40" y="40" width="452" height="179" rx="20"/></svg><span class="wordmark">DEMO</span></span>
+    <span>Спокойно · точно · уверенно</span>
+  </div>
+
+</div>
+</body>
+</html>
