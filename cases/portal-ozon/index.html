@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Портал конкурентного анализа Ozon — кейс</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f7f5ef;
+  --ink: #171d2d;
+  --muted: #4c566a;
+  --accent: #244bd2;
+  --line: #dedfdc;
+  font: 16px/1.55 "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; color: var(--ink); background: var(--paper) }
+a { color: inherit; text-underline-offset: .24em }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+h1, h2, h3, p, figure, dl, dd { margin: 0 }
+h1, h2 { font-weight: 750; line-height: 1.04; letter-spacing: -.05em }
+h1 { font-size: clamp(2.5rem, 4.85vw, 4.6rem) }
+h2 { font-size: clamp(1.95rem, 3.8vw, 3.2rem) }
+h3, dt { font-size: 1.2rem; line-height: 1.25; font-weight: 700 }
+.wrap { width: min(1240px, calc(100% - 96px)); margin-inline: auto }
+.top { display: flex; justify-content: space-between; gap: 12px; padding-block: 20px; border-bottom: 1px solid var(--line); font-size: .875rem; font-weight: 650 }
+.top span, .intro, figcaption, .details p { color: var(--muted) }
+.hero { padding-block: 50px 30px }
+.eyebrow { color: var(--accent); font-size: .875rem; font-weight: 750; margin-bottom: 15px }
+.hero h1 { max-width: 19ch }
+.intro { max-width: 66ch; font-size: 1.1rem; margin-top: 17px }
+.button { display: inline-flex; min-height: 46px; align-items: center; padding: 9px 14px; border-radius: 8px; border: 1px solid var(--accent); text-decoration: none; font-weight: 700 }
+.button { background: var(--accent); color: #fff }
+.button:hover { background: #193aae }
+.preview { padding: clamp(11px, 2.4vw, 25px); border-radius: 18px; background: #dce5fc }
+.screenshot { display: block; overflow: hidden; aspect-ratio: 1.42; border: 1px solid #b9c9ed; border-radius: 9px; background: #f7f7f7; box-shadow: 0 12px 28px #1e355c20 }
+.screenshot img { display: block; width: 140%; height: auto; margin: -4% -20% 0 }
+figcaption { margin-top: 11px; font-size: .88rem }
+.results { background: #1b253d; color: #fff; padding-block: 52px 59px }
+.results dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 4vw, 54px); max-width: 960px; margin-top: 24px }
+.results dl div { border-top: 2px solid #aebeff; padding-top: 14px }
+.results dd { margin-top: 8px; color: #e3e9f8 }
+.results small { display: block; margin-top: 10px; color: #c6d4f1; font-size: .84rem }
+.details { padding-block: 42px; max-width: 77ch }
+.details summary { cursor: pointer; font-size: 1.22rem; font-weight: 750 }
+.details p { margin-top: 12px }
+footer { border-top: 1px solid var(--line); padding-block: 20px; font-size: .875rem }
+@media (max-width: 900px) { .wrap { width: calc(100% - 48px) } }
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 32px) }
+  .results dl { grid-template-columns: minmax(0, 1fr) }
+  .hero, .results { padding-block: 35px 32px }
+  .intro { margin-block: 14px 18px }
+  .screenshot { aspect-ratio: 1.2 }
+  .screenshot img { width: 100%; margin: 0 }
+}
+
+.hero, .analysis-grid { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); align-items: center; gap: clamp(24px, 4vw, 58px) }
+.hero { padding-block: 51px 60px }
+.hero h1 { font-size: clamp(2.45rem, 4.65vw, 4.3rem) }
+.first-title { font-size: clamp(1.3rem, 2vw, 1.62rem); letter-spacing: -.025em; margin-top: 21px }
+.intro { margin-top: 9px }
+.cadence { margin-top: 10px; color: var(--muted) }
+.hero .button, .analysis-grid .button { margin-top: 18px }
+.primary-preview .screenshot { aspect-ratio: 1366 / 860 }
+.primary-preview .screenshot img { width: 100%; margin: 0 }
+.analysis-layer { background: #fff; padding-block: 46px; border-block: 1px solid var(--line) }
+.analysis-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr) }
+.analysis-grid .layer-copy { margin-top: 13px }
+.secondary-button { background: transparent; color: var(--accent) }
+.secondary-button:hover { background: #edf1ff; color: var(--accent) }
+@media (max-width: 720px) {
+  .hero, .analysis-grid { grid-template-columns: minmax(0, 1fr) }
+  .hero, .analysis-layer { padding-block: 33px 40px }
+  .primary-preview .screenshot { aspect-ratio: .95 }
+}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a href="../../about/">На главную</a>
+  <span>Кейс из портфолио</span>
+</header>
+<main>
+  <section class="wrap hero" id="screening" aria-labelledby="case-title">
+    <div>
+      <p class="eyebrow">Ассортиментная аналитика</p>
+      <h1 id="case-title">Портал конкурентного анализа Ozon</h1>
+      <h2 class="first-title">Первый слой · скрининг рынка</h2>
+      <p class="intro">Первым слоем мы активно пользуемся в работе. В скрининге я смотрю, что продаётся у конкурентов, какие новинки набирают оборот и где спрос может быть не покрыт.</p>
+      <p class="cadence">Раз в месяц запускаю сбор кнопкой. Скрипты готовят данные периода, отбирают карточки по правилам и пересобирают скрининг.</p>
+      <a class="button" href="2026-12-02_skrining_foto_ozon.html">Открыть демо скрининга</a>
+    </div>
+    <figure class="preview primary-preview">
+      <picture class="screenshot">
+        <source media="(max-width: 720px)" srcset="snimki/2026-12-02_skrining_foto_ozon_390.png">
+        <img src="snimki/2026-12-02_skrining_foto_ozon_1366.png" width="1366" height="860" alt="Первый слой портала. Список категорий, сводка, фильтры и отобранные товары">
+      </picture>
+      <figcaption>Фото и карточки — из открытого каталога Ozon. Оборот, цены, динамика и сигналы для отбора — демонстрационные.</figcaption>
+    </figure>
+  </section>
+
+  <section class="analysis-layer" id="category" aria-labelledby="category-title">
+    <div class="wrap analysis-grid">
+      <div>
+        <p class="eyebrow">Второй слой</p>
+        <h2 id="category-title">Решение по категории</h2>
+        <p class="layer-copy">Когда скрининг показывает, что категорию стоит разобрать глубже, я проверяю с Claude товары конкурентов, отзывы покупателей и наш ассортимент. Из этого готовлю вывод о том, что развивать и какие гипотезы проверить.</p>
+        <p class="cadence">Этот слой обновляю реже. Решение готовится по мере отдельной глубокой проработки категории.</p>
+        <a class="button secondary-button" href="komod_reshenie.html">Открыть решение по «Комоду»</a>
+      </div>
+      <figure class="preview secondary-preview">
+        <picture class="screenshot">
+          <source media="(max-width: 720px)" srcset="snimki/2026-12-02_komod_reshenie_390.png">
+          <img src="snimki/2026-12-02_komod_reshenie_1366.png" width="1366" height="900" alt="Второй слой портала. Решение по категории «Комод» с вердиктом и показателями рынка">
+        </picture>
+        <figcaption>Бренды, цифры и наш ассортимент в демо вымышленные. Формулировки выводов — из рабочего решения.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="results" aria-labelledby="results-title">
+    <div class="wrap">
+      <h2 id="results-title">Как я поддерживаю портал</h2>
+      <dl>
+        <div><dt>Контроль месячного прогона</dt><dd>Проверяю, что все шаги отработали, и записываю сбои с решениями в журнал прогона.</dd><small>Постоянная задача в работе · README месячного прогона</small></div>
+        <div><dt>Отдельные проверки ассортиментных гипотез</dt><dd>Для исследования цветов шкафов сопоставила оборот по цветам, присутствие цветов у новинок и динамику поисковых запросов. Итог оформила в дашборде и отчёте.</dd><small>Исследование завершено · README задачи по цветам шкафов</small></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <details class="details">
+      <summary>Моя роль, границы демо и источники</summary>
+      <p>Я была бизнес-аналитиком и владельцем системы. Определяла, какие решения должна поддерживать панель, задавала логику отбора категорий и проверяла выводы по источникам. Код дорабатывала вместе с ИИ-агентами.</p>
+      <p>В скрининге можно переключать категории, применять фильтры и отбирать товары. Для демо взяты открытые карточки Ozon, показатели аналитики подставлены отдельно. В демо решения производные доли могут расходиться с показанными суммами из-за подмены значений. Выгрузка чек-листа доступна в рабочей версии.</p>
+      <p>Статусы работы сверены по README месячного прогона панели и исследования цветов шкафов. На снимках показана демонстрационная категория «Комод».</p>
+    </details>
+  </div>
+</main>
+<footer><div class="wrap"><a href="../../about/">Вернуться к портфолио</a></div></footer>
+</body>
+</html>
