@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Для Elis — Алёна Алискерова, внедрение AI</title>
+<style>
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: #f8f6ef; color: #22241f; font: 16px/1.5 system-ui, sans-serif; display: flex; flex-direction: column; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid #795126; outline-offset: 3px; }
+h1, h2, h3, p, ul { margin: 0; }
+.wrap { width: min(1280px, calc(100% - 32px)); margin: 0 auto; }
+
+/* Шапка и меню */
+header { position: sticky; top: 0; z-index: 10; background: #f8f6ef; border-bottom: 1px solid #dcd9cb; }
+.verh { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; padding: 12px 0 8px; }
+.kto { font-weight: 760; text-decoration: none; }
+.kto small { font-weight: 400; color: #5d6a5f; }
+.prava { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.button { display: inline-block; padding: 8px 14px; border-radius: 8px; background: #253b2a; color: #fff; text-decoration: none; font-weight: 650; font-size: .92rem; }
+.button:hover { background: #3a5540; }
+nav { display: flex; gap: 6px; padding-bottom: 10px; overflow-x: auto; scrollbar-width: thin; }
+nav a { flex: none; padding: 7px 14px; border-radius: 999px; border: 1px solid #cfc9b8; background: #fff; text-decoration: none; font-weight: 650; font-size: .92rem; white-space: nowrap; }
+nav a[aria-current="page"] { background: #253b2a; border-color: #253b2a; color: #fff; }
+
+/* Экраны */
+main { flex: 1; min-height: 0; padding: 16px 0; }
+.ekran { height: 100%; }
+.ekran[hidden] { display: none; }
+
+/* Экран «Для Elis» */
+.elis { display: grid; grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: start; height: 100%; }
+.elis h1 { font: 500 clamp(2.15rem, 4.2vw, 3.85rem)/1.02 Georgia, serif; letter-spacing: -.04em; margin-bottom: 14px; max-width: 17ch; }
+.lead { font-size: 1.08rem; margin-bottom: 10px; }
+
+/* Экран кейса */
+.kejs { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px; height: 100%; }
+.opis { background: #fff; border: 1px solid #e8e3d6; border-radius: 15px; padding: 16px; font-size: .93rem; overflow: auto; }
+.opis .zadacha { font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #795126; }
+.opis h2 { font: 500 1.35rem/1.2 Georgia, serif; margin: 4px 0 10px; }
+.opis dl { margin: 0 0 12px; display: grid; gap: 7px; }
+.opis dt { font-weight: 700; color: #3d543e; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+.opis dd { margin: 0; }
+.opis .ssylki { display: grid; gap: 6px; }
+.opis .ssylki a { font-weight: 650; color: #3d543e; text-underline-offset: 3px; }
+.ramka { display: flex; flex-direction: column; border: 1px solid #d6d1c2; border-radius: 12px; overflow: hidden; background: #fff; min-height: 0; }
+.ramka .bar { display: flex; justify-content: space-between; gap: 10px; padding: 6px 12px; font-size: .8rem; color: #5d6a5f; background: #efece2; border-bottom: 1px solid #d6d1c2; }
+.ramka iframe { flex: 1; width: 100%; border: 0; min-height: 0; }
+
+.naverh { position: fixed; right: 16px; bottom: 16px; z-index: 20; min-height: 44px; padding: 8px 14px; border: 0; border-radius: 10px; background: #253b2a; color: #fff; font: 650 .9rem/1.3 system-ui, sans-serif; box-shadow: 0 4px 12px #0003; cursor: pointer; }
+.naverh[hidden] { display: none; }
+@media (max-width: 900px) {
+  body { display: block; }
+  main { padding: 12px 0 24px; }
+  .ekran, .elis, .kejs { height: auto; }
+  .elis, .kejs { grid-template-columns: 1fr; overflow: visible; }
+  .ramka iframe { flex: none; height: 75vh; }
+}
+.obzor { color: #3d543e; font-weight: 680; text-underline-offset: .22em; padding: 7px 4px }
+.obzor[aria-current="page"] { color: #253b2a; text-decoration-thickness: 2px }
+.mark { color: #536147; font-size: .9rem; font-weight: 750; margin: 6px 0 13px }
+.lead { max-width: 56ch }
+.elis { grid-template-areas: "intro opening" "skills opening"; row-gap: 18px; align-content: start }
+.intro-panel { grid-area: intro }
+.work-mode { color: #424a40; font-size: .94rem }
+.skills { grid-area: skills; display: grid; gap: 10px; max-width: 62ch; padding-top: 16px; border-top: 1px solid #dcd9cb; color: #424a40; font-size: .94rem }
+.opening { grid-area: opening; display: grid; gap: 12px; border: 1px solid #d9e0d1; background: #eef0e6; border-radius: 16px; padding: clamp(14px, 2.2vw, 27px) }
+.opening h2 { font-size: 1.02rem; color: #3d543e }
+.opening-case { display: block; padding: 14px 16px; border: 1px solid #d6dfd0; border-radius: 10px; background: #fff; text-decoration: none }
+.opening-case:hover { border-color: #7d8f74 }
+.opening-case span { color: #4b604b; font-size: .83rem; font-weight: 650 }
+.opening-case strong { display: block; font-size: 1.16rem; line-height: 1.25; color: #253b2a; margin: 4px 0 6px; text-decoration: underline; text-underline-offset: 3px }
+.opening-case p { color: #424a40; font-size: .92rem }
+.opening-case .dlya { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d6dfd0; color: #5a4a22; }
+.opening-case .dlya b { color: #795126; }
+.istochnik { font-size: .78rem; color: #6a6f63; }
+.kejs { grid-template-columns: clamp(310px, 26vw, 350px) minmax(0, 1fr) }
+.opis { min-height: 0 }
+@media (min-width: 901px) { .elis { padding-top: clamp(10px, 3vh, 36px) } }
+@media (max-width: 900px) {
+  .kejs { grid-template-columns: minmax(0, 1fr) }
+  nav { flex-wrap: wrap; overflow: visible }
+  nav a { padding-inline: 10px }
+  .verh { column-gap: 12px }
+  .prava { gap: 10px }
+  .elis { grid-template-areas: "intro" "opening" "skills"; gap: 16px }
+  .ramka iframe { height: 71vh }
+}
+</style>
+
+<header>
+  <div class="wrap verh">
+    <a class="kto" href="#elis">Алёна Алискерова <small>· бизнес-аналитик, внедрение AI</small></a>
+    <div class="prava"><a class="obzor" href="#elis">Обзор</a><a class="obzor" href="../../about/" target="_blank" rel="noopener">Всё портфолио ↗</a><a class="button" href="https://t.me/alisaalena" target="_blank" rel="noopener">Написать в Telegram</a></div>
+  </div>
+  <nav class="wrap" aria-label="Кейсы по задачам вакансии">
+    <a href="#audit">Аудит</a>
+    <a href="#otchetnost">Отчётность</a>
+    <a href="#mvp">Инструменты</a>
+    <a href="#baza">База знаний</a>
+    <a href="#reglamenty">Регламенты</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<section class="ekran" id="elis" aria-labelledby="t">
+  <div class="elis">
+    <div class="intro-panel">
+      <p class="mark">Отклик для Elis</p>
+      <h1 id="t">От разбора процесса до рабочего инструмента</h1>
+      <p class="lead">Я бизнес-аналитик. Разбираю процесс с командой, сверяю данные и формулирую требования. С ИИ-агентами собираю инструмент и проверяю, что им можно пользоваться в работе.</p>
+      <p class="work-mode">Рассматриваю удалённый формат.</p>
+      <p class="work-mode">Эта страница, портфолио и оформление резюме собраны тем же способом, что и кейсы: требования, факты и проверка — мои, вёрстка и код — с Claude и Codex.</p>
+    </div>
+    <aside class="opening" aria-labelledby="letter-projects">
+      <h2 id="letter-projects">Проекты из письма</h2>
+      <a class="opening-case" href="#otchetnost">
+        <span>Автоматизация отчётности</span>
+        <strong>Сводка руководителя Ozon</strong>
+        <p>Показывает убыточные товары, риски по остаткам и задачи менеджера. Перед сборкой я сверила данные API с кабинетом.</p>
+        <p class="dlya"><b>Для Elis:</b> маркетплейсы дают вам 20–22% продаж, а издержки там выше, чем в офлайне, — сводка показывает, какие товары уходят в минус.</p>
+      </a>
+      <a class="opening-case" href="#mvp">
+        <span>Внутренний инструмент</span>
+        <strong>Портал конкурентного анализа Ozon</strong>
+        <p>Первым слоем команда пользуется в работе. Скрипты обновляют данные скрининга, а отдельные решения по категориям я готовлю с Claude.</p>
+        <p class="dlya"><b>Для Elis:</b> больше 1000 новых моделей в год — тот же вопрос: что запускать и что развивать.</p>
+      </a>
+      <p class="istochnik">Факты об Elis — elis.ru/about и интервью владельца Fashion retail, июнь 2025.</p>
+    </aside>
+    <div class="skills" aria-label="Опыт по вакансии">
+      <p><strong>LLM и API.</strong> Использую Claude для глубокого разбора и ИИ-агентов для работы над кодом. Сверяю ответы API с источниками, прежде чем строить отчёт.</p>
+      <p><strong>1С.</strong> Справочники значений свойств, карточки товаров, структура каталога для обмена с сайтом — чтобы работали фильтры и поиск. Координировала обмен между 1С, сайтом на Битриксе и RetailCRM.</p>
+      <p><strong>Внедрение.</strong> Выясняю, кто будет пользоваться инструментом, начинаю с пилота и описываю порядок работы.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ekran" id="audit" hidden aria-labelledby="h-audit">
+  <div class="kejs">
+    <div class="opis">
+      <span class="zadacha">Аудит процесса, узкое место</span>
+      <h2 id="h-audit">Tasty Coffee: подбор показывал ноль</h2>
+      <dl>
+        <dt>Задача</dt><dd>В проверенном сценарии кнопка «Подобрать аналоги» на карточке Сертао показывала 0 из 176 сортов. Нужно было понять, где обрывается выбор.</dd>
+        <dt>Как решала</dt><dd>Проверила фильтры по одному. Расширение условий в одном сценарии дало вариант с другим вкусовым профилем. Сопоставила, как покупатель поймёт это отличие.</dd>
+        <dt>Результат</dt><dd>Независимый прототип показывает варианты выхода из пустой выдачи. Пилот и изменение выручки оставлены на проверку.</dd>
+      </dl>
+      <div class="ssylki"><a href="../../cases/tasty-coffee/" target="_blank" rel="noopener">Открыть кейс</a><a href="../../cases/tasty-coffee/#demo" target="_blank" rel="noopener">Прототип на весь экран</a></div>
+    </div>
+    <div class="ramka"><div class="bar"><span>Прототип подбора · выберите сценарий</span></div><iframe title="Прототип подбора Tasty Coffee" data-src="../../cases/tasty-coffee/#demo"></iframe></div>
+  </div>
+</section>
+
+<section class="ekran" id="otchetnost" hidden aria-labelledby="h-otch">
+  <div class="kejs">
+    <div class="opis">
+      <span class="zadacha">Автоматизация отчётности</span>
+      <h2 id="h-otch">Сводка руководителя</h2>
+      <dl>
+        <dt>Задача</dt><dd>Каждое утро видеть, что продаётся в минус с учётом себестоимости, что заморожено в остатках и что должен сделать менеджер, — без захода в кабинет площадки.</dd>
+        <dt>Как решала</dt><dd>Ozon Seller API с ключом «только чтение», ежедневный сбор на сервере. Требования, проверка данных, решения по экрану и приёмка каждой версии — мои, код — с ИИ.</dd>
+        <dt>Результат</dt><dd>При сверке API с кабинетом за 3–30 сентября совпали 353 из 353 отправлений FBO и 8 965 из 8 965 FBS. Сводка пересобирается каждую ночь.</dd>
+      </dl>
+      <div class="ssylki"><a href="../../cases/ekran-rukovoditelya/" target="_blank" rel="noopener">Открыть кейс</a><a href="demo/svodka.html" target="_blank" rel="noopener">Демо на весь экран</a></div>
+    </div>
+    <div class="ramka"><div class="bar"><span>Демо · вкладки «Вчера / 7 дней / с 1-го» работают</span></div><iframe title="Демо сводки руководителя" data-src="demo/svodka.html"></iframe></div>
+  </div>
+</section>
+
+<section class="ekran" id="mvp" hidden aria-labelledby="h-mvp">
+  <div class="kejs">
+    <div class="opis">
+      <span class="zadacha">Внутренний инструмент</span>
+      <h2 id="h-mvp">Портал конкурентного анализа Ozon</h2>
+      <dl>
+        <dt>Задача</dt><dd>Выбирать категории для разбора и решать, что развивать в ассортименте.</dd>
+        <dt>Как решала</dt><dd>Как аналитик и владелец системы задала правила скрининга и проверяла выводы. Скрипты собирают первый слой при месячном прогоне. Глубокие разборы готовлю отдельно с Claude.</dd>
+        <dt>Результат</dt><dd>На срезе 23 октября на карте было 33 категории. К этой дате было подготовлено 21 решение по категориям.</dd>
+      </dl>
+      <div class="ssylki"><a href="../../cases/portal-ozon/" target="_blank" rel="noopener">Открыть кейс</a><a href="../../cases/portal-ozon/2026-12-02_skrining_foto_ozon.html" target="_blank" rel="noopener">Демо на весь экран</a></div>
+    </div>
+    <div class="ramka"><div class="bar"><span>Демо скрининга · категории и фильтры работают</span></div><iframe title="Демо скрининга портала Ozon" data-src="../../cases/portal-ozon/2026-12-02_skrining_foto_ozon.html"></iframe></div>
+  </div>
+</section>
+
+<section class="ekran" id="baza" hidden aria-labelledby="h-baza">
+  <div class="kejs">
+    <div class="opis">
+      <span class="zadacha">Внутренняя база знаний</span>
+      <h2 id="h-baza">Рабочая среда на одной странице</h2>
+      <dl>
+        <dt>Задача</dt><dd>Задачи, код, расписания и результаты лежали в разных местах, статусы расходились с тем, что уже сделано. Нужна одна стартовая страница для команды и ИИ-агентов.</dd>
+        <dt>Как решала</dt><dd>Сверила статусы с файлами, собрала четыре путеводителя (задачи, код, компьютер, сервер) и главную с картой связей. Страницы пересобираются сами вместе с реестром; для ИИ-агентов — правила работы.</dd>
+        <dt>Результат</dt><dd>После сверки в реестре осталось 18 задач со статусом «в работе» из 35. У 41 задачи описано, за что она отвечает и где искать результат.</dd>
+      </dl>
+      <div class="ssylki"><a href="../../cases/rabochaya-sreda/" target="_blank" rel="noopener">Открыть кейс</a><a href="../../cases/rabochaya-sreda/2026-12-02_demo_nastoyashchie_teksty.html" target="_blank" rel="noopener">Демо на весь экран</a></div>
+    </div>
+    <div class="ramka"><div class="bar"><span>Демо · блоки карты и поиск работают</span></div><iframe title="Демо рабочей среды" data-src="../../cases/rabochaya-sreda/2026-12-02_demo_nastoyashchie_teksty.html"></iframe></div>
+  </div>
+</section>
+
+<section class="ekran" id="reglamenty" hidden aria-labelledby="h-regl">
+  <div class="kejs">
+    <div class="opis">
+      <span class="zadacha">Процесс и регламент</span>
+      <h2 id="h-regl">Мониторинг CTR на трёх площадках</h2>
+      <dl>
+        <dt>Задача</dt><dd>Видеть, где CTR карточки на Ozon, Wildberries и Яндекс Маркете отстаёт от рынка, — до того как менять обложку. И чтобы еженедельный прогон не зависел от одного человека.</dd>
+        <dt>Как решала</dt><dd>Определила, что видит менеджер, и правила проверки данных. Описала процесс в BPMN: работа оператора по чек-листу отдельно от разбора сбоев. Код — с ИИ-агентами.</dd>
+        <dt>Результат</dt><dd>Недельная витрина по трём площадкам, модель процесса и правила допуска к прогону. Доработка поиска выгрузок прошла 20 из 20 проверок.</dd>
+      </dl>
+      <div class="ssylki"><a href="../../cases/ctr/" target="_blank" rel="noopener">Открыть кейс</a><a href="../../cases/ctr/2026-12-02_vitrina_demo.html" target="_blank" rel="noopener">Демо на весь экран</a></div>
+    </div>
+    <div class="ramka"><div class="bar"><span>Демо витрины недели · строку товара можно раскрыть</span></div><iframe title="Демо витрины CTR" data-src="../../cases/ctr/2026-12-02_vitrina_demo.html"></iframe></div>
+  </div>
+</section>
+</main>
+<button class="naverh" type="button" aria-label="Наверх страницы" hidden>↑ Наверх</button>
+
+<script>
+const ekrany = [...document.querySelectorAll('.ekran')];
+const punkty = [...document.querySelectorAll('nav a, .obzor')];
+function pokazat() {
+  const id = (location.hash || '#elis').slice(1);
+  const nuzhnyj = ekrany.find(e => e.id === id) || ekrany[0];
+  ekrany.forEach(e => { e.hidden = e !== nuzhnyj; });
+  punkty.forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + nuzhnyj.id));
+  punkty.forEach(a => { if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'page'); });
+  const f = nuzhnyj.querySelector('iframe');
+  if (f && !f.hasAttribute('src')) f.src = f.dataset.src;
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', pokazat);
+pokazat();
+const nv = document.querySelector('.naverh');
+const vidno = () => { nv.hidden = scrollY < 320; };
+addEventListener('scroll', vidno, { passive: true }); vidno();
+nv.addEventListener('click', () => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
+});
+</script>
+</html>
