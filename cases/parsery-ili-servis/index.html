@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Свои парсеры или готовый сервис</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f7f5ef;
+  --ink: #171d2d;
+  --muted: #4c566a;
+  --accent: #244bd2;
+  --line: #dedfdc;
+  font: 16px/1.55 "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; color: var(--ink); background: var(--paper) }
+a { color: inherit; text-underline-offset: .24em }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+h1, h2, h3, p, figure, dl, dd { margin: 0 }
+h1, h2 { font-weight: 750; line-height: 1.04; letter-spacing: -.05em }
+h1 { font-size: clamp(2.45rem, 4.65vw, 4.4rem) }
+h2 { font-size: clamp(1.95rem, 3.8vw, 3.2rem) }
+h3, dt { font-size: 1.2rem; line-height: 1.25; font-weight: 700 }
+.wrap { width: min(1240px, calc(100% - 96px)); margin-inline: auto }
+.top { display: flex; justify-content: space-between; gap: 12px; padding-block: 20px; border-bottom: 1px solid var(--line); font-size: .875rem; font-weight: 650 }
+.top span, .intro, figcaption, .work p, .details p { color: var(--muted) }
+.hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(24px, 4vw, 58px); padding-block: 52px 63px }
+.eyebrow { color: var(--accent); font-size: .875rem; font-weight: 750; margin-bottom: 15px }
+.intro { max-width: 46ch; font-size: 1.1rem; margin-block: 18px 15px }
+.platforms { display: grid; gap: 7px; padding: 11px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .93rem }
+.platforms strong { color: var(--ink) }
+.button { display: inline-flex; min-height: 47px; align-items: center; margin-top: 11px; padding: 10px 18px; border-radius: 8px; text-decoration: none; background: var(--accent); color: #fff; font-weight: 700 }
+.button:hover { background: #193aae }
+.preview { padding: clamp(11px, 2.4vw, 26px); border-radius: 18px; background: #dce5fc }
+.screenshot { display: block; overflow: hidden; aspect-ratio: 1.6; border: 1px solid #b9c9ed; border-radius: 9px; background: #f1f1ed; box-shadow: 0 12px 28px #1e355c20 }
+.screenshot img { display: block; width: 100%; height: auto }
+figcaption { margin-top: 11px; font-size: .88rem }
+.work { background: #fff; padding-block: 52px 60px; border-block: 1px solid var(--line) }
+.work ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 42px); margin: 24px 0 0; padding: 0; list-style: none }
+.work li { padding-top: 14px; border-top: 2px solid #cbd6fb }
+.work p { margin-top: 8px }
+.findings { background: #1b253d; color: #fff; padding-block: 53px 60px }
+.finding-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 4vw, 55px); max-width: 970px; margin-block: 22px 15px }
+.finding-grid div { border-top: 2px solid #aebeff; padding-top: 13px }
+.finding-grid dt { font-size: clamp(1.8rem, 3.5vw, 3.45rem); letter-spacing: -.045em }
+.finding-grid dd, .next { color: #e3e9f8; margin-top: 7px }
+.next { max-width: 78ch }
+.details { padding-block: 42px; max-width: 80ch }
+.details summary { cursor: pointer; font-size: 1.22rem; font-weight: 750 }
+.details p { margin-top: 12px }
+footer { border-top: 1px solid var(--line); padding-block: 20px 36px; font-size: .875rem }
+.to-top { position: fixed; right: 16px; bottom: 16px; z-index: 3; background: #1b253d; color: #fff; text-decoration: none; border-radius: 9px; padding: 10px 15px; font-size: .9rem; font-weight: 700; box-shadow: 0 4px 14px #0003 }
+.to-top[hidden] { display: none }
+#top:focus { outline: none }
+@media (max-width: 900px) { .wrap { width: calc(100% - 48px) } }
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 32px) }
+  .hero, .work ol, .finding-grid { grid-template-columns: minmax(0, 1fr) }
+  .hero, .work, .findings { padding-block: 35px 41px }
+  .intro { margin-block: 14px 13px }
+  .screenshot { aspect-ratio: 1 / 1.12 }
+  footer { padding-bottom: 65px }
+}
+
+.actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 17px }
+.actions a[download] { color: var(--accent); font-size: .92rem; font-weight: 650 }
+
+.report-links { margin-block: 13px 0 }
+.report-links + .report-links { margin-top: 1px }
+.finding-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.finding-grid dt { font-size: clamp(1.7rem, 3.2vw, 2.85rem) }
+@media (max-width: 720px) { .finding-grid { grid-template-columns: minmax(0, 1fr) } }
+</style>
+</head>
+
+
+<body id="top" tabindex="-1">
+<header class="wrap top">
+  <a href="/portfolio/about/" data-local="../../../dlya_portfolio/about/index.html">На главную</a>
+  <span>Кейс из портфолио</span>
+</header>
+<main>
+  <section class="wrap hero" aria-labelledby="case-title">
+    <div>
+      <p class="eyebrow">Расчёт «строить или покупать»</p>
+      <h1 id="case-title">Свои парсеры или готовый сервис: мониторинг цен дилеров</h1>
+      <p class="intro">Руководство хотело каждый день проверять цены, наличие и срок доставки у дилеров. До разработки я посчитала четыре сценария, задала вопросы сервису и показала, что дешевле и чего это стоит.</p>
+      <div class="platforms"><p><strong>Площадки</strong> · 2 маркетплейса — Wildberries и Ozon (36 магазинов) — и 10 сайтов дилеров.</p></div>
+      <div class="actions report-links">
+        <a class="button" href="2026-12-02_raschet.html">Открыть расчёт сценариев</a>
+        <a href="2026-12-02_demo_raschet_scenariev.xlsx" download>Скачать расчёт XLSX</a>
+      </div>
+      <div class="actions report-links">
+        <a class="button" href="2026-12-02_vyzhimka.html">Открыть выжимку руководителю</a>
+        <a href="2026-12-02_demo_vyzhimka.pdf" download>Скачать выжимку PDF</a>
+      </div>
+    </div>
+    <figure class="preview">
+      <picture class="screenshot">
+        <source media="(max-width: 720px)" srcset="snimki/2026-12-02_raschet_390.png">
+        <img src="snimki/2026-12-02_raschet_0_1440.png" width="1440" height="900" alt="Лист «Итог» расчёта: запуск, ежемесячные расходы и первый год по четырём сценариям">
+      </picture>
+      <figcaption>Расчёт v4 от 13 октября 2026 года. Названия сервиса, бренда и поставщиков заменены, суммы изменены.</figcaption>
+    </figure>
+  </section>
+
+  <section class="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <h2 id="work-title">Как считала</h2>
+      <ol>
+        <li><h3>Описала четыре сценария</h3><p>Готовый сервис целиком, свои парсеры целиком, гибрид (маркетплейсы в сервисе, сайты и доставка WB свои) и гибрид со своим сбором Ozon. Расчёт собран скриптом в Excel с формулами, запуск разделён на два этапа.</p></li>
+        <li><h3>Задала вопросы сервису</h3><p>Ответ перевернул расчёт. Интернет-магазины списываются втрое, а сайты дают 97% всех проверок, поэтому нужен дорогой тариф. Срок доставки на маркетплейсах у сервиса «в разработке», а пустая ячейка значит и «нет в наличии», и «сломана ссылка».</p></li>
+        <li><h3>Показала цифры честно</h3><p>У каждого допущения есть источник: ответ сервиса, тариф или ответ заказчика. Часы, поломки и сроки помечены как оценка и даны диапазоном. Руководителю ушла выжимка на 2 страницы.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="findings" aria-labelledby="finding-title">
+    <div class="wrap">
+      <h2 id="finding-title">Что показал расчёт</h2>
+      <dl class="finding-grid">
+        <div><dt>36,5–52,3%</dt><dd>на столько гибрид дешевле готового сервиса за первый год.</dd></div>
+        <div><dt>244–433&nbsp;ч</dt><dd>моих часов за первый год в гибриде. У готового сервиса 134–208 ч, у своих парсеров до 697 ч.</dd></div>
+        <div><dt>Не строить</dt><dd>проект признали слишком дорогим. Решение приняли по цифрам до затрат на разработку.</dd></div>
+      </dl>
+      <p class="next">Отдельной таблицей показала, как тариф готового сервиса растёт с каждым городом на сайтах дилеров. В гибриде новый город — это только настройка парсера.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <details class="details">
+      <summary>Моя роль, выборка и статус</summary>
+      <p>Я уточнила рамку у заказчика, собрала допущения, посчитала сценарии и подготовила выжимку для руководителя.</p>
+      <p>В расчёте 456 товаров, 10 сайтов дилеров в 2 регионах и 36 магазинов на маркетплейсах (18 на Wildberries и 18 на Ozon), проверка раз в день. Взято, что каждый товар есть во всех 46 точках.</p>
+      <p>Зарубежный сервис парсинга отвергли: нет российских прокси и сложная оплата. Задача закрыта, расчёт остался основой, если к ней вернутся.</p>
+    </details>
+  </div>
+</main>
+<footer><div class="wrap"><a href="/portfolio/about/" data-local="../../../dlya_portfolio/about/index.html">Вернуться к портфолио</a></div></footer>
+<a class="to-top" href="#top" hidden>↑ Наверх</a>
+<script>
+if (location.protocol === 'file:') {
+  for (const link of document.querySelectorAll('a[data-local]')) {
+    link.href = link.dataset.local;
+  }
+}
+const topLink = document.querySelector('.to-top');
+const updateTopLink = () => { topLink.hidden = window.scrollY < 320; };
+window.addEventListener('scroll', updateTopLink, { passive: true });
+window.addEventListener('pageshow', updateTopLink);
+updateTopLink();
+</script>
+</body>
+</html>
