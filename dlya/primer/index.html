@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Страница под вакансию</title>
+<!-- Заполняйте только vacancy. Список разрешённых slug и названия кейсов — ниже в catalog. -->
+<script type="application/json" id="vacancy-data">
+{
+  "vacancy": {
+    "company": "Пример",
+    "title": "Бизнес-аналитик e-commerce",
+    "headline": "От данных маркетплейса к решениям по ассортименту",
+    "recipientRole": "руководитель e-commerce",
+    "intro": [
+      "Я бизнес-аналитик. Разбираю, какие данные нужны руководителю для решения, и проверяю их по исходным отчётам.",
+      "Собираю сводки и исследования, по которым команда может выбрать следующий шаг."
+    ],
+    "telegram": "alisaalena",
+    "cases": [
+      {
+        "slug": "ekran-rukovoditelya",
+        "summary": "Сводка показывает руководителю отклонения и задачи менеджера.",
+        "fact": "По учебной вакансии нужна утренняя сводка продаж. В кейсе видно, как я вывела отклонения на один экран."
+      },
+      {
+        "slug": "parsery-ili-servis",
+        "summary": "Сравнила четыре способа мониторинга цен и посчитала затраты.",
+        "fact": "В учебной вакансии есть мониторинг цен дилеров. В кейсе видно, как сравниваю готовый сервис и собственную разработку."
+      },
+      {
+        "slug": "biznes-analitika-issledovaniya",
+        "summary": "Два исследования ассортимента для арт-директора.",
+        "fact": "В учебной вакансии нужна аналитика ассортимента. Дашборд показывает, как сопоставляю оборот, новинки и поиск.",
+        "demo": "2026-12-02_cveta.html"
+      }
+    ],
+    "source": {
+      "label": "вымышленное описание вакансии",
+      "url": "#opisanie-primer"
+    },
+    "example": true,
+    "exampleFacts": "Компания «Пример» вымышлена. Условные задачи аналитика: утренняя сводка продаж, мониторинг цен дилеров и исследование ассортимента."
+  },
+  "catalog": {
+    "tasty-coffee": {
+      "title": "Tasty Coffee",
+      "summary": "Покупатель ищет замену, а подбор даёт ноль. Как помочь ему продолжить выбор."
+    },
+    "ekran-rukovoditelya": {
+      "title": "Сводка руководителя",
+      "summary": "Ozon на одном экране: где теряются деньги и что должен сделать менеджер. Прибыль с себестоимостью производства, обновление каждую ночь."
+    },
+    "rabochaya-sreda": {
+      "title": "Рабочая среда на одной странице",
+      "summary": "Карта рабочей среды своей компании: откуда приходят данные, где живут задачи ИИ-агента, код и сервер, кому уходит результат."
+    },
+    "ctr": {
+      "title": "Мониторинг CTR на маркетплейсах",
+      "summary": "Недельная витрина по Ozon, Wildberries и Яндекс Маркету: где CTR карточки отстаёт от рынка и что менялось в карточке перед этим."
+    },
+    "portal-ozon": {
+      "title": "Портал конкурентного анализа Ozon",
+      "summary": "Два слоя: ежемесячный скрининг всех категорий и разбор одной категории до решения, что запускать и что усилить."
+    },
+    "sajt-tz-podryadchik": {
+      "title": "Сайт: от трёх исследований к ТЗ",
+      "summary": "Удобство, путь клиента и продвижение — один отчёт для руководства, затем ТЗ по этапам и отбор подрядчика."
+    },
+    "smyslovoe-yadro": {
+      "title": "Смысловое ядро: от ТЗ к прототипу",
+      "summary": "ТЗ сервиса по отзывам конкурентов и прототип на 9 028 отзывах Ozon: что показать на карточке."
+    },
+    "prioritet-skladov": {
+      "title": "Приоритет складов Ozon",
+      "summary": "Сначала FBS, потом Real FBS: пересчёт порядка складов и сверка с выгрузкой кабинета, 5 167 пар сошлись."
+    },
+    "hh-rynok": {
+      "title": "Рынок вакансий hh.ru и бланк интервью",
+      "summary": "Сравнение 136 вакансий и 1 676 резюме помогло выбрать название вакансии и предложить варианты зарплатной вилки."
+    },
+    "parsery-ili-servis": {
+      "title": "Свои парсеры или готовый сервис",
+      "summary": "Четыре сценария мониторинга цен дилеров: гибрид на 36,5–52,3% дешевле сервиса, а проект решили не строить."
+    },
+    "etalony-api": {
+      "title": "Эталоны API маркетплейсов и справки",
+      "summary": "Сравнение прав и ограничений Wildberries, Ozon и Яндекс Маркета по проверочным вызовам API."
+    },
+    "biznes-analitika-issledovaniya": {
+      "title": "Бизнес-аналитика: визуализация исследований",
+      "summary": "Два отчёта для арт-директора: мягкие кровати против лидеров Ozon и цвета шкафов по обороту, новинкам и поиску."
+    },
+    "fotografiya-dnya": {
+      "title": "Фотография рабочего дня",
+      "summary": "Разбор инструмента с HR-конференции и свой прототип замера времени по связке «Фотоворонка»: пять ролей, скрытая работа, сводка с первого дня."
+    }
+  }
+}
+</script>
+<style>
+:root {
+  --bg: #f3f3ef;
+  --surface: #ffffff;
+  --ink: #1d1d1b;
+  --ink-2: #55554f;
+  --line: #e3e3dc;
+  --hero: #1f201d;
+  --hero-2: #2a2b27;
+  --hero-ink: #f4f4ee;
+  --hero-ink-2: #c6c7bd;
+  --accent: #c6dc3a;
+  --accent-ink: #1d1d1b;
+  --sec-lime: #eef2cf;
+  --sec-cream: #f4efe0;
+  --sec-grey: #eceee9;
+}
+
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif }
+a { color: inherit; text-underline-offset: .22em; overflow-wrap: anywhere }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px }
+h1, h2, h3, p { margin: 0 }
+.wrap { width: min(1280px, calc(100% - 32px)); margin-inline: auto }
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line) }
+.verh, .header-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px }
+.verh { justify-content: space-between; padding-block: 12px }
+.kto { font-weight: 760; overflow-wrap: anywhere }
+.obzor { color: var(--ink); font-weight: 680 }
+.button, .naverh { padding: 8px 14px; border-radius: 8px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 650; font-size: .92rem }
+.button:hover, .naverh:hover { background: var(--hero-2) }
+.application { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 56px); align-items: start; padding-block: 30px 32px }
+.application > *, .cards > * { min-width: 0 }
+.mark { color: var(--accent); font-size: .9rem; font-weight: 750; margin-bottom: 12px }
+h1 { font: 500 clamp(2.1rem, 3.9vw, 3.8rem)/1.04 Georgia, serif; letter-spacing: -.04em; max-width: 18ch; margin-bottom: 14px; overflow-wrap: anywhere }
+.intro p + p, .addressat { margin-top: 9px }
+.intro p { max-width: 54ch; overflow-wrap: anywhere }
+.addressat { color: var(--ink-2); font-size: .94rem }
+.opening { display: grid; gap: 12px; border: 1px solid var(--line); background: var(--sec-grey); border-radius: 16px; padding: clamp(14px, 2vw, 24px) }
+.opening h2 { font-size: 1.02rem; color: var(--ink) }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px }
+.opening-case { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff }
+.opening-case:focus-within { border-color: var(--ink-2) }
+.opening-case h3 { font-size: 1.04rem; line-height: 1.24; margin-bottom: 4px; color: var(--ink) }
+.opening-case p, .opening-case .demo { color: var(--ink-2); font-size: .88rem; overflow-wrap: anywhere }
+.opening-case .dlya { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); color: var(--ink-2) }
+.opening-case .dlya b { color: var(--ink) }
+.opening-case .demo { display: inline-block; margin-top: 6px; font-weight: 650 }
+.istochnik { font-size: .83rem; color: var(--ink-2) }
+.primer { padding-top: 9px; border-top: 1px solid var(--line) }
+.primer summary { cursor: pointer }
+.primer p { margin-top: 5px }
+.naverh { position: fixed; right: 16px; bottom: 16px; z-index: 20; min-height: 44px; display: inline-flex; align-items: center; box-shadow: 0 4px 12px #0003 }
+[hidden] { display: none !important }
+.setup { padding-block: 26px; max-width: 68ch }
+@media (max-width: 900px) { .application { grid-template-columns: minmax(0, 1fr); padding-bottom: 66px } }
+@media (max-width: 550px) { .cards { grid-template-columns: minmax(0, 1fr) } }
+@media (min-width: 1200px) { .cards[data-count="5"] { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+
+.site-header { background: var(--surface) }
+.button, .naverh { background: var(--accent); color: var(--accent-ink) }
+.button:hover, .naverh:hover { background: var(--accent); text-decoration: underline }
+.intro {
+  border-radius: 14px;
+  padding: clamp(18px, 2.4vw, 32px);
+  color: var(--hero-ink);
+  background: linear-gradient(135deg, var(--hero), var(--hero-2));
+}
+.intro #intro, .intro .addressat { color: var(--hero-ink-2) }
+.opening-case h3 {
+  margin: -10px -12px 8px;
+  padding: 8px 12px;
+  border-radius: 9px 9px 0 0;
+  background: var(--sec-grey);
+}
+.opening-case:nth-child(3n+2) h3 { background: var(--sec-cream) }
+.opening-case:nth-child(3n+3) h3 { background: var(--sec-lime) }
+</style>
+</head>
+<body id="top" tabindex="-1">
+<header class="site-header" hidden>
+  <div class="wrap verh">
+    <span class="kto"></span>
+    <div class="header-links">
+      <a class="obzor" id="portfolio" href="../../about/" target="_blank" rel="noopener">Всё портфолио ↗</a>
+      <a class="button" id="telegram" target="_blank" rel="noopener">Написать в Telegram</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <p class="setup" role="status">Заполните блок <code>vacancy</code> в начале файла. Для просмотра нужен JavaScript.</p>
+  <section class="application" aria-labelledby="job" hidden>
+    <div class="intro">
+      <p class="mark"></p>
+      <h1 id="job"></h1>
+      <div id="intro"></div>
+      <p class="addressat" hidden></p>
+    </div>
+    <aside class="opening" aria-labelledby="projects">
+      <h2 id="projects">Кейсы к вакансии</h2>
+      <div class="cards"></div>
+      <p class="istochnik" id="source"></p>
+      <details class="istochnik primer" id="opisanie-primer" hidden>
+        <summary>Условия учебной вакансии</summary>
+        <p id="example-facts"></p>
+      </details>
+    </aside>
+  </section>
+</main>
+<a class="naverh" href="#top" hidden>↑ Наверх</a>
+<script>
+const select = (selector) => document.querySelector(selector);
+const validText = (value) => typeof value === 'string' && value.trim().length > 0;
+const publicRoot = 'https://alisaalena.github.io/portfolio/dlya/primer/';
+
+function portfolioPath(path) {
+  return location.protocol === 'file:' ? new URL(path, publicRoot).href : path;
+}
+
+function externalLink(url, label, className = '') {
+  const link = document.createElement('a');
+  link.href = url;
+  link.textContent = label;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  if (className) link.className = className;
+  return link;
+}
+
+function caseCard(item, entry, company) {
+  const path = '../../cases/' + item.slug + '/';
+  const card = document.createElement('article');
+  card.className = 'opening-case';
+  const heading = document.createElement('h3');
+  heading.append(externalLink(portfolioPath(path), entry.title + '\u00a0↗'));
+  const summary = document.createElement('p');
+  summary.textContent = validText(item.summary) ? item.summary : entry.summary;
+  const fact = document.createElement('p');
+  fact.className = 'dlya';
+  const label = document.createElement('b');
+  label.textContent = 'Для «' + company + '»: ';
+  fact.append(label, document.createTextNode(item.fact));
+  card.append(heading, summary, fact);
+  if (item.demo) {
+    card.append(externalLink(portfolioPath(path + item.demo), 'Открыть демо ↗', 'demo'));
+  }
+  return card;
+}
+
+function render() {
+  const { vacancy, catalog } = JSON.parse(select('#vacancy-data').textContent);
+  const items = vacancy.cases;
+  const source = vacancy.source;
+  const sample = vacancy.example === true;
+  const supportedDemo = /^(?:[a-zA-Z0-9][a-zA-Z0-9._-]*\.html)?(?:#[a-zA-Z0-9_-]+)?$/;
+  const complete = [vacancy.company, vacancy.title, vacancy.headline, vacancy.recipientRole, source.label, source.url].every(validText)
+    && Array.isArray(vacancy.intro) && vacancy.intro.length >= 2 && vacancy.intro.length <= 3 && vacancy.intro.every(validText)
+    && Array.isArray(items) && items.length >= 3 && items.length <= 5 && new Set(items.map(item => item.slug)).size === items.length
+    && items.every(item => Object.hasOwn(catalog, item.slug) && validText(item.fact)
+      && (item.demo === undefined || (typeof item.demo === 'string' && supportedDemo.test(item.demo))))
+    && /^[A-Za-z0-9_]{5,32}$/.test(vacancy.telegram)
+    && (sample ? source.url === '#opisanie-primer' && validText(vacancy.exampleFacts) : /^https:\/\/[^\s]+$/i.test(source.url));
+  if (!complete) {
+    select('.setup').textContent = 'Шаблон не заполнен. Проверьте поля vacancy, источник и 3–5 разных кейсов из catalog.';
+    return;
+  }
+  document.title = vacancy.title + ' · Для «' + vacancy.company + '»';
+  select('.kto').textContent = vacancy.title;
+  select('#portfolio').href = portfolioPath('../../about/');
+  select('#telegram').href = 'https://t.me/' + vacancy.telegram;
+  select('.mark').textContent = sample ? 'Учебный пример · компания «' + vacancy.company + '»' : 'Отклик для «' + vacancy.company + '»';
+  select('#job').textContent = vacancy.headline;
+  const paragraphs = vacancy.intro.map(text => {
+    const paragraph = document.createElement('p');
+    paragraph.textContent = text;
+    return paragraph;
+  });
+  select('#intro').replaceChildren(...paragraphs);
+  select('.addressat').textContent = 'Подборка для роли: ' + vacancy.recipientRole;
+  select('.addressat').hidden = false;
+  select('.cards').dataset.count = items.length;
+  select('.cards').replaceChildren(...items.map(item => caseCard(item, catalog[item.slug], vacancy.company)));
+
+  const citation = sample ? document.createElement('a') : externalLink(source.url, source.label);
+  if (sample) {
+    citation.href = source.url;
+    citation.textContent = source.label;
+    select('#opisanie-primer').hidden = false;
+    select('#example-facts').textContent = vacancy.exampleFacts;
+    citation.addEventListener('click', () => { select('#opisanie-primer').open = true; });
+  }
+  select('#source').append('Факты о «' + vacancy.company + '» — ', citation, '.');
+  select('.setup').hidden = true;
+  select('.site-header').hidden = false;
+  select('.application').hidden = false;
+}
+
+try {
+  render();
+} catch (error) {
+  select('.setup').textContent = 'Проверьте синтаксис JSON в блоке vacancy-data.';
+}
+const up = select('.naverh');
+const updateTop = () => { up.hidden = scrollY < 320; };
+addEventListener('scroll', updateTop, { passive: true });
+addEventListener('pageshow', updateTop);
+updateTop();
+</script>
+</body>
+</html>
