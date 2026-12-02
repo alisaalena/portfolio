@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEMO · Фотография рабочего дня · макет</title>
+<style>:root{--ink:#252826;--muted:#696b68;--paper:#f4f1eb;--card:#fff;--line:#dedbd3;--red:#e30613;--red2:#fdecec;--green:#267351;--green2:#e7f3ed;--amber:#8a5a00;--amber2:#fff4d6;--shadow:0 14px 40px rgba(37,40,38,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.shell{max-width:1180px;margin:auto;padding:20px 18px 80px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}.logo{height:26px;display:block;margin-bottom:10px}
+.eyebrow{font-size:12px;letter-spacing:.16em;font-weight:800;color:var(--red);text-transform:uppercase}
+h1{font-size:clamp(24px,3.4vw,38px);line-height:1.05;margin:6px 0 6px;letter-spacing:-.03em}h2{margin:0 0 4px;font-size:20px}h3{margin:0;font-size:15px}
+.muted{color:var(--muted)}.small{font-size:12px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:750}.btn:hover{border-color:#aaa}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.danger{color:#a13b32;border-color:#e9c5c0}.btn.small{padding:6px 10px;border-radius:9px;font-size:12.5px}.btn.big{padding:16px 26px;font-size:17px;border-radius:16px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}.head p{margin:4px 0 0;color:var(--muted);font-size:12.5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}.stat b{display:block;font-size:23px;letter-spacing:-.02em}.stat span{font-size:12px;color:var(--muted)}
+.stat.accent{background:var(--ink);color:#fff;border-color:var(--ink)}.stat.accent span{color:#c9cbc8}.stat.red{background:var(--red);border-color:var(--red);color:#fff}.stat.red span{color:#ffd9db}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:16px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field span{font-size:12px;font-weight:750;color:#555}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 11px;background:#fff;color:var(--ink);outline:0}.field textarea{min-height:64px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(227,6,19,.12)}
+.pills{display:flex;gap:7px;flex-wrap:wrap}.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:750}.pill.active{background:var(--red2);border-color:var(--red);color:#8f0a12}
+.switches{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#efede7;padding:5px;border-radius:13px;margin-bottom:12px}.switch{border:0;background:transparent;border-radius:9px;padding:9px;font-weight:750;color:var(--muted)}.switch.active{background:#fff;color:var(--ink);box-shadow:0 3px 10px rgba(0,0,0,.06)}
+.actions{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.timer{background:var(--ink);color:#fff;border-radius:16px;padding:18px;margin-bottom:14px}.timer strong{display:block;font-size:38px;line-height:1;margin:6px 0 10px;font-variant-numeric:tabular-nums}.timer .btn{background:#fff;color:var(--ink)}.timer .btn.danger{background:transparent;color:#fff;border-color:#776}
+.progress{height:11px;border-radius:20px;background:#e5e2db;overflow:hidden;margin:6px 0 10px}.progress i{display:block;height:100%;background:var(--red);border-radius:20px}.progress i.ok{background:var(--green)}
+.notice{border-radius:13px;padding:11px 13px;font-size:13px;background:var(--red2);color:#7a0d14}.notice.ok{background:var(--green2);color:#164f38}.notice.warn{background:var(--amber2);color:var(--amber)}
+.gaps{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.gap{background:var(--red2);color:#7a0d14;border-radius:999px;padding:5px 9px;font-size:12px}.gap.none{background:var(--green2);color:#164f38}
+.timeline{display:flex;flex-direction:column;gap:8px}.entry{display:grid;grid-template-columns:70px 1fr auto;gap:10px;border:1px solid var(--line);border-radius:14px;padding:11px}.entry b{font-size:13px}.entry .t small{display:block;color:var(--muted);font-size:11.5px}.entry .meta{font-size:12px;color:var(--muted);margin-top:3px}
+.empty{border:1px dashed #c9c5bd;border-radius:14px;padding:24px;text-align:center;color:var(--muted)}
+.days{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.day{border-radius:10px;padding:6px 9px;font-size:12px;font-weight:700;background:#ebe8e1;color:var(--muted)}.day.closed{background:var(--green2);color:#164f38}.day.auto{background:var(--amber2);color:var(--amber)}.day.open{background:var(--red2);color:#7a0d14}.day.today{outline:2px solid var(--ink)}
+.hero{background:var(--ink);color:#fff;border-radius:22px;padding:26px;text-align:center;margin-bottom:16px}.hero p{color:#c8cac7}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:#f4f1eb;font-size:11.5px;color:#444}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cell{display:inline-block;min-width:54px;text-align:center;border-radius:8px;padding:4px 6px;font-size:12px;font-weight:700}
+.cell.closed{background:var(--green2);color:#164f38}.cell.auto{background:var(--amber2);color:var(--amber)}.cell.open{background:#e8f0fb;color:#1d4b8f}.cell.missed{background:var(--red2);color:#7a0d14}.cell.future,.cell.today{background:#efede7;color:var(--muted)}.cell.low{box-shadow:inset 0 0 0 2px #a13b32}
+.chart-row{display:grid;grid-template-columns:minmax(120px,1.2fr) 2fr 110px;gap:10px;align-items:center;margin-bottom:8px}.chart-row label{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{height:10px;background:#ebe8e1;border-radius:10px;overflow:hidden}.track i{display:block;height:100%;background:var(--red);border-radius:10px}.chart-row b{text-align:right;font-size:12px;font-weight:600}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;background:rgba(244,241,235,.95);border:1px solid var(--line);border-radius:16px;padding:8px;margin-bottom:16px;position:sticky;top:0;z-index:5}.tab{border:0;background:transparent;border-radius:10px;padding:9px 14px;font-weight:800;color:var(--muted)}.tab.active{background:var(--ink);color:#fff}
+.params{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.params label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:700;color:#555}.params input{border:1px solid var(--line);border-radius:10px;padding:8px}
+select.dec,input.own{border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:12px;width:100%}
+.tag{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;background:#efede7}.tag.full{background:var(--green2);color:#164f38}.tag.partial{background:#e8f0fb;color:#1d4b8f}.tag.assist{background:#fff0e0;color:#8a4b0f}
+.box{border-left:4px solid var(--red);background:#faf8f4;padding:10px 12px;border-radius:0 12px 12px 0;font-size:12.5px}
+.link{font-family:Consolas,monospace;font-size:12px;background:#f4f1eb;border-radius:8px;padding:8px;word-break:break-all}
+.modal{position:fixed;inset:0;background:rgba(20,22,21,.6);display:grid;place-items:center;padding:16px;z-index:50}.dialog{background:#fff;border-radius:20px;padding:22px;width:min(820px,100%);max-height:88vh;overflow:auto}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:.2s;pointer-events:none;z-index:60}.toast.show{opacity:1}
+@media(max-width:860px){.grid,.grid2,.stats,.params{grid-template-columns:1fr 1fr}.top{display:block}.form-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.grid,.grid2{grid-template-columns:1fr}}
+@media print{.tabs,.noprint,.btn{display:none!important}body{background:#fff}.card{box-shadow:none}}
+.grid>*,.grid2>*{min-width:0}
+@media(max-width:520px){.entry{grid-template-columns:58px 1fr}.entry>div:last-child{grid-column:1/-1;justify-content:flex-end}.shell{padding:14px 10px 60px}.card{padding:14px}}
+
+.entry.editing{outline:2px solid var(--red)}#editor{scroll-margin-top:110px}
+.hi{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#e8e4dc;color:#555;font-size:11px;font-weight:800;cursor:help;vertical-align:middle;margin-left:3px}
+.access{background:#faf8f4}.access table th{background:transparent;color:#555;font-size:12px}
+.rules{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}.rules div{background:#faf8f4;border-radius:10px;padding:8px 10px;font-size:12px}.rules b{display:block}.rules span{color:var(--muted)}
+.tag.ubrat{background:#fdecec;color:#8f0a12}.tag.uprost{background:#e8f0fb;color:#1d4b8f}.tag.avto{background:var(--green2);color:#164f38}.tag.ii{background:#fff0e0;color:#8a4b0f}.tag.ost{background:#efede7}
+.hidrow td{background:#fffafa}.slide h2{margin-bottom:8px}
+@media print{.access,.rolebar,.mk,#noteBtn,#notes{display:none!important}.slide{page-break-inside:avoid}}
+@media(max-width:900px){.rules{grid-template-columns:1fr 1fr}}
+
+.mk{background:#fff4d6;border-bottom:1px solid #f0d27a;color:#6b5100;font-size:13px;padding:8px 18px;text-align:center}
+.rolebar{background:var(--ink);color:#fff;padding:10px 18px;position:sticky;top:0;z-index:20}.rolebar .in{max-width:1180px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.rolebar .tab{color:#c9cbc8}.rolebar .tab.active{background:var(--red);color:#fff}.rolebar small{color:#c9cbc8}
+.tabs{top:52px}
+.tag.hid{background:#fdecec;color:#8f0a12}.cnt{font-size:11.5px;color:var(--muted)}.cnt.ok{color:var(--green)}.cnt.bad{color:#a13b32;font-weight:700}
+.inl{border:1px solid var(--line);border-radius:8px;padding:5px 7px;width:100%}
+#noteBtn{position:fixed;right:18px;bottom:18px;z-index:40;box-shadow:var(--shadow)}#notes{position:fixed;right:18px;bottom:72px;width:340px;max-height:70vh;overflow:auto;z-index:40;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.2);padding:14px}
+.note{border-bottom:1px solid var(--line);padding:6px 0;font-size:12.5px}#noteCnt{background:#fff;color:var(--red);border-radius:999px;padding:0 6px;margin-left:4px;font-size:12px}
+</style></head>
+<body>
+<div class="mk"><b>Макет для обсуждения.</b> Данные вымышлены, ничего не сохраняется. В рабочей версии каждый видит только свой раздел.</div>
+<div class="rolebar"><div class="in"><b style="letter-spacing:.14em;border:1px solid #fff;border-radius:4px;padding:0 6px">DEMO</b><b>Смотреть как:</b><span id="roles" style="display:flex;gap:6px;flex-wrap:wrap"></span><small id="roleNote"></small></div></div>
+<div class="shell"><header class="top"><div><div class="eyebrow">Фотография рабочего дня</div><h1 style="font-size:30px">Куда уходит рабочее время</h1></div></header>
+<main id="main"></main></div>
+<button class="btn primary" id="noteBtn">Замечание<span id="noteCnt"></span></button>
+<div id="notes" class="hidden"><h3>Замечания к макету</h3><p class="small muted">Пишутся к открытому экрану. В конце — скачать файлом и передать.</p>
+<textarea id="noteTxt" style="width:100%;min-height:70px;border:1px solid var(--line);border-radius:10px;padding:8px"></textarea>
+<div class="actions"><button class="btn small primary" id="noteAdd">Добавить</button><button class="btn small" id="noteSave">Скачать замечания</button></div><div id="noteList" style="margin-top:8px"></div></div>
+<div class="toast" id="toast"></div>
+<script>// ===== ДЕМО-ДАННЫЕ (вымышленные) =====
+const ZAMER={id:1,nazvanie:"Связка «Фотоворонка»: менеджеры по контенту + дизайнеры карточек МП",days:["2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18"],today:"2026-12-17",now:"13:30",ws:"08:00",we:"17:00",lunch:["11:40","12:40"]};
+const ROLES={
+ man:{name:"Менеджер по контенту",otdel:"Отдел e-commerce",
+  matrix:[
+   {op:"ТЗ на слайды и обложку для карточки",tip:"Создание результата",rut:false},
+   {op:"Согласование макетов с дизайнером",tip:"Коммуникация",rut:false},
+   {op:"Загрузка слайдов в карточку",tip:"Создание результата",rut:true},
+   {op:"Проверка CTR обложек",tip:"Аналитическая работа",rut:false},
+   {op:"Замена обложки по итогам теста",tip:"Создание результата",rut:true},
+   {op:"Ответы на отзывы и вопросы",tip:"Коммуникация",rut:true},
+   {op:"Правка цен по списку",tip:"Создание результата",rut:true},
+   {op:"Планёрка отдела",tip:"Совещание",rut:false}],
+  units:["карточек","слайдов","отзывов","позиций"]},
+ des:{name:"Дизайнер карточек МП",otdel:"Отдел дизайна",
+  matrix:[
+   {op:"Слайды для карточки по ТЗ",tip:"Создание результата",rut:false},
+   {op:"Обложки: варианты для теста",tip:"Создание результата",rut:false},
+   {op:"Правки по замечаниям менеджера",tip:"Создание результата",rut:false},
+   {op:"Пересохранение под требования площадок",tip:"Создание результата",rut:true},
+   {op:"Подбор и обработка фото",tip:"Создание результата",rut:false},
+   {op:"Планёрка отдела",tip:"Совещание",rut:false}],
+  units:["слайдов","обложек","файлов","фото"]}};
+const SYS={MAN:["Кабинет Wildberries","Кабинет Ozon","Кабинет Яндекс Маркета","Excel / Google Таблицы","Битрикс24","Мессенджер","Claude","Без системы"],
+ DES:["Figma","Photoshop","Нейросети (Higgsfield и др.)","Битрикс24","Мессенджер","Диск","Без системы"]};
+const SYSNAME={MAN:"Менеджер по контенту",DES:"Дизайнер карточек МП"};
+// Отделы целиком (выгрузка отдела кадров). В замер «Фотоворонка» входят только роли с матрицей.
+const STAFF=[
+ {tab:"00412",otdel:"Отдел e-commerce",dolzh:"Менеджер по контенту",role:"man",sys:"MAN"},
+ {tab:"00437",otdel:"Отдел e-commerce",dolzh:"Менеджер по контенту",role:"man",sys:"MAN"},
+ {tab:"00502",otdel:"Отдел дизайна",dolzh:"Руководитель отдела дизайна",role:null},
+ {tab:"00518",otdel:"Отдел дизайна",dolzh:"Дизайнер карточек МП",role:"des",sys:"DES"},
+ {tab:"00521",otdel:"Отдел дизайна",dolzh:"Дизайнер карточек МП",role:"des",sys:"DES"},
+ {tab:"00533",otdel:"Отдел дизайна",dolzh:"Дизайнер карточек МП",role:"des",sys:"DES"},
+ {tab:"00547",otdel:"Отдел дизайна",dolzh:"Дизайнер карточек МП",role:"des",sys:"DES"},
+ {tab:"00529",otdel:"Отдел дизайна",dolzh:"Дизайнер 3D-визуализации",role:null},
+ {tab:"00540",otdel:"Отдел дизайна",dolzh:"Дизайнер полиграфии",role:null},
+ {tab:"—",otdel:"Отдел дизайна",dolzh:"Дизайнер продуктовых разработок",role:null,vacancy:true}];
+const PEOPLE=STAFF.filter(x=>x.role);
+const HIDDEN={man:["Поиск исходников фото по чатам и диску","Переделка ТЗ после звонка с поставщиком","Выгрузка отчёта из кабинета для РОП","Ожидание ответа по согласованию макета"],
+ des:["Переименование файлов для загрузки на площадку","Поиск актуальных фото товара у технолога","Переделка обложки: менеджер передумал после согласования","Сверка размеров слайдов по требованиям площадок"]};
+const UNIT={"ТЗ на слайды и обложку для карточки": "карточек", "Согласование макетов с дизайнером": "", "Загрузка слайдов в карточку": "слайдов", "Проверка CTR обложек": "карточек", "Замена обложки по итогам теста": "карточек", "Ответы на отзывы и вопросы": "отзывов", "Правка цен по списку": "позиций", "Планёрка отдела": "", "Слайды для карточки по ТЗ": "слайдов", "Обложки: варианты для теста": "обложек", "Правки по замечаниям менеджера": "", "Пересохранение под требования площадок": "файлов", "Подбор и обработка фото": "фото"};
+const RESULTS={"ТЗ на слайды и обложку для карточки":"ТЗ передано дизайнеру","Согласование макетов с дизайнером":"Макеты согласованы","Загрузка слайдов в карточку":"Слайды на карточке","Проверка CTR обложек":"Список обложек на замену","Замена обложки по итогам теста":"Обложка заменена","Ответы на отзывы и вопросы":"Ответы опубликованы","Правка цен по списку":"Цены обновлены","Планёрка отдела":"Распределили задачи на день","Слайды для карточки по ТЗ":"Слайды отданы менеджеру","Обложки: варианты для теста":"Варианты обложек отданы","Правки по замечаниям менеджера":"Правки внесены","Пересохранение под требования площадок":"Файлы готовы к загрузке","Подбор и обработка фото":"Фото обработаны"};
+// генератор с фиксированным зерном
+function rng(seed){return()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296}}
+const hm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const tm=s=>{const[a,b]=s.split(":");return +a*60+ +b};
+function genDay(p,d,upto,R){const role=ROLES[p.role],out=[];let t=tm(ZAMER.ws);const end=Math.min(tm(ZAMER.we),upto),L0=tm(ZAMER.lunch[0]),L1=tm(ZAMER.lunch[1]);
+ const sys=SYS[p.sys];
+ while(t<end){
+  if(t>=L0-5&&t<L1){out.push({kind:"lunch",start:hm(L0),end:hm(L1),min:60,op:"Обед"});t=L1;continue}
+  const hidden=R()<0.12;let op,tip,rut;
+  if(hidden){op=HIDDEN[p.role][Math.floor(R()*HIDDEN[p.role].length)];tip="";rut=null}
+  else{const m=role.matrix[Math.floor(R()*role.matrix.length)];op=m.op;tip=m.tip;rut=m.rut;if(op==="Планёрка отдела"&&(t>tm("09:30")||out.some(x=>x.op===op)))continue}
+  let dur=[10,15,20,25,30,40,45,60,75,90][Math.floor(R()*10)];if(op==="Планёрка отдела")dur=20;
+  let e=Math.min(t+dur,end);if(t<L0&&e>L0)e=L0;if(e-t<5){t=e;continue}
+  const u=hidden?"":(UNIT[op]||"");
+  out.push({kind:op==="Планёрка отдела"?"meeting":"work",start:hm(t),end:hm(e),min:e-t,op,hidden,tip,rut,
+   sys:op==="Планёрка отдела"?"Без системы":hidden?sys[Math.floor(R()*sys.length)]:sys[Math.floor(R()*Math.min(3,sys.length))],
+   res:hidden?"":RESULTS[op]||"Готово",vol:(u&&R()<0.6)?String(u==="позиций"||u==="отзывов"||u==="слайдов"||u==="файлов"?3+Math.floor(R()*25):1+Math.floor(R()*6)):"",unit:u,komu:hidden?"Использую сам(а)":op==="Ответы на отзывы и вопросы"?"Покупателю / партнёру":op==="Проверка CTR обложек"?"Использую сам(а)":op==="Планёрка отдела"?"Команде":["Коллеге","Коллеге","Руководителю","Команде"][Math.floor(R()*4)],
+   chto:hidden?op+": по ходу работы, без задачи в Битрикс24":op+" — по плану дня"});
+  t=e; if(R()<0.06)t+=10;
+ }
+ return out}
+function cov(ents,upto){const ws=tm(ZAMER.ws),we=Math.min(tm(ZAMER.we),upto);let rec=0,cur=ws,gaps=[];
+ ents.slice().sort((a,b)=>tm(a.start)-tm(b.start)).forEach(e=>{const a=Math.max(tm(e.start),ws),b=Math.min(tm(e.end),we);if(a>cur)gaps.push([hm(cur),hm(a)]);if(b>cur){rec+=b-Math.max(a,cur);cur=b}});
+ if(cur<we)gaps.push([hm(cur),hm(we)]);return{p:Math.round(rec/Math.max(1,we-ws)*100),rec,total:we-ws,gaps}}
+// смены
+const SHIFTS={};
+PEOPLE.forEach((p,i)=>{SHIFTS[p.tab]={};ZAMER.days.forEach((d,j)=>{
+  if(d>ZAMER.today)return;
+  if(p.tab==="00437"&&d==="2026-12-16"){return}            // пропущенный день
+  if(p.tab==="00547"&&d===ZAMER.today){return}            // ещё не открыл смену
+  const R=rng(1000*i+j*7+3);const today=d===ZAMER.today;const upto=today?tm(ZAMER.now):tm(ZAMER.we);
+  let ents=genDay(p,d,upto,R);
+  if(p.tab==="00521"&&d==="2026-12-15")ents=ents.filter((_,k)=>k%4!==2); // неполный день
+  const c=cov(ents,upto);
+  SHIFTS[p.tab][d]={status:today?"open":(p.tab==="00521"&&d==="2026-12-15"?"auto":"closed"),ents,pokr:c.p,refl:today?null:{loss:"Долго искали исходники фото: часть в чате, часть на диске, нигде нет полного набора.",rep:"Пересогласование одних и тех же слайдов по несколько раз за день.",auto:"Пересохранение и переименование файлов под площадки можно делать скриптом."}}})});
+</script><script>(()=>{"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fH=m=>(m/60).toLocaleString("ru-RU",{maximumFractionDigits:1})+" ч";
+const f1=x=>x.toLocaleString("ru-RU",{maximumFractionDigits:1});
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const dl=d=>new Date(d+"T12:00").toLocaleDateString("ru-RU",{weekday:"short",day:"numeric",month:"short"});
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)};
+const CFG={minChto:15,minRes:10,minRefl:30,minOther:15,short:15,thrRut:25,thrMeet:25,thrSelf:50,thrShort:5,
+  defRut:"Повторяющаяся операция по инструкции, без принятия решений.",defShort:"Операция короче 15 минут.",defHidden:"Работа, которой нет в матрице роли: сотрудник выбрал «Другое» и описал сам."};
+const BAD=/^(?:[-–—.\s]+|нет|работа|почта|операционка|текучка|разное|дела|задачи|\S)$/i;
+function quality(txt,min){const t=txt.trim();if(!t)return{ok:false,msg:"обязательно"};if(BAD.test(t)||/^(.)\1+$/.test(t.replace(/\s/g,"")))return{ok:false,msg:"слишком общо"};if(t.length<min)return{ok:false,msg:`${t.length} из ${min} знаков`};return{ok:true,msg:`${t.length} знаков ✓`}}
+let ROLE="sotr",TAB={ruk:"fill",ok:"fill",an:"metod"},NOTES=[],POT={},BEFORE=false,MODE="timer",KIND="work",OTHER=false,TIMER=null;
+const ME=PEOPLE[0];
+const SCREENS={sotr:"Сотрудник",ruk:"Руководитель отдела",ok:"Отдел кадров",an:"Аналитик",rukv:"Руководство"};
+const HI=t=>`<span class="hi" title="${esc(t)}">?</span>`;
+const ACCESS={
+ sotr:["По личной ссылке на рабочем компьютере, без логина и пароля","Только свой день: записи, покрытие, пробелы, свои прошлые дни замера","Свои записи сегодняшней открытой смены; открыть и закрыть смену","Чужие записи, заполнение отдела, сводку, оценки решений"],
+ ruk:["По паролю","Заполнение и сводку своего отдела и общую сводку связки: операции, скрытую работу, сигналы по табельным номерам","На разборе вместе с аналитиком: решение по каждой операции и долю времени, которая останется; куда направить часы","Записи отдельных сотрудников по дням, настройки замера, другие отделы вне связки"],
+ ok:["По паролю","Заполнение по всем отделам, состав отделов и участие в замерах, уведомления","Ничего: только смотрит. Выгрузку состава отдела передаёт аналитику","Записи сотрудников и сводку"],
+ an:["По паролю","Всё: настройки, записи по дням, сводку, решения, выводы","Замеры, участников и ссылки, матрицы работ, справочники, словарь и пороги, уведомления; готовит разбор и выводы руководству","—"],
+ rukv:["По ссылке или PDF от аналитика","Только выводы: что измеряли, ключевые цифры, скрытую работу, решения по операциям, куда направить часы","Ничего: решение принимает на встрече","Записи сотрудников, сигналы по отдельным людям, настройки"]};
+function accessCard(r){const a=ACCESS[r];return `<section class="card access"><div class="head"><div><h2>Раздел «${SCREENS[r]}»</h2><p>Кто что видит в этом разделе</p></div></div><table><tr><th style="width:170px">Вход</th><td>${a[0]}</td></tr><tr><th>Видит</th><td>${a[1]}</td></tr><tr><th>Может менять</th><td>${a[2]}</td></tr><tr><th>Не видит</th><td>${a[3]}</td></tr></table></section>`}
+function header(){
+  $("#roles").innerHTML=Object.entries(SCREENS).map(([k,v])=>`<button class="tab${ROLE===k?" active":""}" data-role="${k}">${v}</button>`).join("");
+  $$("[data-role]").forEach(b=>b.onclick=()=>{ROLE=b.dataset.role;OTD="";EDIT=null;render()});
+  $("#roleNote").textContent="Переключатель есть только в макете. В рабочей версии каждый попадает сразу в свой раздел.";
+}
+let LASTROLE=null;
+function render(){header();const m=$("#main");const y=window.scrollY;({sotr:rSotr,ruk:rRuk,ok:rOk,an:rAn,rukv:rRukv})[ROLE](m);m.insertAdjacentHTML("afterbegin",accessCard(ROLE));if(LASTROLE!==ROLE){window.scrollTo({top:0});LASTROLE=ROLE}else window.scrollTo({top:y})}
+
+/* ===================== СОТРУДНИК ===================== */
+let EDIT=null;
+function myShift(){return SHIFTS[ME.tab][ZAMER.today]}
+function sorted(sh){return sh.ents.slice().sort((a,b)=>tm(a.start)-tm(b.start))}
+function cnt(id,min){return `<small class="cnt" data-for="${id}" data-min="${min}"></small>`}
+function formHtml(role,sys){const e=EDIT?EDIT.e:{};const isW=KIND==="work",isM=KIND==="meeting";
+ const ops=role.matrix.filter(x=>x.tip!=="Совещание").map(x=>x.op);
+ const other=EDIT?(e.hidden||OTHER):OTHER;
+ const times=(MODE==="manual"||EDIT)?`<label class="field"><span>С–по</span><div style="display:flex;gap:6px"><input id="f_s" type="time" value="${e.start||"12:40"}"><input id="f_e" type="time" value="${e.end||"13:25"}"></div></label>`:"";
+ if(isW)return `<div class="form-grid">
+  <label class="field full"><span>Операция (матрица роли «${role.name}») ${HI("Список операций вашей должности, собран заранее с руководителем отдела. Нет подходящей — выберите «Другое» и опишите своими словами: это самое ценное для замера")}</span><select id="f_op">${ops.map(o=>`<option${o===e.op&&!e.hidden?" selected":""}>${esc(o)}</option>`).join("")}<option value="__other"${other?" selected":""}>Другое — нет в списке</option></select></label>
+  ${other?`<label class="field full"><span>Что это за работа — своими словами ${HI("Опишите так, чтобы коллега понял без вас: что делали и зачем")}</span><input id="f_other" value="${esc(e.hidden?e.op:"")}" placeholder="Например: искал исходники фото по чатам и на диске">${cnt("f_other",CFG.minOther)}</label>`:""}
+  <label class="field full"><span>Что конкретно сделали ${HI("Что и сколько: «Загрузил 6 слайдов в 3 карточки». Прочерки и общие слова («работа», «почта») не принимаются")}</span><input id="f_chto" value="${esc(e.chto||"")}" placeholder="Например: подготовил ТЗ на 6 слайдов для 2 карточек">${cnt("f_chto",CFG.minChto)}</label>
+  <label class="field full"><span>Результат ${HI("Что получилось на выходе: передал, опубликовал, согласовал")}</span><input id="f_res" value="${esc(e.res||"")}" placeholder="Например: ТЗ передано дизайнеру">${cnt("f_res",CFG.minRes)}</label>
+  <label class="field"><span>Кому передан результат ${HI("Если результат остаётся только у вас, это сигнал проверить, нужен ли он")}</span><select id="f_komu">${["Использую сам(а)","Коллеге","Руководителю","Команде","Покупателю / партнёру"].map(x=>`<option${x===e.komu?" selected":""}>${x}</option>`).join("")}</select></label>
+  <label class="field"><span>Система ${HI("Где шла работа. Список — только системы вашей должности")}</span><select id="f_sys">${sys.map(x=>`<option${x===e.sys?" selected":""}>${esc(x)}</option>`).join("")}</select></label>
+  <label class="field"><span>Объём (необязательно) ${HI("Сколько штук: карточек, слайдов, отзывов. Нужен, чтобы посчитать минуты на единицу")}</span><div style="display:flex;gap:6px"><input id="f_vol" type="number" min="0" value="${esc(e.vol||"")}" style="max-width:90px"><select id="f_unit">${role.units.map(u=>`<option${u===e.unit?" selected":""}>${u}</option>`).join("")}</select></div></label>${times}</div>`;
+ if(isM)return `<div class="form-grid">
+  <label class="field full"><span>Тема совещания ${HI("О чём была встреча")}</span><input id="f_tema" value="${esc(e.kind==="meeting"?e.op.replace(/^Совещание: /,""):"")}" placeholder="Например: планёрка по карточкам недели">${cnt("f_tema",CFG.minRes)}</label>
+  <label class="field"><span>Кто проводил</span><select id="f_org">${["Руководитель отдела","Я","Коллега","Другой отдел"].map(x=>`<option${x===e.org?" selected":""}>${x}</option>`).join("")}</select></label>
+  <label class="field"><span>Формат</span><select id="f_fmt">${["Очно","Онлайн","Звонок"].map(x=>`<option${x===e.sys?" selected":""}>${x}</option>`).join("")}</select></label>
+  <label class="field full"><span>Итог: что решили, что поручили ${HI("Без итога совещание считается без результата")}</span><input id="f_res" value="${esc(e.res||"")}" placeholder="Например: распределили 12 карточек между дизайнерами">${cnt("f_res",CFG.minChto)}</label>
+  <label class="field"><span>Нужно ли было ваше участие ${HI("Честный ответ помогает найти встречи, на которые зовут зря")}</span><select id="f_need">${["Да","Частично","Нет"].map(x=>`<option${x===e.need?" selected":""}>${x}</option>`).join("")}</select></label>${times}</div>`;
+ return `<p class="small muted">Для обеда и перерыва описание не нужно${MODE==="timer"&&!EDIT?": запустите таймер и остановите, когда вернётесь.":"."}</p>${times?`<div class="form-grid">${times}</div>`:""}`}
+function collect(){const g=id=>{const x=$("#"+id);return x?x.value:""};
+ const checks=KIND==="work"?[[...(OTHER||(EDIT&&EDIT.e.hidden&&$("#f_other"))?[["f_other",CFG.minOther,"«Что это за работа»"]]:[]),["f_chto",CFG.minChto,"«Что конкретно сделали»"],["f_res",CFG.minRes,"«Результат»"]]].flat():KIND==="meeting"?[["f_tema",CFG.minRes,"«Тема совещания»"],["f_res",CFG.minChto,"«Итог»"]]:[];
+ for(const [id,min,l] of checks){const q=quality(g(id),min);if(!q.ok){toast(`Поле ${l}: ${q.msg}`);$("#"+id).focus();return null}}
+ const op=g("f_op"),hid=KIND==="work"&&op==="__other";const m=ROLES[ME.role].matrix.find(x=>x.op===op)||{};
+ if(KIND==="work")return{kind:"work",op:hid?g("f_other").trim():op,hidden:hid,tip:hid?"":m.tip,rut:hid?null:m.rut,chto:g("f_chto"),res:g("f_res"),komu:g("f_komu"),sys:g("f_sys"),vol:g("f_vol"),unit:g("f_unit")};
+ if(KIND==="meeting")return{kind:"meeting",op:"Совещание: "+g("f_tema").trim(),hidden:false,tip:"Совещание",rut:false,res:g("f_res"),org:g("f_org"),sys:g("f_fmt"),need:g("f_need"),vol:"",unit:""};
+ return{kind:KIND,op:KIND==="lunch"?"Обед":"Перерыв",hidden:false,res:"",sys:"",vol:"",unit:""}}
+function rSotr(m){
+  const role=ROLES[ME.role],sh=myShift(),sys=SYS[ME.sys];
+  const days=ZAMER.days.map(d=>{const s=SHIFTS[ME.tab][d];const st=d===ZAMER.today?(BEFORE?"":"open"):s?s.status:"";return `<span class="day ${st}${d===ZAMER.today?" today":""}">${dl(d)}${s&&d!==ZAMER.today?" · "+s.pokr+"%":""}</span>`}).join("");
+  const head=`<div class="card"><div class="small muted">Табельный № ${ME.tab} · ${ME.dolzh} · ${ME.otdel}</div><h2 style="margin-top:4px">${esc(ZAMER.nazvanie)}</h2><div class="small muted">График ${ZAMER.ws}–${ZAMER.we}, обед ${ZAMER.lunch.join("–")} · сейчас ${dl(ZAMER.today)}, ${ZAMER.now}</div><div class="days">${days}</div></div>`;
+  if(BEFORE){m.innerHTML=head+`<div class="hero"><h2>Доброе утро</h2><p>Откройте смену, когда начинаете работу. Записывайте задачи по ходу дня, вечером закройте смену.</p><button class="btn primary big" id="open">Открыть смену</button></div>
+   <div class="card"><h3>Памятка</h3><ul class="small"><li>Новая запись — при переходе к другой задаче, совещанию, обеду.</li><li>Выбирайте операцию из списка своей роли. Нет подходящей — «Другое» и опишите своими словами: это самое ценное.</li><li>Пишите конкретно: «Загрузил 6 слайдов в 3 карточки», а не «работа». Прочерки и общие слова форма не примет.</li><li>К закрытию смены записями должно быть покрыто не меньше 90% дня.</li><li>Это не оценка скорости. Ищем, что мешает и съедает время.</li></ul></div>`;
+   $("#open").onclick=()=>{BEFORE=false;toast("Смена открыта");render()};return}
+  const c=cov(sh.ents,tm(ZAMER.now)),full=cov(sh.ents,tm(ZAMER.we));
+  const list=sorted(sh);
+  const tl=list.map(e=>{const i=sh.ents.indexOf(e);return `<div class="entry${EDIT&&EDIT.i===i?" editing":""}"><div class="t"><b>${e.start}</b><small>${e.end} · ${e.min} мин</small></div><div><b>${esc(e.op)}</b>${e.hidden?' <span class="tag hid">вне матрицы</span>':""}<div class="meta">${e.kind==="lunch"?"Обед":e.kind==="break"?"Перерыв":esc(e.sys)+(e.vol?" · "+e.vol+" "+esc(e.unit):"")}</div>${e.res?`<div class="meta">${e.kind==="meeting"?"Итог":"Результат"}: ${esc(e.res)}</div>`:""}</div><div style="display:flex;gap:4px"><button class="btn small" data-edit="${i}">Изменить</button><button class="btn small danger" data-del="${i}">Удалить</button></div></div>`}).join("");
+  m.innerHTML=head+`<div class="stats"><div class="stat accent"><b>${c.p}%</b><span>покрытие на ${ZAMER.now} ${HI("Доля времени с начала графика до сейчас, которая покрыта записями. К закрытию смены — не меньше 90%")}</span></div><div class="stat"><b>${fH(c.rec)}</b><span>записано</span></div><div class="stat"><b>${c.total-c.rec} мин</b><span>пробелы до ${ZAMER.now} ${HI("Время без записей. Список пробелов — в хронологии справа")}</span></div><div class="stat"><b>${sh.ents.length}</b><span>записей</span></div></div>
+  <div class="grid"><section class="card" id="editor"><h2>${EDIT?`Правка записи ${EDIT.e.start}–${EDIT.e.end}`:"Новая запись"}</h2>
+   ${TIMER&&!EDIT?`<div class="timer"><div class="small">Идёт таймер с ${TIMER.start}</div><strong>00:12:41</strong><div><b>${esc(TIMER.d.op)}</b></div><div class="actions"><button class="btn" id="tstop">Завершить и сохранить</button><button class="btn danger" id="tcancel">Отменить</button></div></div>`:""}
+   <div class="${TIMER&&!EDIT?"hidden":""}">
+   <div class="field full" style="margin-bottom:10px"><span>Что фиксируем</span><div class="pills">${[["work","Работа"],["meeting","Совещание"],["break","Перерыв"],["lunch","Обед"]].map(([k,v])=>`<button class="pill${KIND===k?" active":""}" data-kind="${k}">${v}</button>`).join("")}</div></div>
+   ${EDIT?"":`<div class="switches"><button class="switch${MODE==="timer"?" active":""}" data-mode="timer">Таймер — начинаю сейчас</button><button class="switch${MODE==="manual"?" active":""}" data-mode="manual">Ввести с–по</button></div>`}
+   ${formHtml(role,sys)}
+   <div class="actions"><button class="btn primary" id="submit">${EDIT?"Сохранить изменения":MODE==="timer"?"Запустить таймер":"Добавить запись"}</button>${EDIT?'<button class="btn" id="cancelEdit">Отменить</button>':""}</div></div></section>
+   <aside><section class="card"><h3>Хронология</h3><div class="progress"><i class="${c.p>=90?"ok":""}" style="width:${c.p}%"></i></div><div class="small muted">Пробелы с ${ZAMER.ws} до ${ZAMER.now}:</div><div class="gaps">${c.gaps.length?c.gaps.map(g=>`<span class="gap">${g[0]}–${g[1]}</span>`).join(""):'<span class="gap none">Пробелов нет</span>'}</div><div class="timeline">${tl}</div></section>
+   <section class="card"><h3>Закрыть смену ${HI("После закрытия записи не меняются. Не закрыли до полуночи — смена закроется сама с пометкой")}</h3><p class="small muted">Перед уходом. После закрытия записи не меняются. Покрытие за весь день сейчас ${full.p}%.</p>
+    <div class="form-grid">${[["r1","Что заняло неоправданно много времени"],["r2","Что чаще всего повторялось"],["r3","Что можно упростить, автоматизировать или передать ИИ"]].map(([id,l])=>`<label class="field full"><span>${l}</span><textarea id="${id}"></textarea>${cnt(id,CFG.minRefl)}</label>`).join("")}</div>
+    <div class="actions"><button class="btn dark" id="close">Закрыть смену</button><button class="btn small" id="toMorning">Показать экран утром (до открытия)</button></div></section></aside></div>`;
+  bindCounters();
+  $$("[data-kind]").forEach(b=>b.onclick=()=>{KIND=b.dataset.kind;if(EDIT)EDIT.e=Object.assign({},EDIT.e,{kind:KIND});render();scrollEd()});
+  $$("[data-mode]").forEach(b=>b.onclick=()=>{MODE=b.dataset.mode;render();scrollEd()});
+  const op=$("#f_op");if(op)op.onchange=()=>{const keep={chto:$("#f_chto").value,res:$("#f_res").value};OTHER=op.value==="__other";const v=op.value;if(EDIT)EDIT.e=Object.assign({},EDIT.e,{hidden:OTHER,op:OTHER?"":v},keep);render();if(!OTHER)$("#f_op").value=v;if(!EDIT){$("#f_chto").value=keep.chto;$("#f_res").value=keep.res}bindCounters();scrollEd()};
+  $("#submit").onclick=()=>{const d=collect();if(!d)return;
+    if(EDIT||MODE==="manual"){const s1=$("#f_s").value,e1=$("#f_e").value;if(!s1||!e1||tm(e1)<=tm(s1))return toast("Проверьте начало и окончание");
+      if(tm(e1)>tm(ZAMER.now))return toast("Нельзя добавить будущее время");
+      const clash=sh.ents.find((x,j)=>(!EDIT||j!==EDIT.i)&&tm(x.start)<tm(e1)&&tm(x.end)>tm(s1));if(clash)return toast(`Пересечение с записью ${clash.start}–${clash.end}`);
+      Object.assign(d,{start:s1,end:e1,min:tm(e1)-tm(s1)});
+      if(EDIT){sh.ents[EDIT.i]=Object.assign({},sh.ents[EDIT.i],d);EDIT=null;OTHER=false;KIND="work";render();toast("Изменения сохранены")}
+      else{sh.ents.push(d);OTHER=false;render();toast("Запись добавлена")}return}
+    TIMER={start:"13:17",d};render();toast("Таймер запущен")};
+  const ce=$("#cancelEdit");if(ce)ce.onclick=()=>{EDIT=null;OTHER=false;KIND="work";render()};
+  if(TIMER&&!EDIT){$("#tstop").onclick=()=>{const d=Object.assign(TIMER.d,{start:TIMER.start,end:ZAMER.now,min:tm(ZAMER.now)-tm(TIMER.start)});const clash=sh.ents.find(x=>tm(x.start)<tm(d.end)&&tm(x.end)>tm(d.start));if(clash){toast(`Пересечение с записью ${clash.start}–${clash.end}: поправьте время`)}else sh.ents.push(d);TIMER=null;OTHER=false;render();if(!clash)toast("Запись сохранена")};$("#tcancel").onclick=()=>{TIMER=null;render()}}
+  $$("[data-edit]").forEach(b=>b.onclick=()=>{const i=+b.dataset.edit,e=sh.ents[i];EDIT={i,e:Object.assign({},e)};KIND=e.kind;OTHER=!!e.hidden;render();scrollEd();toast("Запись открыта для правки слева")});
+  $$("[data-del]").forEach(b=>b.onclick=()=>{const i=+b.dataset.del,e=sh.ents[i];if(confirm(`Удалить запись ${e.start}–${e.end} «${e.op}»?`)){sh.ents.splice(i,1);EDIT=null;render();toast("Запись удалена")}});
+  $("#close").onclick=()=>{for(const id of ["r1","r2","r3"]){const q=quality($("#"+id).value,CFG.minRefl);if(!q.ok){toast("Ответ на вопрос: "+q.msg);$("#"+id).focus();return}}
+    if(full.p<90){toast(`Покрытие за день ${full.p}% — допишите пробелы или укажите причину`);return}toast("Смена закрыта")};
+  $("#toMorning").onclick=()=>{BEFORE=true;render()};
+}
+function scrollEd(){const e=$("#editor");if(e)e.scrollIntoView({behavior:"smooth",block:"start"})}
+function bindCounters(){$$(".cnt").forEach(c=>{const el=$("#"+c.dataset.for);if(!el)return;const min=+c.dataset.min;const upd=()=>{const q=quality(el.value,min);c.textContent=el.value?q.msg:`минимум ${min} знаков`;c.className="cnt "+(el.value?(q.ok?"ok":"bad"):"")};el.oninput=upd;upd()})}
+
+/* ===================== СВОДКА (общая) ===================== */
+function rows(onlyClosed){const out=[];PEOPLE.filter(inOtd).forEach(p=>Object.entries(SHIFTS[p.tab]).forEach(([d,s])=>{if(onlyClosed&&s.status==="open")return;s.ents.forEach(e=>out.push(Object.assign({tab:p.tab,role:p.role,dolzh:p.dolzh,date:d,status:s.status},e)))}));return out}
+function zap(){return PEOPLE.filter(inOtd).map(p=>({p,cells:ZAMER.days.map(d=>{const s=SHIFTS[p.tab][d];if(s)return{d,st:s.status,pk:s.pokr};return{d,st:d>ZAMER.today?"future":d===ZAMER.today?"today":"missed"}})}))}
+const STL={closed:"закрыта",auto:"закрыта авто",open:"открыта",missed:"нет смены",future:"—",today:"не открыта"};
+function fillHtml(title){const g=zap();const all=g.length*ZAMER.days.length;const done=g.reduce((n,r)=>n+r.cells.filter(c=>(c.st==="closed"||c.st==="auto")&&c.pk>=90).length,0);
+ const due=g.reduce((n,r)=>n+r.cells.filter(c=>c.d<ZAMER.today).length,0);const open=g.reduce((n,r)=>n+r.cells.filter(c=>c.st==="open").length,0);const notOpen=g.reduce((n,r)=>n+r.cells.filter(c=>c.st==="today").length,0);
+ return `<div class="stats"><div class="stat accent"><b>${done} из ${due}</b><span>прошедших смен закрыто с покрытием ≥ 90%</span></div><div class="stat"><b>${open} из ${g.length}</b><span>смен открыто сегодня</span></div><div class="stat ${notOpen?"red":""}"><b>${notOpen}</b><span>не открыли смену сегодня</span></div><div class="stat"><b>${ZAMER.days.length} дней</b><span>в замере · смен всего ${all}</span></div></div>
+ <section class="card"><div class="head"><div><h2>${title}</h2><p>Зелёный — закрыта, жёлтый — закрыта автоматически, синий — открыта сейчас, красный — смены не было. Красная рамка — покрытие ниже 90%: в итоговую сводку не идёт.</p></div></div>
+ <div style="overflow:auto"><table><tr><th>Табельный №</th><th>Должность</th>${ZAMER.days.map(d=>`<th>${dl(d)}</th>`).join("")}</tr>${[...new Set(g.map(r=>r.p.otdel))].map(o=>`<tr><td colspan="${2+ZAMER.days.length}" style="background:#faf8f4"><b>${esc(o)}</b> <span class="small muted">· в замере ${g.filter(r=>r.p.otdel===o).length}${STAFF.some(x=>x.otdel===o&&!x.role)?" из "+STAFF.filter(x=>x.otdel===o&&!x.vacancy).length+" сотрудников отдела":" сотрудника"}</span></td></tr>`+g.filter(r=>r.p.otdel===o).map(r=>`<tr><td><b>${r.p.tab}</b></td><td>${esc(r.p.dolzh)}</td>${r.cells.map(c=>`<td><span class="cell ${c.st}${c.pk!=null&&c.pk<90&&c.st!=="open"?" low":""}">${STL[c.st]}${c.pk!=null?"<br>"+c.pk+"%":""}</span></td>`).join("")}</tr>`).join("")).join("")}</table></div></section>`}
+const ACT={ubrat:{n:"Убрать",rule:"Результат никому не нужен",ex:"Дублирующий отчёт",rem:0},uprost:{n:"Упростить",rule:"Слишком много шагов и передач",ex:"Одна форма вместо файлов",rem:50},avto:{n:"Автоматизировать",rule:"Правило известно заранее",ex:"Перенос полей и расчёт",rem:20},ii:{n:"Подключить ИИ",rule:"Нужно разобрать разнородный текст",ex:"Группировка описаний задач",rem:50},ost:{n:"Оставить",rule:"Работа нужна и устроена разумно",ex:"",rem:100}};
+let DEC={},NAPR={more:"",earlier:"",who:""};
+function suggest(o){if(o.hidden){if(/переимен|сверк|выгрузк/i.test(o.op))return["avto","описание похоже на работу по правилу"];if(/поиск|ожидан|переделк/i.test(o.op))return["uprost","поиски, ожидание и переделки — признак лишних шагов и передач"];return["ii","разнородные описания — разобрать с агентом"]}
+ if(o.self>=.5)return["ubrat",`${Math.round(o.self*100)}% времени результат никому не передаётся — проверить, нужен ли он`];
+ if(o.rut)return["avto","в матрице отмечена как рутина — правило известно заранее"];
+ if(o.short>=.5)return["uprost",`${Math.round(o.short*100)}% записей короче ${CFG.short} минут — много переключений и передач`];
+ return["ost","явных признаков нет"]}
+let ONLYCLOSED=false,OTD="";
+const inOtd=p=>!OTD||p.otdel===OTD;
+function svodHtml(edit){const R=rows(ONLYCLOSED),work=R.filter(r=>r.kind==="work"||r.kind==="meeting");const W=work.reduce((n,r)=>n+r.min,0);
+ const sd={};R.forEach(r=>(sd[r.tab]??=new Set()).add(r.date));const pd=Object.values(sd).reduce((n,s)=>n+s.size,0);
+ const hid=work.filter(r=>r.hidden),H=hid.reduce((n,r)=>n+r.min,0),rut=work.filter(r=>r.rut).reduce((n,r)=>n+r.min,0),meet=work.filter(r=>r.kind==="meeting").reduce((n,r)=>n+r.min,0);
+ const g={};work.filter(r=>!r.hidden).forEach(r=>{const k=r.role+"|"+r.op;const o=(g[k]??={role:r.role,op:r.op,rut:r.rut,min:0,by:{},vol:0,vm:0,unit:new Set()});o.min+=r.min;o.by[r.tab]=(o.by[r.tab]||0)+r.min;if(r.vol){o.vol+=+r.vol;o.vm+=r.min;o.unit.add(r.unit)}});
+ const ops=Object.values(g).map(o=>Object.assign(o,{mm:Object.entries(o.by).reduce((n,[t,m])=>n+m/sd[t].size*21,0)})).sort((a,b)=>b.mm-a.mm);
+ const hg={};hid.forEach(r=>{const o=(hg[r.op]??={op:r.op,min:0,tabs:new Set(),n:0});o.min+=r.min;o.tabs.add(r.tab);o.n++});
+ const hl=Object.values(hg).sort((a,b)=>b.min-a.min);
+ const sys={};work.forEach(r=>sys[r.sys]=(sys[r.sys]||0)+r.min);
+ const selfOf=(f)=>{const w=work.filter(f),m=w.reduce((n,r)=>n+r.min,0)||1;return{self:w.filter(r=>r.komu==="Использую сам(а)").reduce((n,r)=>n+r.min,0)/m,short:w.filter(r=>r.min<CFG.short).length/(w.length||1)}};
+ const all=[...ops.map(o=>Object.assign(o,{k:o.role+"|"+o.op,hidden:false},selfOf(r=>!r.hidden&&r.role===o.role&&r.op===o.op))),
+  ...hl.map(o=>{const by={};hid.filter(r=>r.op===o.op).forEach(r=>by[r.tab]=(by[r.tab]||0)+r.min);return Object.assign({},o,{k:"H|"+o.op,hidden:true,mm:Object.entries(by).reduce((n,[t,m])=>n+m/sd[t].size*21,0)},selfOf(r=>r.hidden&&r.op===o.op))})].sort((a,b)=>b.mm-a.mm);
+ let back=0;all.forEach(o=>{const d=DEC[o.k];if(d&&d.act){const rem=d.rem!=null?d.rem:ACT[d.act].rem;back+=o.mm*(100-rem)/100}});
+ window.__SV={W,H,rut,meet,all,back,hl,pd,R,work,sd};
+ const bars=(d,base)=>{const it=Object.entries(d).sort((a,b)=>b[1]-a[1]);return it.map(([k,v])=>`<div class="chart-row"><label title="${esc(k)}">${esc(k)}</label><div class="track"><i style="width:${pct(v,it[0][1])}%"></i></div><b>${fH(v)} · ${pct(v,base)}%</b></div>`).join("")+`<div class="small muted">База: ${fH(base)} рабочего времени</div>`};
+ return `<div class="notice warn" style="margin-bottom:14px"><b>Промежуточная сводка на ${dl(ZAMER.today)}, ${ZAMER.now}.</b> Данные обновляются по мере записей. <label style="margin-left:8px"><input type="checkbox" id="oc"${ONLYCLOSED?" checked":""}> только закрытые смены</label></div>
+ <section class="card"><h2>Выборка ${HI("Сколько людей, смен и записей вошло в сводку. Без выборки выводам не доверяем")}</h2><table><tr><th>Показатель</th><th class="n">Значение</th><th>Комментарий</th></tr>
+ <tr><td>Участников</td><td class="n">${Object.keys(sd).length} из ${PEOPLE.filter(inOtd).length}</td><td>${[...new Set(PEOPLE.filter(inOtd).map(p=>p.otdel))].map(o=>o+": "+PEOPLE.filter(p=>p.otdel===o).map(p=>p.tab).join(", ")).join("; ")}</td></tr>
+ <tr><td>Смен в сводке</td><td class="n">${pd}</td><td>${ONLYCLOSED?"только закрытые":"закрытые и сегодняшние открытые"}</td></tr>
+ <tr><td>Записей</td><td class="n">${R.length}</td><td>рабочих: ${work.length}</td></tr>
+ <tr><td>Рабочее время</td><td class="n">${fH(W)}</td><td>без обеда и перерывов</td></tr>
+ <tr><td>Период</td><td class="n">${ZAMER.days[0]} — ${ZAMER.today}</td><td>день ${ZAMER.days.indexOf(ZAMER.today)+1} из ${ZAMER.days.length}</td></tr></table></section>
+ <div class="stats"><div class="stat accent"><b>${fH(W)}</b><span>рабочего времени записано</span></div><div class="stat red"><b>${fH(H)} · ${pct(H,W)}%</b><span>скрытая работа: вне матрицы, ${fH(H)} из ${fH(W)} ${HI(CFG.defHidden)}</span></div><div class="stat"><b>${fH(rut)} · ${pct(rut,W)}%</b><span>рутина по матрице, ${fH(rut)} из ${fH(W)} ${HI(CFG.defRut)}</span></div><div class="stat"><b>${f1(back/60)} ч/мес</b><span>можно вернуть — по решениям, принятым на разборе ${HI("Считается только по утверждённым решениям, с учётом времени на подготовку, проверку и правки")}</span></div></div>
+ <section class="card"><div class="head"><div><h2>Скрытая работа ${HI(CFG.defHidden)}</h2><p>Что сотрудники записали как «Другое» — этого нет в матрице, но это съедает время. Это главное, что ищем. Описания разбирает аналитик с агентом.</p></div></div><table><tr><th>Что описали сотрудники</th><th class="n">Часы</th><th class="n">Записей</th><th>Кто (табельный №)</th></tr>${hl.map(o=>`<tr><td><b>${esc(o.op)}</b></td><td class="n">${f1(o.min/60)}</td><td class="n">${o.n}</td><td>${[...o.tabs].join(", ")}</td></tr>`).join("")}</table></section>
+ <section class="card"><div class="head"><div><h2>Решения по операциям ${HI("Главный результат замера. По каждой операции решаем одно из пяти действий. Подсказку ставит сервис по правилам, решение утверждают аналитик и руководитель отдела на разборе.")}</h2><p>Как у «Железно»: «Что готова изменить в своей работе» — убрать, упростить, автоматизировать, подключить ИИ. «Обязательные действия проверяет владелец процесса». Подсказка ставится сама, решение — на разборе.</p></div></div>
+ <div class="rules">${Object.values(ACT).map(a=>`<div><b>${a.n}</b><span>${a.rule}${a.ex?" · например: "+a.ex.toLowerCase():""}</span></div>`).join("")}</div>
+ <div style="overflow:auto"><table><tr><th>Отдел · должность</th><th>Операция</th><th class="n">Ч/мес ${HI("Часы за замер ÷ дни участника × 21 рабочий день, сумма по участникам")}</th><th>Подсказка ${HI("Ставится автоматически по правилам: результат никому не передаётся → убрать; рутина в матрице → автоматизировать; много коротких записей → упростить; для «Другое» — по описаниям")}</th><th style="min-width:150px">Решение ${HI("Утверждают аналитик и руководитель отдела на разборе")}</th><th class="n" style="min-width:110px">Останется, % ${HI("Честная арифметика: сколько времени останется на подготовку, проверку и правки. По умолчанию: убрать 0%, упростить 50%, автоматизировать 20%, подключить ИИ 50% (пример «Железно»: 60 мин → 15 + 10 + 5 = 30 мин)")}</th><th class="n">Вернуть ч/мес</th></tr>
+ ${all.map(o=>{const d=DEC[o.k]||{};const sg=suggest(o);const act=d.act||"";const rem=d.rem!=null?d.rem:(act?ACT[act].rem:null);const back=act?o.mm*(100-rem)/100:0;
+  return `<tr${o.hidden?' class="hidrow"':""}><td>${o.hidden?'<span class="tag hid">вне матрицы</span>':ROLES[o.role].otdel+'<div class="small muted">'+ROLES[o.role].name+'</div>'}</td><td><b>${esc(o.op)}</b>${o.hidden?`<div class="small muted">${[...o.tabs].join(", ")}</div>`:""}</td><td class="n">${f1(o.mm/60)}</td><td><span class="tag ${sg[0]}">${ACT[sg[0]].n}</span><div class="small muted">${esc(sg[1])}</div></td>
+  <td>${edit?`<select class="dec" data-k="${esc(o.k)}"><option value="">— решить на разборе</option>${Object.entries(ACT).map(([a,x])=>`<option value="${a}"${a===act?" selected":""}>${x.n}</option>`).join("")}</select>${act?"":`<div><button class="btn small" data-acc="${esc(o.k)}|${sg[0]}">принять подсказку</button></div>`}`:(act?ACT[act].n:"—")}</td>
+  <td class="n">${act?(edit?`<input class="rem" type="number" min="0" max="100" data-k="${esc(o.k)}" value="${rem}" style="width:64px">`:rem+"%"):"—"}</td><td class="n"><b>${act?f1(back/60):"—"}</b></td></tr>`}).join("")}
+ <tr><td></td><td><b>Итого по принятым решениям</b></td><td></td><td></td><td>${Object.keys(DEC).filter(k=>DEC[k].act).length} из ${all.length}</td><td></td><td class="n"><b>${f1(back/60)}</b></td></tr></table></div></section>
+ <section class="card"><div class="head"><div><h2>Куда направить высвобожденные часы ${HI("Вопрос из презентации «Железно»: «Вы освободили час. Что изменилось для бизнеса? И кто решил, на что его потратить?»")}</h2><p>По принятым решениям можно вернуть ≈ ${f1(back/60)} ч/мес (${f1(back/60/(21*8))} ставки). Без ответа на этот вопрос часы растворятся.</p></div></div>
+ <div class="form-grid"><label class="field"><span>Сделать больше: что именно ${HI("Сколько задач выполним? Какой найм сможем отложить?")}</span><textarea class="napr" data-n="more"${edit?"":" disabled"}>${esc(NAPR.more)}</textarea></label><label class="field"><span>Получить результат раньше: что ${HI("Какой этап станет короче? Кто получит результат раньше?")}</span><textarea class="napr" data-n="earlier"${edit?"":" disabled"}>${esc(NAPR.earlier)}</textarea></label>
+ <label class="field full"><span>Кто решает, на что потратить часы</span><input class="napr" data-n="who" value="${esc(NAPR.who)}" placeholder="Например: руководитель отдела дизайна"${edit?"":" disabled"}></label></div></section>
+ <div class="grid2"><section class="card"><h3>Системы ${HI("Где идёт работа: часы и доля от рабочего времени")}</h3>${bars(sys,W)}</section><section class="card"><h3>Сигналы по участникам ${HI("Красным — превышен порог из раздела «Словарь и пороги»")}</h3><p class="small muted">Пороги: рутина и совещания ≥ ${CFG.thrRut}%, ≥ ${CFG.thrShort} операций короче ${CFG.short} минут в день, ≥ ${CFG.thrSelf}% без передачи результата.</p><table><tr><th>Табельный №</th><th class="n">Рутина</th><th class="n">Совещания</th><th class="n">Скрытая</th><th class="n">Коротких в день</th></tr>
+ ${PEOPLE.filter(p=>sd[p.tab]&&inOtd(p)).map(p=>{const w=work.filter(r=>r.tab===p.tab),wm=w.reduce((n,r)=>n+r.min,0)||1,d=sd[p.tab].size;const ru=w.filter(r=>r.rut).reduce((n,r)=>n+r.min,0),me=w.filter(r=>r.kind==="meeting").reduce((n,r)=>n+r.min,0),hi=w.filter(r=>r.hidden).reduce((n,r)=>n+r.min,0),sh=w.filter(r=>r.min<CFG.short).length/d;const fl=(x,t)=>x>=t?' style="color:#a13b32;font-weight:700"':"";
+ return `<tr><td><b>${p.tab}</b><div class="small muted">${esc(p.dolzh)}</div></td><td class="n"${fl(pct(ru,wm),CFG.thrRut)}>${pct(ru,wm)}%</td><td class="n"${fl(pct(me,wm),CFG.thrMeet)}>${pct(me,wm)}%</td><td class="n">${pct(hi,wm)}%</td><td class="n"${fl(sh,CFG.thrShort)}>${f1(sh)}</td></tr>`}).join("")}</table></section></div>
+ <section class="card"><h3>Ответы на три вопроса в конце дня</h3><p class="small muted">Пример за 16.12 (табельный № 00412)</p><div class="box"><b>Лишнее время:</b> ${esc(SHIFTS["00412"]["2026-12-16"].refl.loss)}<br><b>Повторялось:</b> ${esc(SHIFTS["00412"]["2026-12-16"].refl.rep)}<br><b>Упростить:</b> ${esc(SHIFTS["00412"]["2026-12-16"].refl.auto)}</div></section>
+ <div class="actions noprint"><button class="btn" id="csv">Выгрузка для разбора (CSV)</button><button class="btn" onclick="print()">Печать / PDF для презентации руководству</button></div>`}
+function bindSvod(){const oc=$("#oc");if(oc)oc.onchange=()=>{ONLYCLOSED=oc.checked;render()};
+ $$("select.dec").forEach(x=>x.onchange=()=>{DEC[x.dataset.k]={act:x.value,rem:x.value?ACT[x.value].rem:null};render()});
+ $$("[data-acc]").forEach(b=>b.onclick=()=>{const[k1,k2,a]=b.dataset.acc.split("|");const k=k1+"|"+k2;DEC[k]={act:a,rem:ACT[a].rem};render();toast("Подсказка принята — решение можно поменять")});
+ $$("input.rem").forEach(x=>x.onchange=()=>{DEC[x.dataset.k].rem=Math.max(0,Math.min(100,+x.value));render()});
+ $$(".napr").forEach(x=>x.oninput=()=>{NAPR[x.dataset.n]=x.value});const c=$("#csv");if(c)c.onclick=()=>toast("Скачивается CSV всех записей — для разбора аналитиком с агентом")}
+function tabs(key,list){return `<nav class="tabs noprint">${list.map(([k,v])=>`<button class="tab${TAB[key]===k?" active":""}" data-t="${k}">${v}</button>`).join("")}</nav>`}
+function bindTabs(key){$$("[data-t]").forEach(b=>b.onclick=()=>{TAB[key]=b.dataset.t;render()})}
+
+/* ===================== РУКОВОДИТЕЛЬ ===================== */
+function rRuk(m){m.innerHTML=`<div class="card" style="padding:14px 18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span><b>Замер:</b> ${esc(ZAMER.nazvanie)} · ${ZAMER.days[0]} — ${ZAMER.days.at(-1)}</span><span><b>Отдел:</b> <select id="otd" class="btn small">${["","Отдел e-commerce","Отдел дизайна"].map(o=>`<option value="${o}"${o===OTD?" selected":""}>${o||"Вся связка"}</option>`).join("")}</select></span><span class="small muted">В рабочей версии руководитель отдела видит свой отдел и общую сводку связки</span></div>`+tabs("ruk",[["fill","Заполнение"],["svod","Сводка и решения"]])+(TAB.ruk==="fill"?fillHtml("Заполнение: участник × день"):svodHtml(true));bindTabs("ruk");bindSvod();$("#otd").onchange=e=>{OTD=e.target.value;render()}}
+
+/* ===================== ОТДЕЛ КАДРОВ ===================== */
+function roster(){const otd=[...new Set(STAFF.map(x=>x.otdel))];return `<section class="card"><h2>Состав отделов и участие в замерах</h2><p class="small muted">По выгрузке отдела кадров. В замер входят только должности, для которых есть матрица работ; для остальных сначала обследование.</p><table><tr><th>Табельный №</th><th>Должность</th><th>«Фотоворонка»</th></tr>${otd.map(o=>`<tr><td colspan="3" style="background:#faf8f4"><b>${esc(o)}</b></td></tr>`+STAFF.filter(x=>x.otdel===o).map(x=>`<tr><td><b>${x.tab}</b></td><td>${esc(x.dolzh)}</td><td>${x.vacancy?'<span class="tag">вакансия, идёт приём</span>':x.role?'<span class="tag partial">участвует</span>':'<span class="tag">не участвует — нет матрицы работ</span>'}</td></tr>`).join("")).join("")}</table><p class="small muted">Отдел e-commerce в макете показан только менеджерами по контенту — остальные должности отдела в «Фотоворонку» не входят.</p></section>`}
+function rOk(m){const p15=SHIFTS["00521"]["2026-12-15"];m.innerHTML=tabs("ok",[["fill","Заполнение по отделам"],["staff","Состав отделов"],["log","Уведомления"]])+(TAB.ok==="fill"?`<section class="card"><h2>Замеры</h2><table><tr><th>Замер</th><th>Отделы и должности</th><th>Даты</th><th class="n">Участников</th><th>Состояние</th></tr>
+ <tr><td><b>Связка «Фотоворонка»</b></td><td>Отдел e-commerce — менеджеры по контенту (2); Отдел дизайна — дизайнеры карточек МП (4)</td><td>14.12–18.12</td><td class="n">${PEOPLE.length}</td><td><span class="tag partial">идёт, день 4 из 5</span></td></tr>
+ <tr><td>Следующая связка — после согласования</td><td>—</td><td>с 11.01.2027</td><td class="n">—</td><td><span class="tag">не начат</span></td></tr></table></section>`+fillHtml("Связка «Фотоворонка»: участник × день"):TAB.ok==="staff"?roster():
+ `<section class="card"><h2>Уведомления в Битрикс24</h2><p class="small muted">Приходят в чат замера через вебхук. Отдел кадров не следит вручную, когда пора делать сводку.</p><table><tr><th>Когда</th><th>Сообщение</th></tr>
+ <tr><td>17.12, 10:00</td><td>Замер «Фотоворонка»: не открыта смена — табельный № 00547</td></tr>
+ <tr><td>16.12, 18:00</td><td>Замер «Фотоворонка»: смены за 16.12 закрыты у ${PEOPLE.length-1} из ${PEOPLE.length}; нет смены — 00437</td></tr>
+ <tr><td>16.12, 00:05</td><td>Смена 15.12 табельного № 00521 закрыта автоматически, покрытие ${p15.pokr}%</td></tr>
+ <tr><td>18.12, 18:00 (будет)</td><td>Замер «Фотоворонка» завершён: закрыто N из ${PEOPLE.length*ZAMER.days.length} смен. Можно делать итоговую сводку</td></tr></table></section>`);bindTabs("ok")}
+
+
+/* ===================== ВЫВОДЫ РУКОВОДСТВУ ===================== */
+function presHtml(){svodHtml(false);const V=window.__SV;const dec=V.all.filter(o=>DEC[o.k]&&DEC[o.k].act);
+ const byAct={};dec.forEach(o=>{const d=DEC[o.k],rem=d.rem!=null?d.rem:ACT[d.act].rem;(byAct[d.act]??=[]).push(Object.assign({},o,{back:o.mm*(100-rem)/100}))});
+ return `<div class="pres"><section class="card slide"><div class="eyebrow">Выводы руководству · ${esc(ZAMER.nazvanie)}</div><h2>Что измеряли</h2><p>${PEOPLE.length} сотрудников двух отделов (e-commerce — ${PEOPLE.filter(p=>p.role==="man").length}, дизайн — ${PEOPLE.filter(p=>p.role==="des").length}), ${ZAMER.days.length} рабочих дней ${ZAMER.days[0]} — ${ZAMER.days.at(-1)}. В выводах — смен: ${V.pd}, записей: ${V.R.length}, рабочего времени: ${fH(V.W)}.</p></section>
+ <section class="card slide"><h2>Главное в цифрах</h2><div class="stats"><div class="stat red"><b>${fH(V.H)} · ${pct(V.H,V.W)}%</b><span>скрытая работа — её нет в описании ролей</span></div><div class="stat"><b>${fH(V.rut)} · ${pct(V.rut,V.W)}%</b><span>рутина по матрице работ</span></div><div class="stat"><b>${dec.length} из ${V.all.length}</b><span>операций с принятым решением</span></div><div class="stat accent"><b>${f1(V.back/60)} ч/мес</b><span>можно вернуть ≈ ${f1(V.back/60/(21*8))} ставки</span></div></div></section>
+ <section class="card slide"><h2>Скрытая работа: топ-5</h2><table><tr><th>Что</th><th class="n">Часы за замер</th><th>Кто (табельный №)</th></tr>${V.hl.slice(0,5).map(o=>`<tr><td>${esc(o.op)}</td><td class="n">${f1(o.min/60)}</td><td>${[...o.tabs].join(", ")}</td></tr>`).join("")}</table></section>
+ <section class="card slide"><h2>Что меняем</h2>${dec.length?Object.entries(byAct).filter(([a])=>a!=="ost").map(([a,l])=>`<h3 style="margin-top:10px">${ACT[a].n} <span class="small muted">— ${ACT[a].rule.toLowerCase()}</span></h3><table><tr><th>Операция</th><th class="n">Вернуть ч/мес</th></tr>${l.map(o=>`<tr><td>${esc(o.op)}</td><td class="n">${f1(o.back/60)}</td></tr>`).join("")}</table>`).join(""):'<div class="empty">Решения появятся после разбора. В макете их можно поставить в разделе «Руководитель отдела» или «Аналитик» → «Сводка».</div>'}</section>
+ <section class="card slide"><h2>Куда направить часы</h2><table><tr><th style="width:220px">Сделать больше</th><td>${esc(NAPR.more)||"— заполняется на разборе"}</td></tr><tr><th>Получить результат раньше</th><td>${esc(NAPR.earlier)||"— заполняется на разборе"}</td></tr><tr><th>Кто решает</th><td>${esc(NAPR.who)||"—"}</td></tr></table></section>
+ <section class="card slide"><h2>Что дальше</h2><ul><li>Решения внедряют руководители отделов.</li><li>Контрольный замер у тех же должностей через 1–2 месяца после внедрения.</li><li>Следующая связка — по согласованию.</li></ul><div class="actions noprint"><button class="btn primary" onclick="print()">Сохранить в PDF</button></div></section></div>`}
+function rRukv(m){m.innerHTML=`<div class="notice warn" style="margin-bottom:14px">Так руководство видит итог: только выводы. Готовит аналитик после разбора.</div>`+presHtml()}
+
+/* ===================== МЕТОДОЛОГИЯ ===================== */
+function metodHtml(){const row=(n,step,what,where,who,rule)=>`<tr><td class="n">${n}</td><td><b>${step}</b></td><td>${what}</td><td>${where}</td><td>${who}</td><td>${rule}</td></tr>`;
+ return `<section class="card"><div class="head"><div><h2>Карта решений: что, где и кто фиксирует</h2><p>Весь путь от списка сотрудников до выводов руководству. Каждая строка — одно место в сервисе.</p></div></div><div style="overflow:auto"><table><tr><th>№</th><th>Шаг</th><th>Что фиксируем</th><th>Где в сервисе</th><th>Кто</th><th>Правило</th></tr>
+ ${row(1,"Состав замера","Табельный №, должность, отдел","Аналитик → Участники и ссылки","Отдел кадров даёт выгрузку, аналитик загружает","ФИО не нужно; участвуют только должности с матрицей")}
+ ${row(2,"Матрица работ","Операции должности, тип работы, рутина да/нет","Аналитик → Матрицы работ","Аналитик и руководитель отдела на обследовании","Как видим работу со стороны; всё, чего нет, — «Другое»")}
+ ${row(3,"Справочники","Системы и единицы объёма по должности","Аналитик → Справочники","Аналитик","Только то, чем должность реально пользуется")}
+ ${row(4,"Словарь и пороги","Рутина, короткая операция, скрытая работа; пороги сигналов; минимум знаков","Аналитик → Словарь и пороги","Аналитик, согласует руководитель","До старта замера; дальше не меняем")}
+ ${row(5,"Ссылки","Личная ссылка на каждого участника","Аналитик → Участники и ссылки","Аналитик; рассылка — Битрикс24","Потерялась — новая ссылка, старая отключается")}
+ ${row(6,"Смена","Открытие и закрытие, покрытие дня","Сотрудник","Сотрудник","Покрытие ≥ 90%; не закрыл до полуночи — закроется сама")}
+ ${row(7,"Запись","Операция или «Другое», что сделали, результат, кому, система, объём, время","Сотрудник → Новая запись","Сотрудник","Минимум знаков, прочерки не принимаются; без пересечений и будущего времени")}
+ ${row(8,"Совещание","Тема, кто проводил, формат, итог, нужно ли было участие","Сотрудник → Совещание","Сотрудник","Итог обязателен")}
+ ${row(9,"Итог дня","Три ответа: лишнее время, что повторялось, что упростить","Сотрудник → Закрыть смену","Сотрудник","Минимум знаков")}
+ ${row(10,"Заполнение","Кто открыл и закрыл смену, покрытие","Руководитель отдела, Отдел кадров, Аналитик","Сервис сам","Уведомления в Битрикс24: не открыл, не закрыл, замер завершён")}
+ ${row(11,"Промежуточная сводка","Часы, рутина, скрытая работа, сигналы","Руководитель отдела, Аналитик → Сводка","Сервис сам, по мере записей","Только закрытые смены — переключатель")}
+ ${row(12,"Скрытая работа","Группы записей «Другое»","Сводка → Скрытая работа","Аналитик с агентом","Разбор по выгрузке без персональных данных")}
+ ${row(13,"Подсказка решения","Убрать / Упростить / Автоматизировать / Подключить ИИ / Оставить","Сводка → Решения по операциям","Сервис сам","Правила — в таблице ниже")}
+ ${row(14,"Решение","Действие по операции и сколько времени останется","Сводка → Решения по операциям","Аналитик и руководитель отдела на разборе","«Обязательные действия проверяет владелец процесса»")}
+ ${row(15,"Куда направить часы","Сделать больше / получить результат раньше, кто решает","Сводка → Куда направить часы","Руководитель отдела","Без этого часы растворятся")}
+ ${row(16,"Выводы руководству","Что измеряли, цифры, скрытая работа, решения, куда направить часы","Аналитик → Выводы руководству; раздел «Руководство»","Аналитик готовит, руководство смотрит","PDF или ссылка только на выводы")}
+ ${row(17,"Контрольный замер","Те же должности, та же матрица","Аналитик → Замеры","Аналитик","Через 1–2 месяца после внедрения решений")}</table></div></section>
+ <section class="card"><h2>Правила подсказок</h2><table><tr><th>Действие</th><th>Когда (по «Железно»)</th><th>Как сервис подсказывает</th><th>Останется по умолчанию</th></tr>
+ <tr><td><b>Убрать</b></td><td>Результат никому не нужен</td><td>≥ 50% времени операции результат «использую сам(а)» — проверить, нужен ли он</td><td>0%</td></tr>
+ <tr><td><b>Упростить</b></td><td>Слишком много шагов и передач</td><td>≥ 50% записей операции короче ${CFG.short} минут; в «Другое» — поиски, ожидание, переделки</td><td>50%</td></tr>
+ <tr><td><b>Автоматизировать</b></td><td>Правило известно заранее</td><td>Операция отмечена в матрице как рутина; в «Другое» — переименование, сверка, выгрузка</td><td>20%</td></tr>
+ <tr><td><b>Подключить ИИ</b></td><td>Нужно разобрать разнородный текст</td><td>Разнородные описания в «Другое»</td><td>50% (пример «Железно»: 60 мин → 30 мин)</td></tr>
+ <tr><td><b>Оставить</b></td><td>Работа нужна и устроена разумно</td><td>Явных признаков нет</td><td>100%</td></tr></table><p class="small muted">Проценты «останется» — допущения для старта, по каждой операции правятся на разборе. Подсказка не решение: утверждают люди.</p></section>
+ <section class="card"><h2>Формулы</h2><table><tr><th>Показатель</th><th>Как считается</th></tr>
+ <tr><td>Покрытие дня</td><td>Записанное время внутри графика ÷ длительность графика</td></tr><tr><td>Рабочее время</td><td>Записи «Работа» и «Совещание», без обеда и перерывов</td></tr>
+ <tr><td>Ч/мес по операции</td><td>Часы за замер ÷ дни участника × 21 рабочий день, сумма по участникам</td></tr><tr><td>Вернуть ч/мес</td><td>Ч/мес × (100% − «останется»)</td></tr>
+ <tr><td>Ставок</td><td>Вернуть ч/мес ÷ (21 × 8 ч)</td></tr><tr><td>Мин на единицу</td><td>Минуты ÷ объём, только по записям с объёмом</td></tr></table></section>`}
+
+/* ===================== АНАЛИТИК ===================== */
+let CSVTXT="Табельный;Должность;Отдел\n"+STAFF.filter(x=>!x.vacancy).map(x=>[x.tab,x.dolzh,x.otdel].join(";")).join("\n"),PARSED=null,LINKS=null;
+function rAn(m){const t=TAB.an;m.innerHTML=tabs("an",[["metod","Методология"],["zamery","Замеры"],["people","Участники и ссылки"],["matrix","Матрицы работ"],["sprav","Справочники"],["dict","Словарь и пороги"],["notif","Уведомления"],["fill","Заполнение"],["svod","Сводка и решения"],["pres","Выводы руководству"]])+({
+ metod:()=>metodHtml(),
+ pres:()=>presHtml(),
+ zamery:()=>`<section class="card"><h2>Замеры</h2><table><tr><th>Замер</th><th>Роли</th><th>Даты</th><th>График</th><th>Состояние</th></tr><tr><td><b>${esc(ZAMER.nazvanie)}</b></td><td>Менеджер по контенту, Дизайнер карточек МП</td><td>14.12–18.12</td><td>${ZAMER.ws}–${ZAMER.we}, обед ${ZAMER.lunch.join("–")}</td><td><span class="tag partial">идёт</span></td></tr></table></section>
+  <section class="card"><h2>Новый замер</h2><div class="form-grid"><label class="field full"><span>Название связки</span><input placeholder="Например: Связка «Заказ — производство»"></label>
+  <label class="field full"><span>Роли (матрицы работ)</span><div class="pills">${Object.values(ROLES).map(r=>`<label class="pill"><input type="checkbox" checked> ${r.name}</label>`).join("")}<label class="pill"><input type="checkbox"> Дизайнер 3D-визуализации (нужна матрица)</label><label class="pill"><input type="checkbox"> Дизайнер полиграфии (нужна матрица)</label></div></label>
+  <label class="field"><span>Первый день</span><input type="date" value="2027-01-11"></label><label class="field"><span>Последний день</span><input type="date" value="2027-01-15"></label>
+  <label class="field"><span>График</span><div style="display:flex;gap:6px"><input type="time" value="08:00"><input type="time" value="17:00"></div></label><label class="field"><span>Обед</span><div style="display:flex;gap:6px"><input type="time" value="11:40"><input type="time" value="12:40"></div></label></div>
+  <div class="actions"><button class="btn primary" data-toast="Замер создан. Дальше — участники">Создать замер</button></div></section>`,
+ people:()=>`<section class="card"><h2>1. Список от отдела кадров</h2><p class="small muted">Выгрузка из 1С: табельный номер, должность, отдел. ФИО не нужно. Вставьте или загрузите файл.</p>
+  <label class="field"><textarea id="csvIn" style="min-height:130px;font-family:Consolas,monospace;font-size:12px">${esc(CSVTXT)}</textarea></label><div class="actions"><button class="btn" data-toast="Выбор CSV-файла">Загрузить файл</button><button class="btn primary" id="parse">Разобрать список</button></div></section>
+  ${PARSED?`<section class="card"><h2>2. Кто участвует и с какой матрицей</h2><p class="small muted">Отмечаем участников замера и ставим каждому матрицу работ. Должность без матрицы — сначала обследование, в этот замер не идёт.</p><table><tr><th>Участвует</th><th>Табельный №</th><th>Должность</th><th>Отдел</th><th>Матрица работ</th><th>Список систем</th></tr>${PARSED.map(r=>{const st=STAFF.find(x=>x.tab===r[0])||{};const rk=st.role;return `<tr><td><input type="checkbox" class="part" value="${esc(r[0])}"${rk?" checked":""}></td><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${rk?`<select>${Object.entries(ROLES).map(([k,x])=>`<option${k===rk?" selected":""}>${x.name}</option>`).join("")}</select>`:'<span class="tag">нет матрицы — обследование</span>'}</td><td>${rk?`<select>${Object.entries(SYSNAME).map(([k,v])=>`<option${k===st.sys?" selected":""}>${v}</option>`).join("")}</select>`:"—"}</td></tr>`}).join("")}</table><div class="actions"><button class="btn primary" id="mklinks">Создать личные ссылки для отмеченных</button></div></section>`:""}
+  ${LINKS?`<section class="card"><h2>3. Ссылки</h2><p class="small muted">Каждая ссылка — только для своего сотрудника. Потерялась — выпускаем новую, старая перестаёт работать.</p><table><tr><th>Табельный №</th><th>Ссылка</th><th></th></tr>${LINKS.map(l=>`<tr><td><b>${l[0]}</b></td><td class="link">${l[1]}</td><td><button class="btn small" data-toast="Старая ссылка отключена, выпущена новая">Новая ссылка</button></td></tr>`).join("")}</table><div class="actions"><button class="btn primary" data-toast="Ссылки отправлены сотрудникам в Битрикс24">Отправить ссылки в Битрикс24</button></div></section>`:""}`,
+ matrix:()=>Object.entries(ROLES).map(([k,r])=>`<section class="card"><div class="head"><div><h2>Матрица работ: ${r.name}</h2><p>Как видим работу роли со стороны. Собирается на обследовании с руководителем отдела. Всё, чего здесь нет, сотрудник запишет как «Другое» — это скрытая работа.</p></div></div>
+  <table><tr><th>Операция</th><th>Тип работы</th><th>Рутина</th><th></th></tr>${r.matrix.map((x,i)=>`<tr><td><input class="inl" value="${esc(x.op)}"></td><td><select>${["Создание результата","Коммуникация","Аналитическая работа","Совещание","Управленческая работа","Обучение"].map(t=>`<option${t===x.tip?" selected":""}>${t}</option>`).join("")}</select></td><td><input type="checkbox"${x.rut?" checked":""}></td><td><button class="btn small danger" data-del="${k}|${i}">Убрать</button></td></tr>`).join("")}</table>
+  <div class="actions"><button class="btn small" data-add="${k}">+ Операция</button></div></section>`).join("")+`<p class="small muted">Внутри отдела должности различаются: в отделе дизайна — карточки МП, 3D-визуализация, полиграфия, продуктовые разработки. На каждую — своя матрица работ.</p>`,
+ sprav:()=>`<section class="card"><h2>Системы по ролям</h2><table><tr><th>Список</th><th>Системы</th></tr>${Object.entries(SYS).map(([k,v])=>`<tr><td><b>${SYSNAME[k]}</b></td><td>${v.map(s=>`<span class="tag">${esc(s)}</span>`).join(" ")} <button class="btn small">+</button></td></tr>`).join("")}</table></section>
+  <section class="card"><h2>Единицы объёма</h2><p class="small muted">Поле «объём» необязательное. Метрики обсуждаем с каждым отделом: у отдела кадров или конструкторов «штуки» могут не подойти.</p><table><tr><th>Роль</th><th>Единицы</th></tr>${Object.values(ROLES).map(r=>`<tr><td><b>${r.name}</b></td><td>${r.units.map(u=>`<span class="tag">${u}</span>`).join(" ")} <button class="btn small">+</button></td></tr>`).join("")}</table></section>`,
+ dict:()=>`<section class="card"><h2>Словарь</h2><p class="small muted">Согласуем до старта замера. Показывается участникам в памятке.</p><div class="form-grid">
+  <label class="field full"><span>Рутина</span><textarea id="d1">${esc(CFG.defRut)}</textarea></label><label class="field full"><span>Короткая операция</span><textarea id="d2">${esc(CFG.defShort)}</textarea></label><label class="field full"><span>Скрытая работа</span><textarea id="d3">${esc(CFG.defHidden)}</textarea></label></div></section>
+  <section class="card"><h2>Пороги сигналов</h2><p class="small muted">Отправная точка — настройки инструмента «Железно». Меняем по решению.</p><div class="params">
+  ${[["thrRut","Рутина, % ≥"],["thrMeet","Совещания, % ≥"],["thrSelf","Без передачи результата, % ≥"],["short","Короткая операция, мин <"],["thrShort","Коротких в день ≥"]].map(([k,l])=>`<label>${l}<input data-cfg="${k}" type="number" value="${CFG[k]}"></label>`).join("")}</div></section>
+  <section class="card"><h2>Минимум знаков в полях</h2><p class="small muted">Счётчик показывается сотруднику под полем. Прочерки и общие слова («нет», «работа», «почта») не принимаются.</p><div class="params">
+  ${[["minChto","«Что сделали»"],["minRes","«Результат»"],["minOther","«Другое»"],["minRefl","Ответы в конце дня"]].map(([k,l])=>`<label>${l}<input data-cfg="${k}" type="number" value="${CFG[k]}"></label>`).join("")}</div></section>`,
+ notif:()=>`<section class="card"><h2>Вебхук Битрикс24</h2><div class="form-grid"><label class="field full"><span>Адрес вебхука</span><input value="хранится на сервере в .env, здесь не показывается" disabled></label><label class="field"><span>Чат</span><input value="Замер «Фотоворонка»"></label></div></section>
+  <section class="card"><h2>События</h2><table><tr><th></th><th>Событие</th><th>Время</th><th>Кому</th></tr>
+  <tr><td><input type="checkbox" checked></td><td>Не открыта смена</td><td>10:00</td><td>чат замера</td></tr><tr><td><input type="checkbox" checked></td><td>Не закрыта смена</td><td>18:00</td><td>чат замера</td></tr>
+  <tr><td><input type="checkbox" checked></td><td>Смена закрыта автоматически</td><td>00:05</td><td>чат замера</td></tr><tr><td><input type="checkbox" checked></td><td>Замер завершён — можно делать сводку</td><td>18:00 последнего дня</td><td>чат замера, аналитик</td></tr>
+  <tr><td><input type="checkbox" checked></td><td>Сбой сервиса</td><td>сразу</td><td>аналитик</td></tr></table></section>`,
+ fill:()=>fillHtml("Заполнение: участник × день"),
+ svod:()=>svodHtml(true)}[t])();
+ bindTabs("an");bindSvod();
+ $$("[data-toast]").forEach(b=>b.onclick=()=>toast(b.dataset.toast));
+ const p=$("#parse");if(p)p.onclick=()=>{CSVTXT=$("#csvIn").value;PARSED=CSVTXT.trim().split("\n").slice(1).map(l=>l.split(";").map(x=>x.trim())).filter(r=>r[0]);LINKS=null;render();toast("Разобрано строк: "+PARSED.length)};
+ const ml=$("#mklinks");if(ml)ml.onclick=()=>{const sel=$$(".part:checked").map(x=>x.value);LINKS=PARSED.filter(r=>sel.includes(r[0])).map(r=>[r[0],"https://fotodnya.company.example/d/"+Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,10)]);render();toast("Ссылки созданы")};
+ $$("[data-add]").forEach(b=>b.onclick=()=>{ROLES[b.dataset.add].matrix.push({op:"Новая операция",tip:"Создание результата",rut:false});render()});
+ $$("[data-del]").forEach(b=>b.onclick=()=>{const[k,i]=b.dataset.del.split("|");ROLES[k].matrix.splice(+i,1);render()});
+ $$("[data-cfg]").forEach(i=>i.onchange=()=>{CFG[i.dataset.cfg]=+i.value;toast("Сохранено — сотрудник увидит новый минимум")});
+ ["d1","d2","d3"].forEach((id,j)=>{const e=$("#"+id);if(e)e.onchange=()=>{CFG[["defRut","defShort","defHidden"][j]]=e.value}});
+}
+
+/* ===================== ЗАМЕЧАНИЯ ===================== */
+$("#noteBtn").onclick=()=>$("#notes").classList.toggle("hidden");
+$("#noteAdd").onclick=()=>{const t=$("#noteTxt").value.trim();if(!t)return;NOTES.push({scr:SCREENS[ROLE]+(TAB[ROLE]?" / "+($(".tabs .tab.active[data-t]")||{}).textContent:""),t});$("#noteTxt").value="";drawNotes();toast("Замечание добавлено")};
+function drawNotes(){$("#noteList").innerHTML=NOTES.length?NOTES.map((n,i)=>`<div class="note"><b>${esc(n.scr)}</b><br>${esc(n.t)} <button class="btn small danger" data-rm="${i}">×</button></div>`).join(""):'<div class="small muted">Пока нет</div>';$("#noteCnt").textContent=NOTES.length||"";
+ $$("[data-rm]").forEach(b=>b.onclick=()=>{NOTES.splice(+b.dataset.rm,1);drawNotes()})}
+$("#noteSave").onclick=()=>{if(!NOTES.length)return toast("Замечаний нет");const txt="Замечания к макету «Фотография рабочего дня»\n\n"+NOTES.map((n,i)=>`${i+1}. [${n.scr}] ${n.t}`).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain;charset=utf-8"}));a.download="zamechaniya_maket_fotodnya.txt";a.click()};
+drawNotes();render();
+})();
+</script>
+</body></html>
