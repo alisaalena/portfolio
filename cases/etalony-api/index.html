@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Эталоны API маркетплейсов и справки</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f7f5ef;
+  --ink: #171d2d;
+  --muted: #4c566a;
+  --accent: #244bd2;
+  --line: #dedfdc;
+  font: 16px/1.55 "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; color: var(--ink); background: var(--paper) }
+a { color: inherit; text-underline-offset: .24em }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+h1, h2, h3, p, figure, dl, dd { margin: 0 }
+h1, h2 { font-weight: 750; line-height: 1.04; letter-spacing: -.05em }
+h1 { font-size: clamp(2.45rem, 4.65vw, 4.4rem) }
+h2 { font-size: clamp(1.95rem, 3.8vw, 3.2rem) }
+h3, dt { font-size: 1.2rem; line-height: 1.25; font-weight: 700 }
+.wrap { width: min(1240px, calc(100% - 96px)); margin-inline: auto }
+.top { display: flex; justify-content: space-between; gap: 12px; padding-block: 20px; border-bottom: 1px solid var(--line); font-size: .875rem; font-weight: 650 }
+.top span, .intro, figcaption, .work p, .details p { color: var(--muted) }
+.hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(24px, 4vw, 58px); padding-block: 52px 63px }
+.eyebrow { color: var(--accent); font-size: .875rem; font-weight: 750; margin-bottom: 15px }
+.intro { max-width: 46ch; font-size: 1.1rem; margin-block: 18px 15px }
+.platforms { display: grid; gap: 7px; padding: 11px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .93rem }
+.platforms strong { color: var(--ink) }
+.button { display: inline-flex; min-height: 47px; align-items: center; margin-top: 11px; padding: 10px 18px; border-radius: 8px; text-decoration: none; background: var(--accent); color: #fff; font-weight: 700 }
+.button:hover { background: #193aae }
+.preview { padding: clamp(11px, 2.4vw, 26px); border-radius: 18px; background: #dce5fc }
+.screenshot { display: block; overflow: hidden; aspect-ratio: 1.6; border: 1px solid #b9c9ed; border-radius: 9px; background: #f1f1ed; box-shadow: 0 12px 28px #1e355c20 }
+.screenshot img { display: block; width: 100%; height: auto }
+figcaption { margin-top: 11px; font-size: .88rem }
+.work { background: #fff; padding-block: 52px 60px; border-block: 1px solid var(--line) }
+.work ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 42px); margin: 24px 0 0; padding: 0; list-style: none }
+.work li { padding-top: 14px; border-top: 2px solid #cbd6fb }
+.work p { margin-top: 8px }
+.findings { background: #1b253d; color: #fff; padding-block: 53px 60px }
+.finding-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 4vw, 55px); max-width: 970px; margin-block: 22px 15px }
+.finding-grid div { border-top: 2px solid #aebeff; padding-top: 13px }
+.finding-grid dt { font-size: clamp(1.8rem, 3.5vw, 3.45rem); letter-spacing: -.045em }
+.finding-grid dd, .next { color: #e3e9f8; margin-top: 7px }
+.next { max-width: 78ch }
+.details { padding-block: 42px; max-width: 80ch }
+.details summary { cursor: pointer; font-size: 1.22rem; font-weight: 750 }
+.details p { margin-top: 12px }
+footer { border-top: 1px solid var(--line); padding-block: 20px 36px; font-size: .875rem }
+.to-top { position: fixed; right: 16px; bottom: 16px; z-index: 3; background: #1b253d; color: #fff; text-decoration: none; border-radius: 9px; padding: 10px 15px; font-size: .9rem; font-weight: 700; box-shadow: 0 4px 14px #0003 }
+.to-top[hidden] { display: none }
+#top:focus { outline: none }
+@media (max-width: 900px) { .wrap { width: calc(100% - 48px) } }
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 32px) }
+  .hero, .work ol, .finding-grid { grid-template-columns: minmax(0, 1fr) }
+  .hero, .work, .findings { padding-block: 35px 41px }
+  .intro { margin-block: 14px 13px }
+  .screenshot { aspect-ratio: 1 / 1.12 }
+  footer { padding-bottom: 65px }
+}
+</style>
+</head>
+
+<body id="top" tabindex="-1">
+<header class="wrap top">
+  <a href="/portfolio/about/" data-local="../../../dlya_portfolio/about/index.html">На главную</a>
+  <span>Кейс из портфолио</span>
+</header>
+<main>
+  <section class="wrap hero" aria-labelledby="case-title">
+    <div>
+      <p class="eyebrow">Проверка API</p>
+      <h1 id="case-title">Эталоны API маркетплейсов и справки</h1>
+      <p class="intro">При подготовке скриптов для маркетплейсов я столкнулась с расхождениями между документацией и ответами API. Проверила права, лимиты и типовые ошибки и собрала эталонные документы для следующих интеграций.</p>
+      <div class="platforms"><p><strong>Площадки</strong> · Wildberries, Ozon, Яндекс Маркет.</p></div>
+      <a class="button" href="2026-12-02_etalony.html">Открыть эталонные документы</a>
+    </div>
+    <figure class="preview">
+      <picture class="screenshot">
+        <source media="(max-width: 720px)" srcset="snimki/2026-12-02_etalony_390.png">
+        <img src="snimki/2026-12-02_etalony_0_1440.png" width="1440" height="900" alt="Исходный эталонный документ со сравнением моделей доступа трёх маркетплейсов">
+      </picture>
+      <figcaption>Сравнение трёх API по результатам проверок сентября и октября 2026 года. Названия компании и магазинов, номера кабинетов и имена токенов обезличены.</figcaption>
+    </figure>
+  </section>
+
+  <section class="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <h2 id="work-title">Как проверяла доступ и ограничения</h2>
+      <ol>
+        <li><h3>Фиксировала, откуда взялся каждый вывод</h3><p>У каждого утверждения один из трёх статусов — «проверено», «по документации» или «не проверено». Права и лимиты фиксировала по фактическим ответам API.</p></li>
+        <li><h3>Сравнила роли Ozon</h3><p>Из 313 методов базовой роли ключ «Только чтение» давал доступ к 176. Среди недоступных было 25 читающих методов, в том числе по финансам и складам. При повторной проверке через три недели число методов в одной из ролей выросло с 273 до 284.</p></li>
+        <li><h3>Сопоставила модели доступа площадок</h3><p>У Wildberries категории доступа можно прочитать в самом токене. Остаток лимита виден в заголовке ответа, который не был описан в документации на момент проверки. Яндекс Маркет возвращал причину отказа текстом.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="findings" aria-labelledby="finding-title">
+    <div class="wrap">
+      <h2 id="finding-title">Справки помогли Claude пройти больше проверок</h2>
+      <dl class="finding-grid">
+        <div><dt>100%</dt><dd>проверок со справкой.</dd></div>
+        <div><dt>72,5%</dt><dd>проверок без справки.</dd></div>
+      </dl>
+      <p class="next">Это результат сравнения на четырёх задачах. Из эталонов подготовила справки по Wildberries и Ozon и методику проверки нового API. В справки включали только то, что удалось подтвердить вызовом.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <details class="details">
+      <summary>Моя роль и границы проверки</summary>
+      <p>Я проверила доступ и ответы трёх API, собрала эталоны и сравнила результаты Claude со справками и без них.</p>
+      <p>Состав ролей и методы относятся к датам проверок, указанным в документах. В демо доступны сравнительная таблица, эталон по каждой площадке, отдельный разбор ролей Ozon и методика проверки.</p>
+    </details>
+  </div>
+</main>
+<footer><div class="wrap"><a href="/portfolio/about/" data-local="../../../dlya_portfolio/about/index.html">Вернуться к портфолио</a></div></footer>
+<a class="to-top" href="#top" hidden>↑ Наверх</a>
+<script>
+if (location.protocol === 'file:') {
+  for (const link of document.querySelectorAll('a[data-local]')) {
+    link.href = link.dataset.local;
+  }
+}
+const topLink = document.querySelector('.to-top');
+const updateTopLink = () => { topLink.hidden = window.scrollY < 320; };
+window.addEventListener('scroll', updateTopLink, { passive: true });
+window.addEventListener('pageshow', updateTopLink);
+updateTopLink();
+</script>
+</body>
+</html>
