@@ -15,7 +15,8 @@
     ['parsery-ili-servis', 'Свои парсеры или готовый сервис'],
     ['etalony-api', 'Эталоны API маркетплейсов и справки'],
     ['biznes-analitika-issledovaniya', 'Бизнес-аналитика: визуализация исследований'],
-    ['fotografiya-dnya', 'Фотография рабочего дня']
+    ['fotografiya-dnya', 'Фотография рабочего дня'],
+    ['kalkulyator-yunit-ekonomiki', 'Калькулятор юнит-экономики на Ozon']
   ];
   var parts = location.pathname.replace(/\/index\.html$/, '/').split('/').filter(Boolean);
   var slug = parts[parts.length - 1];

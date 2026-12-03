@@ -1,0 +1,1128 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор юнит-экономики Ozon</title>
+<style>
+  /* Цвета групп: один и тот же у полосы слева, куска на полосе, квадрата легенды и точки строки */
+  :root {
+    --c-tovar: #E7B39D; --c-ozon: #9D9BDA; --c-log: #A58A6C; --c-rek: #E38468; --c-proch: #C4BCB9; --c-profit: #D6F05E;
+    --loss: #D62C3B; --r: 18px;
+    --bg: #F3F1EE; --card: #FFFFFF; --line: #E4E0DB; --ink: #171614; --muted: #6F6A64;
+    --hero-bg: var(--c-profit); --hero-ink: #171614; --hero-sub: #3A3A2A; --hero-loss-bg: #FBDADC;
+    --track: #ECE9E5; --mark: #171614; --inp-bg: #FFFFFF;
+    --ok: #2F7D32; --api: #3B5BA9; --warn: #9A6B00; --none: #B3261E;
+  }
+  /* Тёмная тема меняет только правый блок результата */
+  :root[data-theme="dark"] .res {
+    --card: #22201E; --line: #3A3633; --ink: #F3F0EC; --muted: #A9A39D;
+    --hero-bg: #22201E; --hero-ink: var(--c-profit); --hero-sub: #D9D4CE; --hero-loss-bg: #3A1C1F;
+    --track: #34302D; --mark: #F3F0EC;
+    background: #171614; color: var(--ink); padding: 14px;
+  }
+  * { box-sizing: border-box; }
+  [hidden], .hide { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 16px 40px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  h1 { font-size: 26px; margin: 0; letter-spacing: -.3px; }
+  h1 small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+  .hbtns { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 14px;
+    padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+  .btn:hover { border-color: var(--ink); }
+  .seg { display: inline-flex; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px; gap: 2px; }
+  .seg button { border: 0; background: none; font: inherit; color: var(--muted); padding: 7px 14px; border-radius: 999px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .seg button.on { background: var(--ink); color: var(--bg); }
+  .seg svg { width: 18px; height: 18px; }
+  .theme button { padding: 7px 10px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; align-items: start; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border-radius: var(--r); padding: 18px; }
+  .col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+  /* группы полей */
+  .grp { border-radius: var(--r); background: var(--card); overflow: hidden; border-left: 6px solid var(--gc); transition: box-shadow .25s; }
+  .grp.on { box-shadow: 0 0 0 2px var(--gc); }
+  .grp-h { display: flex; align-items: center; gap: 10px; padding: 14px 18px 6px; font-weight: 600; flex-wrap: wrap; }
+  .grp-h .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--gc); }
+  .grp-h .hint { margin-left: auto; font-weight: 400; font-size: 12px; color: var(--muted); }
+  .grp-h .seg { margin-left: auto; font-weight: 400; font-size: 13px; }
+  .grp-b { padding: 4px 18px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .price-card { border-left: 6px solid var(--ink); }
+  .price-card .grp-b { padding: 4px 0 0; }
+  .price-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .fld { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .fld.wide { grid-column: 1 / -1; }
+  .fld label { font-size: 13px; color: var(--muted); }
+  .fld label .hint { font-size: 12px; }
+  .inp { display: flex; align-items: center; border: 1.5px solid var(--line); border-radius: 12px; background: var(--inp-bg);
+    transition: border-color .2s, box-shadow .2s; }
+  .inp input { border: 0; outline: 0; background: none; color: var(--ink); font: inherit; font-size: 16px;
+    font-variant-numeric: tabular-nums; padding: 9px 0 9px 12px; width: 100%; min-width: 0; }
+  .inp span { padding: 0 12px; color: var(--muted); font-size: 13px; }
+  .inp:focus-within { border-color: var(--gc, var(--ink)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gc, var(--ink)) 35%, transparent); }
+  .fld.bad .inp { border-color: var(--none); background: #FBE1DF; }
+  .fld.bad .inp input { color: #171614; }
+  .price .inp input { font-size: 22px; font-weight: 600; }
+  .fnote { margin: 0; font-size: 12px; color: var(--none); }
+  .fnote:empty { display: none; }
+  .src { font: inherit; font-size: 12px; color: var(--muted); border: 0; background: none; padding: 0; cursor: pointer; max-width: 100%; }
+  .src.s-api { color: var(--api); } .src.s-none { color: var(--none); } .src.s-estimate { color: var(--warn); } .src.s-verified { color: var(--ok); }
+
+  /* правый блок */
+  .res { display: flex; flex-direction: column; gap: 14px; border-radius: 24px; min-width: 0; }
+  .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-radius: var(--r);
+    padding: 20px 22px; background: var(--hero-bg); color: var(--hero-ink); transition: background .3s; }
+  .hero .l, .hero .sub, .hero .note { color: var(--hero-sub); font-size: 14px; }
+  .hero .sub { text-align: right; }
+  .hero .val { font-size: 52px; font-weight: 700; line-height: 1.05; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+  .hero .note:empty { display: none; }
+  .hero.neg { background: var(--hero-loss-bg); }
+  .hero.neg .val, .hero.neg .note { color: var(--loss); }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .kpi { border-radius: 14px; padding: 14px; background: var(--card); min-width: 0; }
+  .kpi .l { font-size: 13px; color: var(--muted); }
+  .kpi .val { font-size: 24px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .kpi .note { font-size: 12px; color: var(--muted); }
+  .kpi .note:empty { display: none; }
+  .kpi.neg .val { color: var(--loss); }
+  .ttl { font-weight: 600; margin: 0 0 10px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .ttl small { font-weight: 400; color: var(--muted); }
+
+  .big { font-size: 30px; font-weight: 700; letter-spacing: -.5px; font-variant-numeric: tabular-nums; margin: 2px 0 0; }
+  .bar { position: relative; height: 8px; display: flex; gap: 2px; margin: 14px 0 4px; }
+  .bar .s { height: 100%; border-radius: 4px; transition: width .5s cubic-bezier(.3, .7, .2, 1), opacity .25s; background: var(--sc); min-width: 0; }
+  .pmark { position: absolute; top: -5px; bottom: -5px; width: 2px; border-radius: 1px; background: var(--loss); transition: left .5s; }
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; margin-top: 16px; font-size: 14px; }
+  .legend span { display: flex; align-items: center; gap: 8px; }
+  .legend span b { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .legend span b.neg { color: var(--loss); }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; flex: none; background: var(--sc); }
+  @media (max-width: 520px) { .legend { grid-template-columns: 1fr; } }
+
+  .rows { display: flex; flex-direction: column; list-style: none; margin: 0; padding: 0; }
+  .row { display: grid; grid-template-columns: 14px 1fr 110px 90px; align-items: center; gap: 10px; padding: 8px 6px; border-radius: 10px;
+    transition: background .25s, opacity .25s; }
+  .row .dot { width: 10px; height: 10px; border-radius: 3px; background: var(--sc); }
+  .row .rub { text-align: right; font-variant-numeric: tabular-nums; }
+  .row .mini { height: 6px; border-radius: 3px; background: var(--track); overflow: hidden; }
+  .row .mini i { display: block; height: 100%; background: var(--sc); transition: width .5s; }
+  .row.total { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 12px; font-weight: 650; border-radius: 0; }
+  .row.neg .rub { color: var(--loss); }
+  @media (max-width: 520px) { .row { grid-template-columns: 14px 1fr 70px 80px; gap: 8px; } }
+
+  .gauge { position: relative; height: 8px; border-radius: 4px; background: var(--track); margin: 28px 0 8px; }
+  .gauge .f { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--c-rek); transition: width .5s, background .3s; }
+  .gauge .f.over { background: var(--loss); }
+  .gauge .m { position: absolute; top: -7px; bottom: -7px; width: 2px; border-radius: 1px; background: var(--mark); transition: left .5s; }
+  .gauge .m b { position: absolute; top: -21px; left: 50%; transform: translateX(-50%); font-size: 12px; white-space: nowrap; font-weight: 400; }
+  .gnote { font-size: 13px; color: var(--muted); }
+
+  /* подсветка связанного при вводе */
+  body.focus .bar .s:not(.hl) { opacity: .3; }
+  body.focus .row:not(.hl):not(.total) { opacity: .3; }
+  .row.hl { background: color-mix(in srgb, var(--sc) 22%, transparent); }
+  .bar .s.hl { animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { filter: brightness(1.1) saturate(1.2); } }
+
+  /* исходные данные */
+  .inputs-card { margin-top: 20px; }
+  .itbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .itbl th { text-align: left; font-weight: 500; color: var(--muted); font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  .itbl th.n { text-align: right; }
+  .itbl td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .itbl td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .itbl .gdot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; background: var(--sc); }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+  .tag.s-verified { background: #E3F1E3; color: var(--ok); } .tag.s-estimate { background: #FBF0D6; color: var(--warn); }
+  .tag.s-none { background: #FBE1DF; color: var(--none); } .tag.s-input { background: #ECE9E5; color: var(--muted); }
+  .tag.s-api { background: #E3E9F6; color: var(--api); }
+  .counts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tblwrap { overflow-x: auto; }
+  .lead-note { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+  .copy-row { margin-top: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .copy-msg { font-size: 13px; color: var(--ok); }
+  .copy-msg.fail { color: var(--none); }
+  .copy-text { display: block; width: 100%; margin-top: 10px; min-height: 160px; font: 13px/1.4 Consolas, monospace; color: var(--ink);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+
+  /* как пользоваться и руководство */
+  .howto { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 14px; }
+  @media (max-width: 900px) { .howto { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .howto { grid-template-columns: 1fr; } }
+  .step { background: var(--card); border-radius: 14px; padding: 14px 16px; font-size: 14px; }
+  .step b { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .step b i { font-style: normal; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--ink); color: var(--bg); font-size: 12px; flex: none; }
+  .step span { color: var(--muted); }
+  details.guide { background: var(--card); border-radius: var(--r); margin: 0 0 20px; }
+  details.guide summary { cursor: pointer; padding: 14px 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 8px; }
+  details.guide summary::-webkit-details-marker { display: none; }
+  details.guide summary::after { content: "Развернуть"; font-weight: 400; font-size: 13px; color: var(--muted); }
+  details.guide[open] summary::after { content: "Свернуть"; }
+  .gbody { padding: 0 18px 18px; font-size: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; }
+  @media (max-width: 900px) { .gbody { grid-template-columns: 1fr; } }
+  .gbody h3 { font-size: 15px; margin: 14px 0 6px; }
+  .gbody ul { margin: 0; padding-left: 18px; }
+  .gbody li { margin: 3px 0; }
+  .gbody .f { font-family: Consolas, monospace; font-size: 13px; background: var(--bg); padding: 1px 6px; border-radius: 6px; }
+
+  /* узкий экран (правка 2026-10-20): липкая плашка итога, шаги — лентой, таблица — карточками */
+  .mbar { display: none; }
+  @media (max-width: 900px) {
+    .wrap { padding-bottom: 104px; }
+    .howto { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding-bottom: 4px; }
+    .howto .step { flex: 0 0 min(78%, 320px); scroll-snap-align: start; }
+    .mbar { display: flex; position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 20; align-items: center; gap: 18px;
+      padding: 10px 12px 10px 16px; border-radius: 16px; background: #171614; color: #D9D4CE;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, .25); transition: transform .25s, opacity .25s; }
+    .mbar .l { display: block; font-size: 12px; }
+    .mbar b { display: block; font-size: 20px; line-height: 1.15; color: var(--c-profit); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .mbar.neg b { color: #FF7A82; }
+    .mbar button { margin-left: auto; border: 0; border-radius: 999px; padding: 9px 14px; font: inherit; font-size: 14px;
+      background: var(--c-profit); color: #171614; cursor: pointer; white-space: nowrap; }
+    :root[data-theme="light"] .mbar { background: var(--c-profit); color: #3A3A2A; }
+    :root[data-theme="light"] .mbar b { color: #171614; }
+    :root[data-theme="light"] .mbar.neg b { color: var(--loss); }
+    :root[data-theme="light"] .mbar button { background: #171614; color: #fff; }
+    .mbar.away { transform: translateY(140%); opacity: 0; pointer-events: none; }
+  }
+  @media (max-width: 600px) {
+    .kpis { gap: 8px; }
+    .kpi { padding: 12px; }
+    .kpi .val { font-size: 20px; white-space: nowrap; }
+    #inputs-table thead { display: none; }
+    #inputs-table tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    #inputs-table td { border: 0; padding: 0; }
+    #inputs-table td:nth-child(1) { grid-area: 1 / 1; font-size: 12px; color: var(--muted); }
+    #inputs-table td:nth-child(5) { grid-area: 1 / 2; text-align: right; }
+    #inputs-table td:nth-child(2) { grid-area: 2 / 1; font-weight: 600; }
+    #inputs-table td:nth-child(3) { grid-area: 2 / 2; text-align: right; }
+    #inputs-table td:nth-child(4) { grid-area: 3 / 1 / 4 / 3; font-size: 12px; color: var(--muted); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Юнит-экономика товара на Ozon<small>Сколько остаётся с одной выкупленной штуки · тестовый прототип, удобнее смотреть на компьютере</small></h1>
+    <div class="hbtns">
+      <button class="btn" id="btn-example" type="button">Контрольный пример</button>
+      <span class="seg theme" id="theme" title="Тема блока результата">
+        <button id="theme-light" type="button" aria-label="Светлая тема"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button id="theme-dark" type="button" aria-label="Тёмная тема"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </span>
+    </div>
+  </header>
+
+  <div class="howto">
+    <div class="step"><b><i>1</i>Цена и схема</b><span>Цена, по которой товар продаётся, и где он хранится: FBO — склад Ozon, FBS — ваш склад.</span></div>
+    <div class="step"><b><i>2</i>Расходы по группам</b><span>Цвет группы слева = цвет её куска на полосе справа. Встаньте в поле — подсветится то, на что оно влияет.</span></div>
+    <div class="step"><b><i>3</i>Источник цифры</b><span>Под каждым полем выберите, откуда цифра. Внизу страницы — сводка для проверки.</span></div>
+    <div class="step"><b><i>4</i>Результат</b><span>Прибыль, маржа, ROI и предел рекламы считаются сразу. Красное — товар в минусе.</span></div>
+  </div>
+
+  <details class="guide">
+    <summary>Руководство: где брать цифры, как считается, допущения</summary>
+    <div class="gbody">
+      <div>
+        <h3>Где брать цифры</h3>
+        <ul>
+          <li><b>Комиссия, услуги доставки, начисления по заказу</b> — кабинет Ozon: Финансы → Начисления и документы → «Экономика магазина», вкладка «Детализация начислений», поиск по номеру отправления.</li>
+          <li><b>Логистика и обратная логистика</b> — там же, группа «Услуги доставки». Вводите сумму за одно отправление, а не за выкупленную штуку: калькулятор сам разложит невыкупы.</li>
+          <li><b>Процент выкупа</b> — сколько из отправленных штук покупатели забрали: выкуплено ÷ отправлено × 100. Берите период от месяца: на нескольких заказах процент случаен.</li>
+          <li><b>ДРР</b> — расход на рекламу ÷ выручка × 100. Сложите все виды продвижения: оплату за клик, за заказ, внешний трафик.</li>
+          <li><b>Себестоимость, налоги, НДС в себестоимости</b> — ваш учёт и бухгалтерия, в кабинете Ozon их нет.</li>
+        </ul>
+        <h3>Статусы источников</h3>
+        <ul>
+          <li><span class="tag s-verified">проверено</span> сверено с кабинетом или бухгалтерией;</li>
+          <li><span class="tag s-api">из API, не сверено</span> взято из выгрузки Ozon, с кабинетом не сравнивали;</li>
+          <li><span class="tag s-estimate">оценка</span> посчитано приблизительно;</li>
+          <li><span class="tag s-none">нет данных</span> стоит 0 или условная цифра — результат завышен или занижен.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Как считается (на одну выкупленную штуку)</h3>
+        <ul>
+          <li>Комиссия, эквайринг, реклама — <span class="f">цена × %</span>.</li>
+          <li>Логистика — <span class="f">логистика ÷ выкуп</span>: за каждую выкупленную штуку платим доставку и тех, что не выкупили.</li>
+          <li>Обратная логистика — <span class="f">обратная × (1 − выкуп) ÷ выкуп</span>.</li>
+          <li>FBS: обработка — <span class="f">обработка ÷ выкуп</span>. FBO: хранение — как введено.</li>
+          <li><b>УСН «доходы»</b> — <span class="f">цена × ставка</span>.</li>
+          <li><b>ОСНО</b>: НДС к уплате = НДС в цене (<span class="f">цена × 22/122</span>) − НДС в услугах Ozon − НДС в себестоимости. Налог на доход — с того, что осталось после всех расходов и НДС; при убытке 0.</li>
+          <li>Маржа = прибыль ÷ цена; ROI = прибыль ÷ себестоимость; макс. ДРР — доля цены на рекламу, при которой прибыль станет нулевой.</li>
+        </ul>
+        <h3>Допущения</h3>
+        <ul>
+          <li>Ставки Ozon в калькулятор не зашиты — всё вводит пользователь: тарифы меняются.</li>
+          <li>Все суммы — с НДС, как в кабинете Ozon.</li>
+          <li>ОСНО: услуги Ozon считаются с НДС 22 %, эквайринг — без НДС. Сверьте со своей бухгалтерией.</li>
+          <li>Налог на доход — ставка с последнего рубля (для ИП — по шкале НДФЛ), а не средняя за год.</li>
+          <li>Хранение FBO — среднее на единицу за период; разовые штрафы и компенсации — в «Прочее».</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <div class="grid">
+    <div class="col" id="form">
+      <div class="card price-card grp" id="grp-price" style="--gc: var(--ink)">
+        <div class="price-top">
+          <b>Цена и схема</b>
+          <span class="seg" id="scheme"><button class="on" id="scheme-FBO" type="button">FBO — склад Ozon</button><button id="scheme-FBS" type="button">FBS — свой склад</button></span>
+        </div>
+        <div class="grp-b" id="body-price"></div>
+      </div>
+
+      <div class="grp" id="grp-tovar" style="--gc: var(--c-tovar)">
+        <div class="grp-h"><span class="dot"></span>Товар<span class="hint">производство или закупка</span></div>
+        <div class="grp-b" id="body-tovar"></div>
+      </div>
+
+      <div class="grp" id="grp-ozon" style="--gc: var(--c-ozon)">
+        <div class="grp-h"><span class="dot"></span>Ozon берёт с цены<span class="hint">% от цены</span></div>
+        <div class="grp-b" id="body-ozon"></div>
+      </div>
+
+      <div class="grp" id="grp-log" style="--gc: var(--c-log)">
+        <div class="grp-h"><span class="dot"></span>Логистика<span class="hint">₽ за отправление</span></div>
+        <div class="grp-b" id="body-log"></div>
+      </div>
+
+      <div class="grp" id="grp-rek" style="--gc: var(--c-rek)">
+        <div class="grp-h"><span class="dot"></span>Реклама и налоги
+          <span class="seg" id="taxmode"><button class="on" id="tax-USN" type="button">УСН</button><button id="tax-OSNO" type="button">ОСНО</button></span></div>
+        <div class="grp-b" id="body-rek"></div>
+      </div>
+
+      <div class="grp" id="grp-proch" style="--gc: var(--c-proch)">
+        <div class="grp-h"><span class="dot"></span>Прочее<span class="hint">₽ на единицу</span></div>
+        <div class="grp-b" id="body-proch"></div>
+      </div>
+    </div>
+
+    <div class="res">
+      <div class="hero" id="m-profit">
+        <div><div class="l">Прибыль с одной штуки</div><div class="val">—</div><div class="note"></div></div>
+        <div class="sub" id="hero-sub"></div>
+      </div>
+      <div class="kpis">
+        <div class="kpi" id="m-margin"><div class="l">Маржа</div><div class="val">—</div><div class="note"></div></div>
+        <div class="kpi" id="m-roi"><div class="l">ROI</div><div class="val">—</div><div class="note"></div></div>
+        <div class="kpi" id="m-maxad"><div class="l">Макс. ДРР</div><div class="val">—</div><div class="note"></div></div>
+      </div>
+      <div class="card">
+        <p class="ttl">Куда уходит цена <small id="price-note"></small></p>
+        <div class="big" id="expenses-big"></div>
+        <div class="bar" id="bar"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="card">
+        <p class="ttl">Расходы на одну выкупленную штуку <small>₽ · доля цены</small></p>
+        <ul class="rows" id="rows"></ul>
+      </div>
+      <div class="card">
+        <p class="ttl">Запас по рекламе <small>ДРР сейчас и предел</small></p>
+        <div class="gauge" id="gauge"><div class="f" id="gauge-fill"></div><div class="m" id="gauge-mark"><b id="gauge-limit"></b></div></div>
+        <div class="gnote" id="gauge-note"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card inputs-card">
+    <p class="ttl">Исходные данные — что введено и откуда <span class="counts" id="status-counts"></span></p>
+    <p class="lead-note">Для проверки: каждый показатель с источником. Источник меняется под полем ввода. Зелёное — сверено, синее — из API без сверки, жёлтое — оценка, красное — данных нет.</p>
+    <div class="tblwrap"><table class="itbl" id="inputs-table"><thead><tr><th>Группа</th><th>Показатель</th><th class="n">Значение</th><th>Источник</th><th>Статус</th></tr></thead><tbody id="inputs-body"></tbody></table></div>
+    <div class="copy-row">
+      <button class="btn" id="btn-copy" type="button">Скопировать для проверки</button><span class="copy-msg" id="copy-msg" aria-live="polite"></span>
+    </div>
+    <textarea class="copy-text" id="copy-text" hidden readonly aria-label="Текст для ручного копирования"></textarea>
+  </div>
+</div>
+
+<div class="mbar" id="mbar" aria-live="polite">
+  <div><span class="l">Прибыль с штуки</span><b id="mbar-profit">—</b></div>
+  <div><span class="l">Маржа</span><b id="mbar-margin">—</b></div>
+  <button id="mbar-go" type="button">К результату ↓</button>
+</div>
+
+<script id="calc">
+// Ядро расчёта: чистые функции, без обращения к странице.
+// Неразрывный пробел записан кодом, чтобы редактор не заменил его обычным.
+var NBSP = '\u00A0';
+var MINUS = '\u2212';
+var DASH = '\u2014';
+var NOT_NUMBER_NOTE = 'Не число — считаю 0';
+var BUYOUT_HINT = 'Укажите % выкупа';
+
+// Пробел допустим только как разделитель тысяч: «1 500», «1 234 567,5»; «12 34» — не число.
+var NUMBER_RE = /^[+-]?(\d{1,3}([ \u00A0\u202F]\d{3})+|\d+)?([.,]\d*)?$/;
+
+// text — строка из поля; kind — 'rub' | 'pct'.
+function parseField(text, kind) {
+  var s = String(text === undefined || text === null ? '' : text).replace(/^\s+|\s+$/g, '');
+  if (s === '') return { value: 0, empty: true, notNumber: false, error: null };
+  s = s.replace(/^\u2212/, '-');
+  var m = NUMBER_RE.exec(s);
+  // нужна хотя бы одна цифра: «-», «,» — не число
+  if (!m || !/\d/.test(s)) return { value: 0, empty: false, notNumber: true, error: null };
+  var n = Number(s.replace(/[ \u00A0\u202F]/g, '').replace(',', '.'));
+  if (!isFinite(n)) return { value: 0, empty: false, notNumber: true, error: null };
+  // для процентов минус тоже «От 0 до 100» — договорённость прошлой сборки (R58i)
+  if (kind === 'pct' && (n < 0 || n > 100)) return { value: NaN, empty: false, notNumber: false, error: 'От 0 до 100' };
+  if (n < 0) return { value: NaN, empty: false, notNumber: false, error: 'Не меньше 0' };
+  return { value: n + 0, empty: false, notNumber: false, error: null }; // +0 убирает −0
+}
+
+// Отсутствующее поле считаем нулём.
+function num(v) {
+  return v === undefined || v === null ? 0 : Number(v);
+}
+
+// Формулы брифа (spec §6). Проценты — как введены (90, а не 0,9).
+function computeUnitEconomics(inputs) {
+  var p = num(inputs.price), c = num(inputs.cost), b = num(inputs.buyoutPct) / 100;
+  var fbs = inputs.scheme === 'FBS';
+  var osno = inputs.taxMode === 'OSNO';
+  var noBuyout = !(b > 0);
+  // поле чужой схемы или режима в расчёт не идёт
+  var storage = fbs ? 0 : num(inputs.storage);
+  var processing = fbs ? num(inputs.processing) : 0;
+
+  var items = {
+    cost: c,
+    commission: p * num(inputs.commissionPct) / 100,
+    acquiring: p * num(inputs.acquiringPct) / 100,
+    logistics: noBuyout ? null : num(inputs.logistics) / b,
+    returnLogistics: noBuyout ? null : num(inputs.returnLogistics) * (1 - b) / b,
+    schemeCost: fbs ? (noBuyout ? null : processing / b) : storage,
+    ad: p * num(inputs.adPct) / 100,
+    usnTax: osno ? null : p * num(inputs.usnPct) / 100,
+    vatPayable: null,
+    incomeTax: null,
+    other: num(inputs.other)
+  };
+
+  var result = {
+    items: items,
+    expensesBeforeTax: null, expensesTotal: null,
+    inputVat: null, preTaxProfit: null,
+    profit: null, marginPct: null, roiPct: null, maxAdPct: null,
+    hints: []
+  };
+  if (noBuyout) {
+    result.hints.push(BUYOUT_HINT);
+    return result;
+  }
+
+  var expenses = items.cost + items.commission + items.acquiring + items.logistics + items.returnLogistics +
+    items.schemeCost + items.ad + items.other;
+  var preTax, profit, maxAd;
+  if (osno) {
+    var vat = num(inputs.vatPct) / 100;
+    var share = vat / (1 + vat); // доля НДС в сумме с НДС
+    // эквайринг — без НДС
+    var inputVat = (items.commission + items.logistics + items.returnLogistics + items.schemeCost + items.ad +
+      items.other) * share + num(inputs.inputVatInCost);
+    items.vatPayable = p * share - inputVat; // может быть отрицательным
+    preTax = p - expenses - items.vatPayable;
+    items.incomeTax = Math.max(0, preTax) * num(inputs.incomeTaxPct) / 100;
+    profit = preTax - items.incomeTax;
+    result.inputVat = inputVat;
+    result.expensesTotal = expenses + items.vatPayable + items.incomeTax;
+    maxAd = p > 0 ? num(inputs.adPct) + preTax * (1 + vat) / p * 100 : 0;
+  } else {
+    profit = p - expenses - items.usnTax;
+    preTax = profit;
+    result.expensesTotal = expenses + items.usnTax;
+    maxAd = p > 0 ? num(inputs.adPct) + profit / p * 100 : 0;
+  }
+  result.expensesBeforeTax = expenses;
+  result.preTaxProfit = preTax;
+  result.profit = profit;
+  // Ц = 0 или С = 0 — показываем 0 (брифинг 2026-10-20)
+  result.marginPct = p > 0 ? profit / p * 100 : 0;
+  result.roiPct = c > 0 ? profit / c * 100 : 0;
+  result.maxAdPct = maxAd;
+  return result;
+}
+
+function groupDigits(intPart) {
+  return intPart.replace(/\B(?=(\d{3})+(?!\d))/g, NBSP);
+}
+
+// Модуль округляется, минус ставится, только если после округления не ноль (без «−0»).
+function formatFixed(value, digits) {
+  var fixed = Math.abs(value).toFixed(digits);
+  var parts = fixed.split('.');
+  var text = groupDigits(parts[0]) + (parts[1] ? ',' + parts[1] : '');
+  var isZero = !/[1-9]/.test(fixed);
+  return (value < 0 && !isZero ? MINUS : '') + text;
+}
+
+function isShowable(value) {
+  return value !== null && value !== undefined && isFinite(value);
+}
+
+// Рубли целые; перед ₽ обычный пробел.
+function formatRub(value) {
+  if (!isShowable(value)) return DASH;
+  return formatFixed(value, 0) + ' ₽';
+}
+
+// digits по умолчанию 1 (маржа, макс. ДРР); ROI — 0.
+function formatPct(value, digits) {
+  if (!isShowable(value)) return DASH;
+  return formatFixed(value, digits === undefined ? 1 : digits) + ' %';
+}
+
+// Красное — когда на экране минус, а не когда минус в дробях.
+function isLossShown(profit) {
+  return formatRub(profit).charAt(0) === MINUS;
+}
+
+// Источники цифры в порядке брифа (spec §5).
+var SOURCES = [
+  { label: 'Ввели вручную', status: 'input' },
+  { label: 'Кабинет Ozon', status: 'verified' },
+  { label: 'API Ozon', status: 'api' },
+  { label: 'API Ozon, сверено с кабинетом', status: 'verified' },
+  { label: 'Performance API Ozon', status: 'api' },
+  { label: 'Бухгалтерия', status: 'verified' },
+  { label: 'Оценка', status: 'estimate' },
+  { label: 'Нет данных', status: 'none' }
+];
+var STATUS_LABELS = { input: 'ввод', verified: 'проверено', api: 'из API, не сверено', estimate: 'оценка', none: 'нет данных' };
+
+function sourceStatus(label) {
+  for (var i = 0; i < SOURCES.length; i++) if (SOURCES[i].label === label) return SOURCES[i].status;
+  return 'input';
+}
+
+// Доли кусков полосы «Куда уходит цена» от max(цена, расходы) (spec §8).
+function barShares(result, price) {
+  var total = Math.max(num(price), isShowable(result.expensesTotal) ? result.expensesTotal : 0);
+  var share = function (v) { return isShowable(v) && v > 0 && total > 0 ? v / total : 0; };
+  var out = {};
+  for (var key in result.items) {
+    if (Object.prototype.hasOwnProperty.call(result.items, key)) out[key] = share(result.items[key]);
+  }
+  out.profit = share(result.profit);
+  return out;
+}
+
+// Группа каждой статьи items для легенды и цвета (spec §8): товар, Ozon, логистика, реклама и налоги, прочее.
+var ITEM_GROUPS = {
+  cost: 'tovar', commission: 'ozon', acquiring: 'ozon',
+  logistics: 'log', returnLogistics: 'log', schemeCost: 'log',
+  ad: 'rek', usnTax: 'rek', vatPayable: 'rek', incomeTax: 'rek',
+  other: 'proch'
+};
+// Налоги чужого режима в сумму группы не идут.
+var TAX_MODE_ITEMS = { usnTax: 'USN', vatPayable: 'OSNO', incomeTax: 'OSNO' };
+
+// Суммы статей по группам для легенды (spec §8). Отрицательный НДС к уплате входит со своим знаком.
+// Группа null, если какую-то её статью нельзя посчитать (выкуп 0).
+function groupSums(result, taxMode) {
+  var out = { tovar: 0, ozon: 0, log: 0, rek: 0, proch: 0 };
+  var mode = taxMode === 'OSNO' ? 'OSNO' : 'USN';
+  for (var key in ITEM_GROUPS) {
+    if (!Object.prototype.hasOwnProperty.call(ITEM_GROUPS, key)) continue;
+    if (TAX_MODE_ITEMS[key] && TAX_MODE_ITEMS[key] !== mode) continue;
+    var g = ITEM_GROUPS[key];
+    if (out[g] === null) continue;
+    var v = result.items ? result.items[key] : null;
+    out[g] = isShowable(v) ? out[g] + v : null;
+  }
+  return out;
+}
+
+// Доля каждой статьи items от цены для мини-полосок расшифровки (spec §9), 0..1.
+// Статья ≤ 0 или null, цена 0 -> 0; статья больше цены -> 1.
+function priceShares(result, price) {
+  var p = num(price);
+  var out = {};
+  for (var key in result.items) {
+    if (!Object.prototype.hasOwnProperty.call(result.items, key)) continue;
+    var v = result.items[key];
+    out[key] = isShowable(v) && v > 0 && p > 0 ? Math.min(1, v / p) : 0;
+  }
+  return out;
+}
+
+// Сколько п. п. цены ещё можно добавить на рекламу (spec §10): макс. ДРР − текущий ДРР.
+// Меньше 0 — реклама выше предела; null — макс. ДРР не посчитан.
+function adHeadroomPct(result, adPct) {
+  if (!isShowable(result.maxAdPct)) return null;
+  return result.maxAdPct - num(adPct);
+}
+
+// Процентные пункты: один знак, «18,0 п. п.»; null -> прочерк.
+function formatPp(value) {
+  if (!isShowable(value)) return DASH;
+  return formatFixed(value, 1) + ' п. п.';
+}
+
+// Текст «Скопировать для проверки» (spec §12).
+function buildCheckText(state) {
+  var r = state.result || {};
+  var lines = ['Юнит-экономика Ozon — исходные данные',
+    'Схема ' + state.scheme + ', налоги ' + (state.taxMode === 'OSNO' ? 'ОСНО' : 'УСН')];
+  var fields = state.fields || [];
+  for (var i = 0; i < fields.length; i++) {
+    var f = fields[i];
+    lines.push(f.label + ': ' + f.valueText + (f.unit ? ' ' + f.unit : '') + ' — ' + f.source);
+  }
+  lines.push('');
+  lines.push('Прибыль с штуки: ' + formatRub(r.profit) + '; маржа ' + formatPct(r.marginPct) +
+    '; ROI ' + formatPct(r.roiPct, 0) + '; макс. ДРР ' + formatPct(r.maxAdPct));
+  return lines.join('\n');
+}
+
+// Контрольный пример (spec §13): текст для полей, ключи = ключи inputs.
+var CONTROL_EXAMPLE = {
+  price: '1500', cost: '600', commissionPct: '15', acquiringPct: '1,5', logistics: '80', returnLogistics: '50',
+  storage: '10', processing: '25', buyoutPct: '80', adPct: '10', usnPct: '6', vatPct: '22', incomeTaxPct: '22',
+  inputVatInCost: '0', other: '20'
+};
+</script>
+
+<script id="ui">
+(function () {
+  // Только страница: разметка, события, показ. Формул, правил статусов и текста копирования здесь нет —
+  // всё берётся из ядра (calc).
+
+  // Группы: имя для таблицы и цвет (токены :root).
+  var GROUPS = {
+    price: { name: 'Цена', color: 'var(--ink)' },
+    tovar: { name: 'Товар', color: 'var(--c-tovar)' },
+    ozon: { name: 'Ozon', color: 'var(--c-ozon)' },
+    log: { name: 'Логистика', color: 'var(--c-log)' },
+    rek: { name: 'Реклама и налоги', color: 'var(--c-rek)' },
+    proch: { name: 'Прочее', color: 'var(--c-proch)' }
+  };
+
+  // Поля ввода. key = ключ inputs ядра = id поля; only — поле видно только при этой схеме или режиме.
+  var FIELDS = [
+    { key: 'price', group: 'price', label: 'Цена продажи', unit: '₽', kind: 'rub', big: true, wide: true },
+    { key: 'cost', group: 'tovar', label: 'Себестоимость единицы', hint: 'производство или закупка, упаковка, доставка до склада', unit: '₽', kind: 'rub', wide: true },
+    { key: 'commissionPct', group: 'ozon', label: 'Комиссия Ozon', hint: '% от цены', unit: '%', kind: 'pct' },
+    { key: 'acquiringPct', group: 'ozon', label: 'Эквайринг', hint: '% от цены', unit: '%', kind: 'pct' },
+    { key: 'logistics', group: 'log', label: 'Логистика до покупателя', hint: '₽ за отправление', unit: '₽', kind: 'rub' },
+    { key: 'returnLogistics', group: 'log', label: 'Обратная логистика', hint: '₽ за невыкупленное или возвращённое отправление', unit: '₽', kind: 'rub' },
+    { key: 'storage', group: 'log', label: 'Хранение', hint: '₽ в среднем на единицу', unit: '₽', kind: 'rub', only: 'FBO' },
+    { key: 'processing', group: 'log', label: 'Обработка и отгрузка', hint: '₽ за отправление', unit: '₽', kind: 'rub', only: 'FBS' },
+    { key: 'buyoutPct', group: 'log', label: 'Процент выкупа', unit: '%', kind: 'pct' },
+    { key: 'adPct', group: 'rek', label: 'Реклама, ДРР', hint: '% от цены', unit: '%', kind: 'pct', wide: true },
+    { key: 'usnPct', group: 'rek', label: 'Налог УСН «доходы»', unit: '%', kind: 'pct', only: 'USN', wide: true },
+    { key: 'vatPct', group: 'rek', label: 'НДС', unit: '%', kind: 'pct', only: 'OSNO' },
+    { key: 'incomeTaxPct', group: 'rek', label: 'Налог на доход', hint: 'для ИП — НДФЛ', unit: '%', kind: 'pct', only: 'OSNO' },
+    { key: 'inputVatInCost', group: 'rek', label: 'НДС в себестоимости к вычету', hint: '₽ на единицу', unit: '₽', kind: 'rub', only: 'OSNO', wide: true },
+    { key: 'other', group: 'proch', label: 'Прочие расходы', hint: '₽ на единицу', unit: '₽', kind: 'rub', wide: true }
+  ];
+
+  // Статьи расходов в порядке расшифровки; ключи = ключи items ядра, группа — из ITEM_GROUPS ядра.
+  // only — строка видна только в этом режиме налогов.
+  var ITEMS = [
+    { key: 'cost', label: 'Себестоимость' },
+    { key: 'commission', label: 'Комиссия Ozon' },
+    { key: 'acquiring', label: 'Эквайринг' },
+    { key: 'logistics', label: 'Логистика' },
+    { key: 'returnLogistics', label: 'Обратная логистика' },
+    { key: 'schemeCost', label: 'Хранение' },
+    { key: 'ad', label: 'Реклама' },
+    { key: 'usnTax', label: 'Налог УСН', only: 'USN' },
+    { key: 'vatPayable', label: 'НДС к уплате', only: 'OSNO' },
+    { key: 'incomeTax', label: 'Налог на доход', only: 'OSNO' },
+    { key: 'other', label: 'Прочие' }
+  ];
+  ITEMS.forEach(function (it) { it.group = ITEM_GROUPS[it.key]; });
+  var PROFIT_COLOR = 'var(--c-profit)';
+  var LEGEND = [['tovar', 'Товар'], ['ozon', 'Ozon'], ['log', 'Логистика'], ['rek', 'Реклама и налоги'], ['proch', 'Прочее'], ['profit', 'Прибыль']];
+
+  // Подсветка (spec §11): поле -> ключи статей, которые оно задевает.
+  var TAXES = ['usnTax', 'vatPayable', 'incomeTax'];
+  var AFFECTS = {
+    price: ['commission', 'acquiring', 'ad'].concat(TAXES, ['profit']),
+    cost: ['cost'], commissionPct: ['commission'], acquiringPct: ['acquiring'],
+    logistics: ['logistics'], returnLogistics: ['returnLogistics'],
+    storage: ['schemeCost'], processing: ['schemeCost'],
+    buyoutPct: ['logistics', 'returnLogistics', 'schemeCost'],
+    adPct: ['ad'], usnPct: ['usnTax'],
+    vatPct: ['vatPayable', 'incomeTax'], inputVatInCost: ['vatPayable', 'incomeTax'], incomeTaxPct: ['incomeTax'],
+    other: ['other']
+  };
+
+  var STATUS_ORDER = ['verified', 'api', 'estimate', 'none', 'input'];
+  var EMPTY_RESULT = { items: {}, expensesTotal: null, profit: null, marginPct: null, roiPct: null, maxAdPct: null, hints: [] };
+  var ANIM_MS = 450;
+
+  var state = { scheme: 'FBO', taxMode: 'USN' };
+  var lastResult = EMPTY_RESULT;
+  var fieldsByKey = {};
+  var rowRefs = {}, pieceRefs = {}, legendRefs = {};
+  var shownNumber = {}, animToken = {};
+  var priceMark = null, copyTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+  function make(tag, cls) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    return e;
+  }
+  function text(tag, cls, str) {
+    var e = make(tag, cls);
+    e.textContent = str;
+    return e;
+  }
+  function isActive(item) { return !item.only || item.only === state.scheme || item.only === state.taxMode; }
+  function taxLabel() { return state.taxMode === 'OSNO' ? 'ОСНО' : 'УСН'; }
+
+  // ---------- построение разметки ----------
+
+  function buildField(f) {
+    var wrap = make('div', 'fld' + (f.wide ? ' wide' : '') + (f.big ? ' price' : ''));
+    wrap.id = 'field-' + f.key;
+    var label = make('label');
+    label.setAttribute('for', f.key);
+    label.appendChild(text('span', 'nm', f.label));
+    if (f.hint) label.appendChild(text('span', 'hint', ' · ' + f.hint));
+    var box = make('div', 'inp');
+    var input = make('input');
+    input.id = f.key;
+    input.type = 'text';
+    input.setAttribute('inputmode', 'decimal');
+    input.setAttribute('autocomplete', 'off');
+    box.appendChild(input);
+    box.appendChild(text('span', '', f.unit));
+    var note = make('p', 'fnote');
+    note.id = 'note-' + f.key;
+    var sel = make('select', 'src s-input');
+    sel.id = 'src-' + f.key;
+    sel.setAttribute('aria-label', 'Источник цифры: ' + f.label);
+    SOURCES.forEach(function (s) {
+      var opt = make('option');
+      opt.value = s.label;
+      opt.textContent = s.label;
+      sel.appendChild(opt);
+    });
+    sel.value = SOURCES[0].label;
+    wrap.appendChild(label);
+    wrap.appendChild(box);
+    wrap.appendChild(note);
+    wrap.appendChild(sel);
+    $('body-' + f.group).appendChild(wrap);
+
+    input.addEventListener('input', render);
+    input.addEventListener('focus', function () { highlight(f.key); });
+    input.addEventListener('blur', function () { highlight(null); });
+    sel.addEventListener('change', function () { paintSource(f.key); renderTable(); });
+  }
+
+  function colorAttr(color) { return '--sc: ' + color; }
+
+  function buildResultParts() {
+    var rows = $('rows'), bar = $('bar');
+    ITEMS.concat([{ key: 'profit', label: 'Прибыль', group: 'profit', total: true }]).forEach(function (it) {
+      var color = it.group === 'profit' ? PROFIT_COLOR : GROUPS[it.group].color;
+      var li = make('li', 'row' + (it.total ? ' total' : ''));
+      li.dataset.key = it.key;
+      li.setAttribute('style', colorAttr(color));
+      var nm = text('span', 'nm', it.label);
+      var mini = make('span', 'mini');
+      var fill = make('i');
+      mini.appendChild(fill);
+      var rub = text('span', 'rub', DASH);
+      li.appendChild(make('span', 'dot'));
+      li.appendChild(nm);
+      li.appendChild(mini);
+      li.appendChild(rub);
+      rows.appendChild(li);
+      rowRefs[it.key] = { li: li, nm: nm, fill: fill, rub: rub };
+
+      var piece = make('div', 's');
+      piece.dataset.key = it.key;
+      piece.setAttribute('style', colorAttr(color));
+      bar.appendChild(piece);
+      pieceRefs[it.key] = piece;
+    });
+    priceMark = make('div', 'pmark');
+    priceMark.id = 'price-mark';
+    priceMark.setAttribute('title', 'конец цены');
+    bar.appendChild(priceMark);
+
+    LEGEND.forEach(function (g) {
+      var span = make('span');
+      var sw = make('i');
+      sw.setAttribute('style', colorAttr(g[0] === 'profit' ? PROFIT_COLOR : GROUPS[g[0]].color));
+      var val = text('b', '', DASH);
+      span.appendChild(sw);
+      span.appendChild(text('span', '', g[1]));
+      span.appendChild(val);
+      $('legend').appendChild(span);
+      legendRefs[g[0]] = val;
+    });
+  }
+
+  // ---------- разбор полей ----------
+
+  // Читает поля, пишет подписи под ними. Скрытое поле не проверяется и идёт в расчёт нулём.
+  function readFields() {
+    var values = { scheme: state.scheme, taxMode: state.taxMode };
+    var hasError = false;
+    FIELDS.forEach(function (f) {
+      var wrap = $('field-' + f.key), note = $('note-' + f.key);
+      if (!isActive(f)) {
+        wrap.classList.remove('bad');
+        note.textContent = '';
+        values[f.key] = 0;
+        return;
+      }
+      var r = parseField($(f.key).value, f.kind);
+      wrap.classList.toggle('bad', !!r.error);
+      note.textContent = r.error || (r.notNumber ? NOT_NUMBER_NOTE : '');
+      if (r.error) hasError = true;
+      values[f.key] = r.value;
+    });
+    return { values: values, hasError: hasError };
+  }
+
+  // ---------- числа с анимацией ----------
+
+  // Число плавно доходит до нового значения (~0,45 с); итоговый текст всегда точный.
+  function setNumber(id, el, to, fmt) {
+    var token = (animToken[id] = (animToken[id] || 0) + 1);
+    var from = shownNumber[id];
+    shownNumber[id] = to;
+    if (to === null || to === undefined || from === null || from === undefined || from === to ||
+        typeof requestAnimationFrame !== 'function' || typeof performance === 'undefined') {
+      el.textContent = fmt(to);
+      return;
+    }
+    var t0 = performance.now();
+    (function step(t) {
+      if (animToken[id] !== token) return;
+      var q = Math.min(1, Math.max(0, (t - t0) / ANIM_MS));
+      var e = 1 - Math.pow(1 - q, 3);
+      shownNumber[id] = q >= 1 ? to : from + (to - from) * e;
+      el.textContent = fmt(shownNumber[id]);
+      if (q < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  function setMetric(id, value, fmt, negative, noteText) {
+    var el = $(id);
+    setNumber(id, el.querySelector('.val'), value, fmt);
+    el.querySelector('.note').textContent = noteText || '';
+    el.classList.toggle('neg', !!negative);
+  }
+
+  function formatRubValue(v) { return formatRub(v); }
+  function formatPct1(v) { return formatPct(v); }
+  function formatPct0(v) { return formatPct(v, 0); }
+  function minusOrNull(v) { return v === null || v === undefined ? null : -v; }
+
+  // ---------- показ результата ----------
+
+  function rowVisible(it) { return !it.only || it.only === state.taxMode; }
+
+  function showResult(res, price, adPct, hasError) {
+    var loss = !hasError && isLossShown(res.profit);
+    var hint = res.hints.length ? res.hints.join('; ') : '';
+    setMetric('m-profit', res.profit, formatRubValue, loss, res.profit === null ? hint : '');
+    setMetric('m-margin', res.marginPct, formatPct1, loss, res.marginPct === null ? hint : '');
+    setMetric('m-roi', res.roiPct, formatPct0, loss, res.roiPct === null ? hint : '');
+    setMetric('m-maxad', res.maxAdPct, formatPct1, false, res.maxAdPct === null ? hint : '');
+    $('hero-sub').textContent = hasError ? '' : 'из ' + formatRub(price) + ' цены, расходы ' + formatRub(res.expensesTotal);
+
+    // полоса «Куда уходит цена»
+    var shares = barShares(res, price);
+    Object.keys(pieceRefs).forEach(function (key) {
+      var w = (shares[key] || 0) * 100;
+      pieceRefs[key].style.width = w + '%';
+      pieceRefs[key].style.display = w > 0 ? '' : 'none';
+    });
+    var total = Math.max(price, res.expensesTotal === null ? 0 : res.expensesTotal);
+    priceMark.style.display = loss && total > 0 ? '' : 'none';
+    priceMark.style.left = 'calc(' + (total > 0 ? price / total * 100 : 0) + '% - 1px)';
+    $('price-note').textContent = loss ? 'расходы выше цены на ' + formatRub(-res.profit) : (hasError ? '' : '100 % = ' + formatRub(price));
+    $('expenses-big').textContent = 'Расходы ' + (res.expensesTotal === null ? DASH : formatRub(-res.expensesTotal));
+    var sums = groupSums(res, state.taxMode);
+    LEGEND.forEach(function (g) {
+      var el = legendRefs[g[0]];
+      if (g[0] === 'profit') { el.textContent = formatRub(res.profit); el.classList.toggle('neg', loss); return; }
+      el.textContent = formatRub(minusOrNull(sums[g[0]]));
+    });
+
+    // расшифровка
+    var rowShares = priceShares(res, price);
+    ITEMS.forEach(function (it) {
+      var ref = rowRefs[it.key], v = res.items[it.key];
+      ref.li.classList.toggle('hide', !rowVisible(it));
+      ref.rub.textContent = formatRub(v);
+      ref.fill.style.width = (hasError ? 0 : rowShares[it.key] || 0) * 100 + '%';
+    });
+    rowRefs.schemeCost.nm.textContent = state.scheme === 'FBS' ? 'Обработка отправления' : 'Хранение';
+    rowRefs.profit.rub.textContent = formatRub(res.profit);
+    rowRefs.profit.li.classList.toggle('neg', loss);
+
+    showGauge(res, adPct);
+  }
+
+  // «Запас по рекламе» (spec §10).
+  function showGauge(res, adPct) {
+    var fill = $('gauge-fill'), mark = $('gauge-mark'), note = $('gauge-note');
+    var maxAd = res.maxAdPct;
+    if (maxAd === null || maxAd === undefined) {
+      fill.style.width = '0%';
+      fill.classList.remove('over');
+      mark.style.display = 'none';
+      note.textContent = 'Заполните поля с подписями';
+      return;
+    }
+    var top = Math.max(maxAd, adPct, 5) * 1.25;
+    var over = adHeadroomPct(res, adPct) < 0;
+    fill.style.width = Math.max(0, adPct / top * 100) + '%';
+    fill.classList.toggle('over', over);
+    mark.style.display = '';
+    mark.style.left = 'calc(' + Math.max(0, maxAd) / top * 100 + '% - 1px)';
+    $('gauge-limit').textContent = 'предел ' + formatPct(maxAd);
+    if (maxAd <= 0) {
+      note.textContent = 'Даже без рекламы товар в минусе.';
+    } else if (over) {
+      note.textContent = 'Реклама ' + formatPct(adPct) + ' — выше предела: каждая продажа в минус.';
+    } else {
+      note.textContent = 'Реклама ' + formatPct(adPct) + '. Можно добавить ещё ' +
+        formatPp(adHeadroomPct(res, adPct)) + ' цены, прежде чем прибыль станет нулевой.';
+    }
+  }
+
+  // ---------- таблица «Исходные данные» ----------
+
+  function valueText(f) {
+    var raw = String($(f.key).value).replace(/^\s+|\s+$/g, '');
+    return raw === '' ? '0' : raw;
+  }
+
+  // Действующие поля для таблицы и для текста копирования.
+  function collectFields() {
+    var out = [];
+    FIELDS.forEach(function (f) {
+      if (!isActive(f)) return;
+      out.push({ key: f.key, group: f.group, label: f.label, valueText: valueText(f), unit: f.unit, source: $('src-' + f.key).value });
+    });
+    return out;
+  }
+
+  function cell(content, cls) {
+    var td = text('td', cls || '', content);
+    return td;
+  }
+
+  function groupCell(group) {
+    var td = make('td');
+    var dot = make('span', 'gdot');
+    dot.setAttribute('style', colorAttr(GROUPS[group].color));
+    td.appendChild(dot);
+    td.appendChild(text('span', '', GROUPS[group].name));
+    return td;
+  }
+
+  function renderTable() {
+    var body = $('inputs-body');
+    body.textContent = '';
+    var counts = {};
+    collectFields().forEach(function (f) {
+      var status = sourceStatus(f.source);
+      counts[status] = (counts[status] || 0) + 1;
+      var tr = make('tr');
+      tr.appendChild(groupCell(f.group));
+      tr.appendChild(cell(f.label));
+      tr.appendChild(cell(f.valueText + ' ' + f.unit, 'n'));
+      tr.appendChild(cell(f.source));
+      var tag = make('td');
+      tag.appendChild(text('span', 'tag s-' + status, STATUS_LABELS[status]));
+      tr.appendChild(tag);
+      body.appendChild(tr);
+    });
+    var mode = make('tr');
+    mode.appendChild(groupCell('price'));
+    mode.appendChild(cell('Схема / налоги'));
+    mode.appendChild(cell(state.scheme + ' / ' + taxLabel(), 'n'));
+    mode.appendChild(cell(''));
+    mode.appendChild(cell(''));
+    body.appendChild(mode);
+
+    var box = $('status-counts');
+    box.textContent = '';
+    STATUS_ORDER.forEach(function (st) {
+      if (counts[st]) box.appendChild(text('span', 'tag s-' + st, STATUS_LABELS[st] + ': ' + counts[st]));
+    });
+  }
+
+  function paintSource(key) {
+    var sel = $('src-' + key);
+    sel.className = 'src s-' + sourceStatus(sel.value);
+  }
+
+  // ---------- пересчёт ----------
+
+  function render() {
+    var parsed = readFields();
+    var res = parsed.hasError ? EMPTY_RESULT : computeUnitEconomics(parsed.values);
+    lastResult = res;
+    showResult(res, parsed.values.price, parsed.values.adPct, parsed.hasError);
+    renderTable();
+  }
+
+  // Видимость полей, подписи переключателей и статьи расшифровки по схеме и режиму.
+  function applyMode() {
+    FIELDS.forEach(function (f) { $('field-' + f.key).classList.toggle('hide', !isActive(f)); });
+    $('scheme-FBO').classList.toggle('on', state.scheme === 'FBO');
+    $('scheme-FBS').classList.toggle('on', state.scheme === 'FBS');
+    $('tax-USN').classList.toggle('on', state.taxMode === 'USN');
+    $('tax-OSNO').classList.toggle('on', state.taxMode === 'OSNO');
+  }
+
+  function setScheme(s) { state.scheme = s; applyMode(); render(); }
+  function setTaxMode(t) { state.taxMode = t; applyMode(); render(); }
+
+  // Контрольный пример: значения во все поля (включая скрытые), FBO, источники «Ввели вручную»; режим налогов не трогаем.
+  function loadExample() {
+    FIELDS.forEach(function (f) {
+      $(f.key).value = CONTROL_EXAMPLE[f.key];
+      $('src-' + f.key).value = SOURCES[0].label;
+      paintSource(f.key);
+    });
+    state.scheme = 'FBO';
+    applyMode();
+    render();
+  }
+
+  // ---------- подсветка ----------
+
+  function highlight(key) {
+    var keys = key ? (AFFECTS[key] || []) : [];
+    document.body.classList.toggle('focus', !!key);
+    Object.keys(rowRefs).forEach(function (k) {
+      var on = keys.indexOf(k) !== -1;
+      rowRefs[k].li.classList.toggle('hl', on);
+      pieceRefs[k].classList.toggle('hl', on);
+    });
+    Object.keys(GROUPS).forEach(function (g) {
+      $('grp-' + g).classList.toggle('on', !!key && fieldsByKey[key].group === g);
+    });
+  }
+
+  // ---------- копирование ----------
+
+  function showCopyResult(ok, copyText) {
+    var msg = $('copy-msg'), area = $('copy-text');
+    if (copyTimer !== null) { clearTimeout(copyTimer); copyTimer = null; }
+    msg.classList.toggle('fail', !ok);
+    if (ok) {
+      msg.textContent = 'Скопировано';
+      area.hidden = true;
+      copyTimer = setTimeout(function () { msg.textContent = ''; copyTimer = null; }, 2500);
+      return;
+    }
+    msg.textContent = 'Не удалось скопировать — текст выделен ниже';
+    area.value = copyText;
+    area.hidden = false;
+    area.focus();
+    area.select();
+  }
+
+  // Запасной путь: скрытое поле и execCommand.
+  function legacyCopy(copyText) {
+    var ok = false, ta = null;
+    try {
+      ta = make('textarea');
+      ta.value = copyText;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ok = !!document.execCommand('copy');
+    } catch (e) {
+      ok = false;
+    }
+    if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
+    showCopyResult(ok, copyText);
+  }
+
+  function copyForCheck() {
+    var copyText = buildCheckText({ scheme: state.scheme, taxMode: state.taxMode, fields: collectFields(), result: lastResult });
+    if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(copyText).then(function () { showCopyResult(true, copyText); },
+        function () { legacyCopy(copyText); });
+    } else {
+      legacyCopy(copyText);
+    }
+  }
+
+  // ---------- тема правого блока ----------
+
+  function setTheme(t, save) {
+    document.documentElement.setAttribute('data-theme', t);
+    $('theme-light').classList.toggle('on', t === 'light');
+    $('theme-dark').classList.toggle('on', t === 'dark');
+    if (!save) return;
+    try { localStorage.setItem('ue-theme', t); } catch (e) { /* хранилище недоступно — живём без запоминания */ }
+  }
+
+  function readTheme() {
+    var t = null;
+    try { t = localStorage.getItem('ue-theme'); } catch (e) { t = null; }
+    return t === 'light' ? 'light' : 'dark';
+  }
+
+  // ---------- запуск ----------
+
+  FIELDS.forEach(function (f) { fieldsByKey[f.key] = f; buildField(f); });
+  buildResultParts();
+  $('scheme-FBO').addEventListener('click', function () { setScheme('FBO'); });
+  $('scheme-FBS').addEventListener('click', function () { setScheme('FBS'); });
+  $('tax-USN').addEventListener('click', function () { setTaxMode('USN'); });
+  $('tax-OSNO').addEventListener('click', function () { setTaxMode('OSNO'); });
+  $('btn-example').addEventListener('click', loadExample);
+  $('btn-copy').addEventListener('click', copyForCheck);
+  $('theme-light').addEventListener('click', function () { setTheme('light', true); });
+  $('theme-dark').addEventListener('click', function () { setTheme('dark', true); });
+  setTheme(readTheme(), false);
+  loadExample();
+})();
+</script>
+<script id="mobile">
+// Липкая плашка итога для узкого экрана: повторяет прибыль и маржу из блока результата,
+// прячется, когда сам блок результата на экране. Расчёт не трогает.
+(function () {
+  var bar = document.getElementById('mbar');
+  var res = document.querySelector('.res');
+  var hero = document.getElementById('m-profit');
+  var margin = document.getElementById('m-margin');
+  if (!bar || !res || !hero || !margin) return;
+  function sync() {
+    document.getElementById('mbar-profit').textContent = hero.querySelector('.val').textContent;
+    document.getElementById('mbar-margin').textContent = margin.querySelector('.val').textContent;
+    bar.classList.toggle('neg', hero.classList.contains('neg'));
+  }
+  new MutationObserver(sync).observe(res, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class'] });
+  sync();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      bar.classList.toggle('away', es[0].isIntersecting);
+    }, { threshold: 0.15 }).observe(res);
+  }
+  document.getElementById('mbar-go').addEventListener('click', function () {
+    res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
+</body>
+</html>
